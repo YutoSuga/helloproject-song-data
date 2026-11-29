@@ -170,15 +170,15 @@ Node.js 20以降だけを使用し、外部dependencyはありません。
 
 ```bash
 npm test                    # unit test
-npm run rankings:validate   # canonical Juice=Juice integration validation
-npm run rankings:generate   # site/data/rankings/G00001.json を再生成
+npm run rankings:validate   # 全公開アーティストのランキングを検証
+npm run rankings:generate   # 全公開アーティストのランキングJSONを再生成
 npm run songs:generate      # 楽曲JSONを単独生成
 npm run songs:validate      # 契約・画面形式・canonical再生成一致を検証
 npm run site:build          # ランキングと楽曲JSONを生成
 npm run site:preview        # http://localhost:4173 でsite/をpreview
 ```
 
-ホームは`/`、作家ページは`/creators/`（`site/creators/index.html`）で、5カテゴリ、全順位、rank 3以内の強調、作家ごとの根拠work、作詞 × 作曲の組み合わせ分析を確認できます。組み合わせ分析では全pairとCreator起点の両方向、自己pair作品数を表示します。別artistを生成するときは`node scripts/generate-rankings.js Gxxxxx`を実行し、ページ側のartist設定を追加します。
+ホームは`/`、作家ページは`/creators/`（`site/creators/index.html`）で、5カテゴリ、全順位、rank 3以内の強調、作家ごとの根拠work、作詞 × 作曲の組み合わせ分析を確認できます。組み合わせ分析では全pairとCreator起点の両方向、自己pair作品数を表示します。既定ではJuice=Juiceとロージークロニクルを生成・検証します。個別に実行する場合は `npm run rankings:generate -- G00004` のようにアーティストIDを指定できます。
 
 ## FN-001 作家ランキング集計・ランキングJSON生成機能と公開サイトの関係
 

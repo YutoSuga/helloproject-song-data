@@ -4,7 +4,7 @@
 
 ## 結合・対象範囲
 
-1. `artists.artist_id = 指定artist_id`。初期はG00001だけ。グループ名はartist.name。
+1. `artists.artist_id = 指定artist_id`。公開対象はG00001とG00004。グループ名はartist.name。
 2. `song_artists.artist_id = 指定ID AND role = primary`を選び、song_idで重複排除。`songs.song_id`へ結合。
 3. `songs.work_id = works.work_id`でgroupし1work1公開行。同workでも対象artistがprimaryでないsongは今回の詳細・検索・日付から除外。全artistの作品初出と誤認させない。
 4. `song_creators.song_id = 対象songs.song_id`、`creator_id = creators.creator_id`。担当・掲載名義はsong単位。work自体に作家を直接割り当てない。

@@ -13,7 +13,14 @@
     { "name": "つばきファクトリー" },
     { "name": "BEYOOOOONDS" },
     { "name": "OCHA NORMA" },
-    { "name": "ロージークロニクル" },
+    {
+      "artist_id": "G00004",
+      "status": "listed",
+      "covered_from": "2025-03-19",
+      "covered_through": "2026-11-04",
+      "reflected_at": "2026-11-29",
+      "note": "第1〜第4シングルと公式配信の歌唱音源を収録。企画ユニット名義、Instrumental、特典映像、曲ごとの個人歌唱情報は対象外。"
+    },
     { "artist_id": "G00002", "status": "unlisted", "covered_from": null, "covered_through": null, "reflected_at": null }
   ]
 }

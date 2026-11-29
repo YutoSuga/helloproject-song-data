@@ -1,0 +1,1892 @@
+{
+  "artist": {
+    "artist_id": "G00004",
+    "name": "ロージークロニクル"
+  },
+  "summary": {
+    "primary_song_count": 19,
+    "target_work_count": 18
+  },
+  "categories": {
+    "all": {
+      "label": "すべて",
+      "entries": [
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "name_kana": "ほしべしょう",
+          "work_count": 8,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 2,
+          "creator_id": "C00030",
+          "creator_name": "大久保薫",
+          "name_kana": "おおくぼかおる",
+          "work_count": 5,
+          "works": [
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00096",
+              "title": "8bit片想い",
+              "song_ids": [
+                "R00005"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00099",
+              "title": "薔薇より美しい人生",
+              "song_ids": [
+                "R00009"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 3,
+          "creator_id": "C00035",
+          "creator_name": "鈴木俊介",
+          "name_kana": "すずきしゅんすけ",
+          "work_count": 4,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 4,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "name_kana": "やまざきあおい",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 4,
+          "creator_id": "C00002",
+          "creator_name": "KOUGA",
+          "name_kana": "こうが",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 4,
+          "creator_id": "C00006",
+          "creator_name": "児玉雨子",
+          "name_kana": "こだまあめこ",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00096",
+              "title": "8bit片想い",
+              "song_ids": [
+                "R00005"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 4,
+          "creator_id": "C00009",
+          "creator_name": "平田祥一郎",
+          "name_kana": "ひらたしょういちろう",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 8,
+          "creator_id": "C00019",
+          "creator_name": "大森祥子",
+          "name_kana": "おおもりしょうこ",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 8,
+          "creator_id": "C00097",
+          "creator_name": "馬瀬みさき",
+          "name_kana": "うませみさき",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00105",
+              "title": "バラ色アンソロージー",
+              "song_ids": [
+                "R00015"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "name_kana": "なかじまたくい",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00005",
+          "creator_name": "炭竃智弘",
+          "name_kana": "すみかまともひろ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00027",
+          "creator_name": "井筒日美",
+          "name_kana": "いづつひみ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "name_kana": "なかむらあきひこ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00109",
+              "title": "Pi-Pi-Pit-a-pat！",
+              "song_ids": [
+                "R00019"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00079",
+          "creator_name": "西野蒟蒻",
+          "name_kana": "にしのこんにゃく",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00105",
+              "title": "バラ色アンソロージー",
+              "song_ids": [
+                "R00015"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00093",
+          "creator_name": "MIKOTO",
+          "name_kana": "みこと",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00094",
+          "creator_name": "大沢圭一",
+          "name_kana": "おおさわけいいち",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00095",
+          "creator_name": "ありぼぼ",
+          "name_kana": "ありぼぼ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00099",
+              "title": "薔薇より美しい人生",
+              "song_ids": [
+                "R00009"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00096",
+          "creator_name": "渡部チェル",
+          "name_kana": "わたなべちぇる",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lyrics": {
+      "label": "作詞",
+      "entries": [
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 1,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 1,
+          "creator_id": "C00006",
+          "creator_name": "児玉雨子",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00096",
+              "title": "8bit片想い",
+              "song_ids": [
+                "R00005"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 4,
+          "creator_id": "C00019",
+          "creator_name": "大森祥子",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00027",
+          "creator_name": "井筒日美",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00109",
+              "title": "Pi-Pi-Pit-a-pat！",
+              "song_ids": [
+                "R00019"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00079",
+          "creator_name": "西野蒟蒻",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00105",
+              "title": "バラ色アンソロージー",
+              "song_ids": [
+                "R00015"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00093",
+          "creator_name": "MIKOTO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00095",
+          "creator_name": "ありぼぼ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00099",
+              "title": "薔薇より美しい人生",
+              "song_ids": [
+                "R00009"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "composition": {
+      "label": "作曲",
+      "entries": [
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 8,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 2,
+          "creator_id": "C00002",
+          "creator_name": "KOUGA",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 3,
+          "creator_id": "C00030",
+          "creator_name": "大久保薫",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00096",
+              "title": "8bit片想い",
+              "song_ids": [
+                "R00005"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00099",
+              "title": "薔薇より美しい人生",
+              "song_ids": [
+                "R00009"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00109",
+              "title": "Pi-Pi-Pit-a-pat！",
+              "song_ids": [
+                "R00019"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00093",
+          "creator_name": "MIKOTO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00097",
+          "creator_name": "馬瀬みさき",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00105",
+              "title": "バラ色アンソロージー",
+              "song_ids": [
+                "R00015"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lyrics_composition": {
+      "label": "作詞 & 作曲",
+      "entries": [
+        {
+          "artist_id": "G00004",
+          "category": "lyrics_composition",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00109",
+              "title": "Pi-Pi-Pit-a-pat！",
+              "song_ids": [
+                "R00019"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00093",
+          "creator_name": "MIKOTO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arrangement": {
+      "label": "編曲",
+      "entries": [
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 1,
+          "creator_id": "C00030",
+          "creator_name": "大久保薫",
+          "work_count": 5,
+          "works": [
+            {
+              "work_id": "W00094",
+              "title": "CHOちょこっとロッケンロール",
+              "song_ids": [
+                "R00003"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00096",
+              "title": "8bit片想い",
+              "song_ids": [
+                "R00005"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00099",
+              "title": "薔薇より美しい人生",
+              "song_ids": [
+                "R00009"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00102",
+              "title": "Misery～愛の天秤～",
+              "song_ids": [
+                "R00012"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00108",
+              "title": "だって大凶じゃん☆",
+              "song_ids": [
+                "R00018"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 2,
+          "creator_id": "C00035",
+          "creator_name": "鈴木俊介",
+          "work_count": 4,
+          "works": [
+            {
+              "work_id": "W00093",
+              "title": "ウブとズル",
+              "song_ids": [
+                "R00002"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00095",
+              "title": "未来ハジマリ",
+              "song_ids": [
+                "R00004"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "song_ids": [
+                "R00008"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00107",
+              "title": "バッターズボックスはどこ？",
+              "song_ids": [
+                "R00017"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 3,
+          "creator_id": "C00009",
+          "creator_name": "平田祥一郎",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00092",
+              "title": "へいらっしゃい！～ニッポンで会いましょう～",
+              "song_ids": [
+                "R00001"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00101",
+              "title": "女で地球は回ってる",
+              "song_ids": [
+                "R00011"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00106",
+              "title": "なじられたって泣けない 愛されたって泣けない",
+              "song_ids": [
+                "R00016"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 4,
+          "creator_id": "C00097",
+          "creator_name": "馬瀬みさき",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00104",
+              "title": "記念日未満",
+              "song_ids": [
+                "R00014"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00105",
+              "title": "バラ色アンソロージー",
+              "song_ids": [
+                "R00015"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00005",
+          "creator_name": "炭竃智弘",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00103",
+              "title": "なんとかなるでしょ",
+              "song_ids": [
+                "R00013"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00109",
+              "title": "Pi-Pi-Pit-a-pat！",
+              "song_ids": [
+                "R00019"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00094",
+          "creator_name": "大沢圭一",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00097",
+              "title": "ガオガオガオ",
+              "song_ids": [
+                "R00006",
+                "R00007"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00004",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00096",
+          "creator_name": "渡部チェル",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00100",
+              "title": "ダイスキだけど付き合えない",
+              "song_ids": [
+                "R00010"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "lyrics_composition_pairs": {
+    "label": "作詞者 × 作曲者",
+    "entries": [
+      {
+        "rank": 1,
+        "lyricist_creator_id": "C00008",
+        "lyricist_name": "星部ショウ",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 3,
+        "works": [
+          {
+            "work_id": "W00098",
+            "title": "夏のイナズマ",
+            "song_ids": [
+              "R00008"
+            ]
+          },
+          {
+            "work_id": "W00102",
+            "title": "Misery～愛の天秤～",
+            "song_ids": [
+              "R00012"
+            ]
+          },
+          {
+            "work_id": "W00107",
+            "title": "バッターズボックスはどこ？",
+            "song_ids": [
+              "R00017"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 2,
+        "works": [
+          {
+            "work_id": "W00092",
+            "title": "へいらっしゃい！～ニッポンで会いましょう～",
+            "song_ids": [
+              "R00001"
+            ]
+          },
+          {
+            "work_id": "W00095",
+            "title": "未来ハジマリ",
+            "song_ids": [
+              "R00004"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 2,
+        "works": [
+          {
+            "work_id": "W00094",
+            "title": "CHOちょこっとロッケンロール",
+            "song_ids": [
+              "R00003"
+            ]
+          },
+          {
+            "work_id": "W00100",
+            "title": "ダイスキだけど付き合えない",
+            "song_ids": [
+              "R00010"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "lyricist_creator_id": "C00019",
+        "lyricist_name": "大森祥子",
+        "composer_creator_id": "C00002",
+        "composer_name": "KOUGA",
+        "work_count": 2,
+        "works": [
+          {
+            "work_id": "W00093",
+            "title": "ウブとズル",
+            "song_ids": [
+              "R00002"
+            ]
+          },
+          {
+            "work_id": "W00106",
+            "title": "なじられたって泣けない 愛されたって泣けない",
+            "song_ids": [
+              "R00016"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00002",
+        "composer_name": "KOUGA",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00104",
+            "title": "記念日未満",
+            "song_ids": [
+              "R00014"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00003",
+        "lyricist_name": "中島卓偉",
+        "composer_creator_id": "C00003",
+        "composer_name": "中島卓偉",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00103",
+            "title": "なんとかなるでしょ",
+            "song_ids": [
+              "R00013"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00030",
+        "composer_name": "大久保薫",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00096",
+            "title": "8bit片想い",
+            "song_ids": [
+              "R00005"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00027",
+        "lyricist_name": "井筒日美",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00101",
+            "title": "女で地球は回ってる",
+            "song_ids": [
+              "R00011"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00061",
+        "lyricist_name": "中村瑛彦",
+        "composer_creator_id": "C00061",
+        "composer_name": "中村瑛彦",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00109",
+            "title": "Pi-Pi-Pit-a-pat！",
+            "song_ids": [
+              "R00019"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00079",
+        "lyricist_name": "西野蒟蒻",
+        "composer_creator_id": "C00097",
+        "composer_name": "馬瀬みさき",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00105",
+            "title": "バラ色アンソロージー",
+            "song_ids": [
+              "R00015"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00093",
+        "lyricist_name": "MIKOTO",
+        "composer_creator_id": "C00093",
+        "composer_name": "MIKOTO",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00097",
+            "title": "ガオガオガオ",
+            "song_ids": [
+              "R00006",
+              "R00007"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00095",
+        "lyricist_name": "ありぼぼ",
+        "composer_creator_id": "C00030",
+        "composer_name": "大久保薫",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00099",
+            "title": "薔薇より美しい人生",
+            "song_ids": [
+              "R00009"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00098",
+        "lyricist_name": "早川響介",
+        "composer_creator_id": "C00098",
+        "composer_name": "早川響介",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00108",
+            "title": "だって大凶じゃん☆",
+            "song_ids": [
+              "R00018"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

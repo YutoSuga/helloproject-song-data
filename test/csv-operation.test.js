@@ -23,6 +23,7 @@ import { createSuccessRecoveryService } from '../src/fn004-success-recovery.js';
 import { createCanonicalManagementService } from '../src/fn004-management-application.js';
 import { completeRow, writeCanonicalTables } from './fixtures/csv-edit.js';
 import selectBase from '../.github/scripts/id-ci-base.cjs';
+import { publishedArtists } from '../site/site-state.js';
 const sourceRoot = new URL('../',import.meta.url), exec = promisify(execFile);
 const currentHighWater = parseHighWater(await readFile(new URL('data/id-high-water.json', sourceRoot)));
 const testId = (namespace, offset = 1) => namespace + String(currentHighWater[namespace] + offset).padStart(5, '0');
@@ -39,9 +40,14 @@ test('all ordinary readers/generators ignore corrupt FN-004 state and gate; byte
   const tables=(await readValidatedCanonical(root)).tables;
   assert.deepEqual(await loadReviewCanonical(root),tables);assert.ok((await loadTitleIndex(root)).size);
   assert.deepEqual(await loadSongTables(root),Object.fromEntries(['artists','works','songs','song_artists','creators','song_creators'].map(n=>[n,tables[n]])));
-  const ranking=aggregateCreatorRankings(await loadCanonicalData(root),'G00001');
-  for(const [path,value] of [['rankings/G00001.json',ranking],['songs/G00001.json',generateSongCatalog(tables)]]) {
-    assert.equal(await readFile(new URL('site/data/'+path,sourceRoot),'utf8'),JSON.stringify(value,null,2)+'\n');
+  const canonical = await loadCanonicalData(root);
+  for (const artistId of Object.keys(publishedArtists)) {
+    const ranking = aggregateCreatorRankings(canonical, artistId);
+    const catalog = generateSongCatalog(tables, artistId);
+    for (const [kind, value] of [['rankings', ranking], ['songs', catalog]]) {
+      const file = new URL(`site/data/${kind}/${artistId}.json`, sourceRoot);
+      assert.equal(await readFile(file, 'utf8'), JSON.stringify(value, null, 2) + '\n');
+    }
   }
   await writeFile(join(root,'data/releases.csv'),'invalid\n');
   for (const reader of [loadCanonicalData,loadSongTables,loadReviewCanonical,loadTitleIndex]) await assert.rejects(reader(root),/releases.csv/);
