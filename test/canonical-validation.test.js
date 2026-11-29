@@ -190,7 +190,7 @@ test("multiple primary artists and per-role artist order are allowed; missing pr
   const data = tables(), song = data.songs[0].song_id;
   data.song_artists = data.song_artists.filter((row) => row.song_id !== song);
   assert.ok(codes(check(data)).includes("PRIMARY_ARTIST_MISSING"));
-  for (const [index, artist] of data.artists.entries()) data.song_artists.push({ song_id: song, artist_id: artist.artist_id, role: index < 2 ? "primary" : "featured", credit_order: index < 2 ? String(index + 1) : "1", source_url: source });
+  for (const [index, artist] of data.artists.entries()) data.song_artists.push({ song_id: song, artist_id: artist.artist_id, role: index < 2 ? "primary" : "featured", credit_order: String(index < 2 ? index + 1 : index - 1), source_url: source });
   assert.equal(check(data).ok, true);
 });
 

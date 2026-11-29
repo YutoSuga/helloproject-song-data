@@ -1,6 +1,6 @@
 import { categoryIds, publishedArtistId } from './creator-catalog-model.js';
 
-export const publishedArtists = { [publishedArtistId]: 'Juice=Juice' };
+export const publishedArtists = { [publishedArtistId]: 'Juice=Juice', G00004: 'ロージークロニクル' };
 const artistKey = 'creator-lab.artist';
 const fieldsByPath = {
   '/': ['artist_id', 'mode'],

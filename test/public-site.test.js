@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { publishedArtists } from '../site/site-state.js';
 const root = resolve(import.meta.dirname, '..');
 const primary = ['/', '/ranking/', '/search/', '/analysis/', '/more/'];
 const detail = ['/creators/detail/', '/songs/detail/', '/analysis/detail/'];
@@ -32,7 +33,9 @@ test('public pages have consistent static navigation, canonical URLs and assets'
     if (!primary.slice(0, 4).includes(page)) assert.equal(artists, undefined);
     else {
       assert.equal((artists.match(/<option /g) ?? []).length, 8);
-      assert.equal((artists.match(/ disabled/g) ?? []).length, 7);
+      assert.equal((artists.match(/ disabled/g) ?? []).length, 8 - Object.keys(publishedArtists).length);
+      const activeOptions = [...artists.matchAll(/<option value="([^"]+)"(?: selected)?>([^<]+)<\/option>/g)];
+      assert.deepEqual(Object.fromEntries(activeOptions.map(([, id, name]) => [id, name])), publishedArtists);
       assert.match(artists, /value="G00001" selected>Juice=Juice/);
     }
   }

@@ -59,9 +59,9 @@ jobs:
         run: npm run ids:validate -- --base "$BASE_SHA"
       - name: Run tests
         run: npm test
-      - name: Validate rankings
+      - name: Validate rankings for all published artists
         run: npm run rankings:validate
-      - name: Validate song catalog and public JSON contract
+      - name: Validate song catalogs for all published artists
         run: npm run songs:validate
       - name: Build static site from canonical CSV
         run: npm run site:build

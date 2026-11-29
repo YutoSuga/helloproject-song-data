@@ -4,7 +4,7 @@
 
 ## 通常workflow
 
-main宛PR、main push、main手動実行で`Test and build`を毎回実行。固定SHA checkout、全14表strict検証、ID台帳差分、全通常回帰、ランキング検証、楽曲JSON契約/再生成一致、site build、生成物差分・未追跡検査。自動commit/pushなし。
+main宛PR、main push、main手動実行で`Test and build`を毎回実行。固定SHA checkout、全14表strict検証、ID台帳差分、全通常回帰、全公開アーティストのランキング検証、楽曲JSON契約/再生成一致、site build、生成物差分・未追跡検査。自動commit/pushなし。
 
 - PR：event pull_request.base.sha → github.sha（検証用merge commit）。公開しない。
 - main push：event before → event after。afterとgithub.sha一致を確認。複数commitをまとめて比較。
