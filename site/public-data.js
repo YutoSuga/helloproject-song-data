@@ -1,6 +1,6 @@
 import { readCreatorRankings } from './creator-catalog-model.js';
 import { readSongCatalog } from './song-catalog-model.js';
-import { isCreatorId, isPublished, isSongId, isWorkId } from './site-state.js';
+import { isCreatorId, isPublished, isSongId, isWorkId, publishedArtists } from './site-state.js';
 
 export const loadError = 'データを表示できません。時間をおいて再読み込みしてください。';
 export const emptyData = '表示できるデータがありません。';
@@ -38,4 +38,11 @@ export function readPairs(data) {
       !Array.isArray(work.song_ids) || !work.song_ids.length || work.song_ids.some(id => !isSongId(id))
     ))) throw new Error('Invalid pair evidence');
   return entries;
+}
+
+// Identity is limited to creators present in the existing published catalogs.
+// Fail the entire lookup if any catalog cannot be read; absence must be proven.
+export async function loadPublishedCreators() {
+  const catalogs = await Promise.all(Object.keys(publishedArtists).map(id => loadData('rankings', id)));
+  return new Map(catalogs.flatMap(data => data.categories.all.entries.map(row => [row.creator_id, row.creator_name])));
 }

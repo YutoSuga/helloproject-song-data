@@ -30,7 +30,7 @@ test('public pages have consistent static navigation, canonical URLs and assets'
     for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css|png))(?:\?[^"]*)?"/g)) await readFile(resolve(root, `site${asset}`));
     assert.doesNotMatch(html, /data-item-|review-state|show-numbers|サンプル|仮データ|mock\.js|mock\.css|Hello! Project Song Database/);
     const artists = html.match(/<select id="artist-select">([\s\S]*?)<\/select>/)?.[1];
-    if (!primary.slice(0, 4).includes(page)) assert.equal(artists, undefined);
+    if (![...primary.slice(0, 4), '/creators/detail/', '/analysis/detail/'].includes(page)) assert.equal(artists, undefined);
     else {
       assert.equal((artists.match(/<option /g) ?? []).length, 8);
       assert.equal((artists.match(/ disabled/g) ?? []).length, 8 - Object.keys(publishedArtists).length);

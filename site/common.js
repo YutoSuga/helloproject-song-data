@@ -1,4 +1,4 @@
-import { isPublished, legacyDestination, pageUrl, pathOf, readSavedArtist, readState, resolveArtist, safeFrom, saveArtist, single } from './site-state.js';
+import { isPublished, legacyDestination, pageUrl, pathOf, readSavedArtist, readState, resolveArtist, safeFrom, saveArtist, single, publishedArtists } from './site-state.js';
 
 export const $ = id => document.getElementById(id);
 export const path = pathOf(location);
@@ -202,4 +202,36 @@ if (typeof document !== 'undefined') {
     refreshLinks(resolveArtist(new URLSearchParams(location.search), readSavedArtist()).artist);
     window.addEventListener('load', restorePosition);
   }
+}
+
+// Detail pages retain their target IDs and use the same pushState URL mechanism.
+export function setupDetailArtist(onChange) {
+  const picker = $('artist-select');
+  // Reuse the existing option order/Coming Soon labels, and the publication registry.
+  for (const [id, name] of Object.entries(publishedArtists)) {
+    let option = [...picker.options].find(option => option.value === id || option.textContent === `${name}（Coming Soon）`);
+    if (!option) { option = element('option', name); picker.append(option); }
+    option.value = id;
+    option.textContent = name;
+    option.disabled = false;
+  }
+  function sync() {
+    picker.value = state().artist_id ?? '';
+    refreshLinks(state().artist_id);
+    const params = new URLSearchParams(location.search);
+    if (!params.has('from') && !['view', 'category', 'q'].some(key => params.has(key))) {
+      const back = $('creator-back') ?? $('detail-back');
+      back.href = path === '/analysis/detail/'
+        ? pageUrl('/analysis/', { artist_id: state().artist_id, tab: 'pairs' })
+        : pageUrl('/search/', { artist_id: state().artist_id, tab: 'creators' });
+    }
+  }
+  sync();
+  picker.addEventListener('change', () => {
+    if (!isPublished(picker.value)) return;
+    update({ artist_id: picker.value });
+    sync();
+    onChange();
+  });
+  window.addEventListener('popstate', () => { sync(); onChange(); });
 }

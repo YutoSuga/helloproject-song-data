@@ -63,11 +63,11 @@ export function listParams({ view, category, q }) {
 
 export { searchCreators as findCreators } from "./creator-name.js";
 
-export function getCreatorDetail(rankings, catalog, creatorId) {
+export function getCreatorDetail(rankings, catalog, creatorId, creators = new Map()) {
   const creator = rankings.categories.all.entries.find(entry => entry.creator_id === creatorId);
-  if (!creator) return null;
+  if (!creator && !creators.has(creatorId)) return null;
   const dates = new Map(catalog.works.map(work => [work.work_id, work.first_release_date]));
-  const works = creator.works.map(work => ({
+  const works = (creator?.works ?? []).map(work => ({
     ...work,
     first_release_date: dates.get(work.work_id) ?? null
   })).sort(compareWorkDates);
@@ -76,7 +76,7 @@ export function getCreatorDetail(rankings, catalog, creatorId) {
     const entry = entries.find(item => item.creator_id === creatorId);
     return { label, rank: entry?.rank ?? null, workCount: entry?.work_count ?? 0 };
   });
-  return { name: creator.creator_name, total: creator.work_count, works, rows };
+  return { name: creator?.creator_name ?? creators.get(creatorId), total: creator?.work_count ?? 0, works, rows };
 }
 
 export function filterCreatorWorks(works, role) {
