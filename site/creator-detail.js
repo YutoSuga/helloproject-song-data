@@ -71,9 +71,15 @@ function renderDetail(detail, songs) {
 }
 
 const message = find('creator-status');
+const retry = find('detail-retry');
+retry.addEventListener('click', () => {
+  find('artist-select').focus();
+  render();
+});
 let generation = 0;
 async function render() {
   const request = ++generation;
+  retry.hidden = true;
   ({ creator_id: creatorId, artist_id: artistId } = state());
   find('creator-content').hidden = true;
   const requestError = detailRequestError(new URLSearchParams(location.search), 'creator_id', isCreatorId, '作家');
@@ -90,7 +96,10 @@ async function render() {
       restorePosition();
     } else status(message, '指定された作家が見つかりません。');
   } catch {
-    if (request === generation) status(message, loadError);
+    if (request === generation) {
+      status(message, loadError);
+      retry.hidden = false;
+    }
   }
 }
 setupDetailArtist(render);

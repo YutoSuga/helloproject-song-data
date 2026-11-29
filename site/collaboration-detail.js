@@ -39,9 +39,15 @@ function workRow(work) {
   return row;
 }
 
+const retry = $('detail-retry');
+retry.addEventListener('click', () => {
+  $('artist-select').focus();
+  render();
+});
 let generation = 0;
 async function render() {
   const request = ++generation;
+  retry.hidden = true;
   ({ artist_id: artist, creator_id: first, partner_id: second } = state());
   $('collaboration-content').hidden = true;
   const params = new URLSearchParams(location.search);
@@ -95,7 +101,10 @@ async function render() {
       restorePosition();
     }
   } catch {
-    if (request === generation) status(message, loadError);
+    if (request === generation) {
+      status(message, loadError);
+      retry.hidden = false;
+    }
   }
 }
 
