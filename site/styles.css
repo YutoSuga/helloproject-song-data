@@ -851,3 +851,14 @@ div.lab-tabs[role=tablist] { flex-wrap: nowrap; }
   #creator-overview, #collaboration-total,
   #creator-collaborators, #collaboration-breakdown { margin-block: 8px; }
 }
+
+/* Keep the document still without changing its available width when the dialog opens. */
+html:has(#breakdown-dialog) {
+  scrollbar-gutter: stable;
+}
+html:has(#breakdown-dialog[open]) {
+  overflow: hidden;
+}
+#breakdown-dialog {
+  overscroll-behavior: contain;
+}
