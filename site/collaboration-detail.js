@@ -1,16 +1,14 @@
 import { compareCreatorNames, creatorName, creatorReadings } from './creator-name.js';
 import { collaborationRecordings, groupRecordings, roleBreakdown, creditName, creditsInRole } from './collaboration-credits.js';
-import { $, detailLink, element, restorePosition, setupDetail, status, update } from './common.js';
+import { $, detailLink, element, restorePosition, setupDetail, setupDetailArtist, state, status, update } from './common.js';
 import { collaborationIndex, pairKey, selfCollaboration } from './collaborators.js';
 import { ALL_ROLE_LABELS } from './creator-roles.js';
-import { loadData, loadError, readPairs } from './public-data.js';
+import { loadData, loadError, readPairs, loadPublishedCreators } from './public-data.js';
 import { detailRequestError, isCreatorId } from './site-state.js';
 
-const { artist_id: artist, creator_id: first, partner_id: second } = setupDetail($('detail-back'), 'pairs');
+setupDetail($('detail-back'), 'pairs');
+let artist, first, second;
 const message = $('data-status');
-const params = new URLSearchParams(location.search);
-const error = detailRequestError(params, 'creator_id', isCreatorId, '共同制作楽曲')
-  || detailRequestError(params, 'partner_id', isCreatorId, '共同制作楽曲');
 
 function workRow(work) {
   const row = element('li');
@@ -41,24 +39,40 @@ function workRow(work) {
   return row;
 }
 
-if (error) status(message, error);
-else {
+const retry = $('detail-retry');
+retry.addEventListener('click', () => {
+  $('artist-select').focus();
+  render();
+});
+let generation = 0;
+async function render() {
+  const request = ++generation;
+  retry.hidden = true;
+  ({ artist_id: artist, creator_id: first, partner_id: second } = state());
+  $('collaboration-content').hidden = true;
+  const params = new URLSearchParams(location.search);
+  const error = detailRequestError(params, 'creator_id', isCreatorId, '共同制作楽曲')
+    || detailRequestError(params, 'partner_id', isCreatorId, '共同制作楽曲');
+  if (error) return status(message, error);
+  status(message, 'データを読み込んでいます。');
   try {
     const self = first === second;
     const rankings = loadData('rankings', artist);
-    const [catalog, ranking] = await Promise.all([
-      loadData('songs', artist), self ? rankings : rankings.catch(() => null)
+    const [catalog, ranking, creators] = await Promise.all([
+      loadData('songs', artist), rankings, loadPublishedCreators()
     ]);
-    const { creators, pairs } = collaborationIndex(catalog.works);
+    if (request !== generation) return;
+    const { pairs } = collaborationIndex(catalog.works);
     if (!creators.has(first) || !creators.has(second)) status(message, '指定された作家が見つかりません。');
     else {
       update({}, { replace: true });
       const works = self ? selfCollaboration(readPairs(ranking), catalog.works, first)
         : pairs.get(pairKey(first, second))?.works ?? [];
-      $('collaboration-artist').textContent = catalog.artist.name;
+
       const readings = creatorReadings(ranking);
       const authors = [...new Set([first, second])].map(id => creatorName(id, creators.get(id), readings)).sort(compareCreatorNames);
       const heading = $('collaboration-creators');
+      heading.replaceChildren();
       for (const [index, author] of authors.entries()) {
         if (index) heading.append(' × ');
         heading.append(detailLink('creator', author.creator_id, author.creator_name, artist));
@@ -79,7 +93,7 @@ else {
         return row;
       }));
       $('breakdown-note').hidden = !works.length;
-      if (!works.length) $('collaboration-breakdown').append(element('li', '該当する内訳はありません。'));
+      if (!works.length) $('collaboration-breakdown').append(element('li', '共同制作実績はありません。'));
       $('collaboration-works').replaceChildren(...recordings.map(workRow));
       $('collaboration-empty').hidden = works.length > 0;
       $('collaboration-content').hidden = false;
@@ -87,6 +101,12 @@ else {
       restorePosition();
     }
   } catch {
-    status(message, loadError);
+    if (request === generation) {
+      status(message, loadError);
+      retry.hidden = false;
+    }
   }
 }
+
+setupDetailArtist(render);
+await render();

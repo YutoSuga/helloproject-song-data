@@ -34,12 +34,14 @@
 <main id="main" tabindex="-1">
 <a id="creator-back" class="creator-back" href="/search/?tab=creators"><span aria-hidden="true">‹</span>作家検索へ戻る</a>
   <h1 id="creator-heading">作家詳細</h1>
+  <label class="field">アーティスト<select id="artist-select"><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option value="G00001" selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option disabled>OCHA NORMA（Coming Soon）</option><option value="G00004">ロージークロニクル</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
   <p id="creator-status" role="status">読み込み中…</p>
+  <button id="detail-retry" type="button" hidden>再試行</button>
   <div id="creator-content" hidden>
     <p id="creator-overview"></p>
     <div class="creator-overview-grid">
       <section aria-labelledby="creator-ranks-heading">
-      <h2 id="creator-ranks-heading">順位と担当曲数</h2>
+      <h2 id="creator-ranks-heading">順位と提供曲数</h2>
       <table class="creator-ranks" aria-labelledby="creator-ranks-heading">
         <thead><tr><th scope="col">カテゴリ</th><th scope="col">順位</th><th scope="col">曲数</th></tr></thead>
         <tbody id="creator-ranks"></tbody>
@@ -48,12 +50,12 @@
       <section aria-labelledby="collaborators-heading">
         <h2 id="collaborators-heading">共同制作者 TOP3</h2>
         <ol id="creator-collaborators" class="lab-list"></ol>
-        <p id="collaborators-empty" hidden>共同制作楽曲はありません。</p>
+        <p id="collaborators-empty" hidden>共同制作実績はありません。</p>
         <p><a id="creator-analyze" href="/analysis/?tab=creator">この作家を分析する ›</a></p>
       </section>
     </div>
     <section aria-labelledby="creator-works-heading">
-      <h2 id="creator-works-heading">担当楽曲</h2>
+      <h2 id="creator-works-heading">提供楽曲一覧</h2>
       <div class="category-tabs creator-work-filters" role="group" aria-label="担当役割で絞り込み">
         <button class="tab" type="button" data-role="all" aria-pressed="true">すべて</button>
         <button class="tab" type="button" data-role="lyrics" aria-pressed="false">作詞</button>
