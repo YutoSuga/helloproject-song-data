@@ -31,7 +31,7 @@
 </nav></aside>
 <div class="content">
 <a class="sp-brand" data-home href="/">ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a>
-<main id="main" tabindex="-1">
+<main id="main" class="artist-detail" tabindex="-1">
 <a class="creator-back" id="detail-back" href="/analysis/">‹ 分析へ戻る</a>
 <h1>共同制作楽曲</h1>
 <label class="field">アーティスト<select id="artist-select"><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option value="G00001" selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option disabled>OCHA NORMA（Coming Soon）</option><option value="G00004">ロージークロニクル</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
@@ -41,8 +41,10 @@
   <h2 id="collaboration-creators"></h2>
   <p id="collaboration-total"></p>
   <section aria-labelledby="breakdown-heading">
-    <h2 id="breakdown-heading">共同制作の内訳</h2>
-    <p id="breakdown-note">同じ楽曲でも音源によって担当構成が異なる場合があるため、内訳の合計は共同制作曲数と一致しないことがあります。</p>
+    <div class="breakdown-header">
+      <h2 id="breakdown-heading">共同制作の内訳</h2>
+      <button id="breakdown-help" type="button" aria-label="共同制作の内訳について" aria-haspopup="dialog" aria-controls="breakdown-dialog"><span aria-hidden="true">ⓘ</span></button>
+    </div>
     <ul id="collaboration-breakdown" class="lab-list"></ul>
   </section>
   <section aria-labelledby="works-heading">
@@ -51,6 +53,14 @@
     <ul id="collaboration-works" class="lab-list"></ul>
   </section>
 </div>
+<dialog id="breakdown-dialog" aria-labelledby="breakdown-dialog-title" aria-describedby="breakdown-description">
+  <form method="dialog">
+    <button class="dialog-close" type="submit" aria-label="閉じる" autofocus>×</button>
+    <h2 id="breakdown-dialog-title">共同制作の内訳について</h2>
+    <p id="breakdown-description">同じ楽曲でも音源によって担当構成が異なる場合があるため、内訳の合計は共同制作曲数と一致しないことがあります。</p>
+    <button type="submit">閉じる</button>
+  </form>
+</dialog>
 </main>
 <footer>ハロプロ作家研究所 · 非公式ファンサイト</footer>
 </div>

@@ -89,3 +89,7 @@ dialog::backdrop { background: #35212880; }
 #mock-breakdown { max-width: 680px; margin-inline: 0; }
 #mock-breakdown .mock-breakdown-row > :last-child { white-space: nowrap; }
 @media (max-width: 1023px) { #mock-breakdown { max-width: none; } }
+
+.mock-breakdown-header { display: flex; align-items: center; }
+.mock-breakdown-header button { min-width: 44px; border: 0; background: transparent; color: var(--accent); }
+.mock-dialog-close { float: right; min-width: 44px; }
