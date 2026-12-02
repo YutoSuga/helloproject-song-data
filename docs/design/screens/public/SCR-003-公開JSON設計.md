@@ -91,3 +91,7 @@ schema_version 1の契約を維持する。SCR-003検索に加え、[SCR-004 楽
 ## 作家名の読み仮名
 
 `rankings/{artist_id}.json` の `categories.all.entries[].name_kana` を作家IDで参照する。値は `data/creators.csv` から正式なランキング生成処理で取り込み、空欄は `null` として出力する。旧JSONでの省略も未登録として扱う。楽曲JSONの作家情報は既存の形式を使う。
+
+### 集計画面のカバー除外
+
+ランキングJSONの `cover_scope.work_ids` と `cover_scope.song_count` を使用する。値は対象アーティストのprimary音源をcanonical CSVから抽出して生成する。カバー込みの既存フィールドと楽曲JSONを検索・詳細に使用する。生成規則は [FN-001](../../functions/FN-001-ランキング集計仕様.md) を参照。

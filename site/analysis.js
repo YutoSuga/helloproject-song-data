@@ -1,3 +1,4 @@
+import { pairsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorName, creatorReadings } from './creator-name.js';
 import { $, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
 import { allCollaborations, analyzeCollaborators, collaborationIndex } from './collaborators.js';
@@ -9,7 +10,8 @@ import { emptyData, loadData, loadError, loading, readPairs } from './public-dat
 const results = $('results');
 const summary = $('summary');
 const message = $('data-status');
-const flags = { lyrics: $('pair-lyrics'), composition: $('pair-composition'), include_self: $('include-self') };
+const retry = $('analysis-retry');
+const flags = { include_cover: $('include-cover'), lyrics: $('pair-lyrics'), composition: $('pair-composition'), include_self: $('include-self') };
 const evidenceKeys = { lyricist_id: null, composer_id: null, partner_id: null };
 let request = 0;
 
@@ -39,6 +41,8 @@ async function render(restore = false, originalParams) {
   const token = ++request;
   let current = state();
   const raw = originalParams ?? new URLSearchParams(location.search);
+  retry.hidden = true;
+  for (const [key, control] of Object.entries(flags)) control.checked = current[key] === '1';
   const pairs = current.tab === 'pairs';
   const directed = pairs && current.mode === 'lyrics_composition';
   syncTabs(current.tab);
@@ -51,16 +55,20 @@ async function render(restore = false, originalParams) {
   status($('analysis-notice'), '');
   const kind = directed ? 'rankings' : 'songs';
   const source = `${kind}/${current.artist_id}/${current.tab}`;
-  if (results.dataset.source !== source) {
+  const filter = current.include_cover ?? '0';
+  if (results.dataset.source !== source || results.dataset.cover !== filter) {
     results.replaceChildren();
     summary.textContent = $('pair-condition').textContent = '';
     status(message, loading);
-    syncPicker(new Map());
+    if (results.dataset.source !== source) syncPicker(new Map());
   }
   try {
     const [data, rankings] = await Promise.all([
       loadData(kind, current.artist_id),
-      directed ? null : loadData('rankings', current.artist_id).catch(() => null)
+      directed ? null : loadData('rankings', current.artist_id).catch(error => {
+        if (!current.include_cover) throw error;
+        return null;
+      })
     ]);
     const readings = creatorReadings(directed ? data : rankings);
     if (token !== request) return;
@@ -80,9 +88,11 @@ async function render(restore = false, originalParams) {
     for (const [key, control] of Object.entries(flags)) control.checked = Boolean(current[key]);
     flags.lyrics.disabled = flags.composition.disabled = !current.creator_id;
     syncPicker(new Map([...creators].map(([id, name]) => [id, creatorName(id, name, readings)])), current.creator_id);
+    const scope = current.include_cover ? null : readCoverScope(directed ? data : rankings);
+    const works = directed ? [] : scope ? withoutCoverWorks(data.works, scope) : data.works;
     if (pairs) {
-      const all = directed ? [] : allCollaborations(data.works);
-      const entries = directed ? rankVisiblePairs(published, current)
+      const all = directed ? [] : allCollaborations(works);
+      const entries = directed ? rankVisiblePairs(scope ? pairsWithoutCovers(published, scope) : published, current)
         : current.creator_id ? all.filter(row => [row.first, row.second].includes(current.creator_id)) : all;
       const roles = current.lyrics && current.composition ? '作詞・作曲の両方'
         : current.lyrics ? '作詞' : current.composition ? '作曲' : '作詞または作曲';
@@ -94,27 +104,30 @@ async function render(restore = false, originalParams) {
         ? '条件に一致する組み合わせがありません。' + (current.lyrics && current.composition && !current.include_self
           ? '「同一作家の組み合わせを含む」を選択すると対象を表示できます。' : '') : emptyData);
       results.replaceChildren(...entries.map(row => pairRow(row, current.artist_id, undefined, readings)));
-      if (directed && entries.some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {
+      if (directed && current.lyricist_id && current.composer_id && rankVisiblePairs(published, current).some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {
         location.replace(collaborationLink(current.lyricist_id, current.composer_id, current.artist_id, '').href);
         return;
       }
     } else {
       $('pair-condition').textContent = '';
-      const { assigned, entries } = analyzeCollaborators(data.works, current.creator_id);
+      const { assigned, entries } = analyzeCollaborators(works, current.creator_id);
       summary.textContent = current.creator_id ? `担当作品数：${assigned}作品 · 共同制作作家数：${entries.length}作家` : '';
       status(message, !creators.size ? emptyData : !current.creator_id ? '分析する作家を選択してください。'
         : !entries.length ? '共同制作相手が見つかりません。' : '');
       results.replaceChildren(...entries.map(row => collaboratorRow(row, current.creator_id, current.artist_id, entries[0].work_count)));
-      if (entries.some(row => row.creator_id === current.partner_id)) {
+      if (current.partner_id && analyzeCollaborators(data.works, current.creator_id).entries.some(row => row.creator_id === current.partner_id)) {
         location.replace(collaborationLink(current.creator_id, current.partner_id, current.artist_id, '').href);
         return;
       }
     }
     if (Object.keys(evidenceKeys).some(key => raw.has(key))) update(evidenceKeys, { replace: true });
     results.dataset.source = source;
+    results.dataset.cover = filter;
   } catch {
     if (token !== request) return;
     status(message, loadError);
+    retry.hidden = false;
+    delete results.dataset.source;
     results.replaceChildren();
     summary.textContent = $('pair-condition').textContent = '';
     syncPicker(new Map());
@@ -124,4 +137,8 @@ async function render(restore = false, originalParams) {
 
 const initialQuery = new URLSearchParams(location.search);
 setupArtist(render);
+retry.addEventListener('click', async () => {
+  await render();
+  if (retry.hidden && document.activeElement === document.body) flags.include_cover.focus();
+});
 render(true, initialQuery);

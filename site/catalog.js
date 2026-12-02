@@ -1,3 +1,4 @@
+import { pairsWithoutCovers, rankingsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorReadings } from './creator-name.js';
 import { allCollaborations } from './collaborators.js';
 import { pageUrl } from './site-state.js';
@@ -13,6 +14,8 @@ const summary = $('summary');
 const query = $('query');
 const sort = $('song-sort');
 const retry = $('search-retry');
+const counts = $('aggregate-counts');
+const cover = $('include-cover');
 const isHome = path === '/';
 const isSearch = path === '/search/';
 const list = $('ranking') ?? $('results');
@@ -22,21 +25,28 @@ function populate(list, rows, render) {
   list.replaceChildren(...(rows.length ? rows.map(render) : [element('li', emptyData)]));
 }
 
-function renderHome(data, artist) {
+function renderCounts(data) {
   const all = data.categories.all.entries;
   const { target_work_count, primary_song_count } = data.summary ?? {};
   if (![target_work_count, primary_song_count].every(value => Number.isSafeInteger(value) && value >= 0)) throw new Error('Invalid totals');
-  summary.replaceChildren(...[['作品数', target_work_count], ['音源数', primary_song_count], ['作家数', all.length]].map(([label, value]) => {
+  counts.replaceChildren(...[['作品数', target_work_count], ['音源数', primary_song_count], ['作家数', all.length]].map(([label, value]) => {
     const cell = element('div');
     cell.append(element('dt', label), element('dd', value.toLocaleString('ja-JP')));
     return cell;
   }));
+  counts.hidden = false;
+}
+
+function renderHome(data, artist) {
+  renderCounts(data);
+  const all = data.categories.all.entries;
   populate($('top-creators'), topThree(all), row =>
     rankRow(row, detailLink('creator', row.creator_id, row.creator_name, artist), all[0].work_count));
   $('dashboard').hidden = false;
 }
 
 function renderRanking(data, { artist_id, category }) {
+  renderCounts(data);
   const rows = data.categories[category].entries;
   summary.textContent = rows.length ? `${rows.length}作家 / 延べ${rows.reduce((total, row) => total + row.work_count, 0)}曲（作家ごとの曲数の合計）` : '';
   list.replaceChildren(...rows.map(row => rankRow(row, detailLink('creator', row.creator_id, row.creator_name, artist_id))));
@@ -76,14 +86,15 @@ async function render(restore = false, live = false) {
   const token = ++request;
   const current = state();
   const songs = isSearch && current.tab === 'songs';
+  if (cover) cover.checked = current.include_cover === '1';
   const direction = current.mode === 'lyrics_composition';
   if (isHome) {
     for (const button of $('pair-mode').querySelectorAll('button')) button.setAttribute('aria-pressed', button.dataset.mode === (current.mode ?? 'all'));
     $('analyze-pairs').href = pageUrl('/analysis/', { artist_id: current.artist_id, tab: 'pairs', mode: current.mode });
   }
   syncTabs?.(current.tab ?? current.category);
+  if (retry) retry.hidden = true;
   if (isSearch) {
-    retry.hidden = true;
     if (!live) query.value = current.q ?? '';
     $('query-label').textContent = songs ? '曲名・作家名' : '作家名・読み仮名';
     $('sort-field').hidden = !songs;
@@ -91,6 +102,7 @@ async function render(restore = false, live = false) {
     if (!live) query.disabled = sort.disabled = true;
   }
   if (!live) {
+    if (counts) counts.hidden = true;
     if (isHome) $('dashboard').hidden = true;
     else {
       list.replaceChildren();
@@ -103,12 +115,13 @@ async function render(restore = false, live = false) {
     if (token !== request) return;
     let text;
     if (isHome) {
-      renderHome(data, current.artist_id);
+      renderHome(rankingsWithoutCovers(data), current.artist_id);
       status(message, '');
       $('top-pairs').replaceChildren(element('li', loading));
       try {
-        const pairs = direction ? rankVisiblePairs(readPairs(data))
-          : allCollaborations((await loadData('songs', current.artist_id)).works);
+        const scope = readCoverScope(data);
+        const pairs = direction ? rankVisiblePairs(pairsWithoutCovers(readPairs(data), scope))
+          : allCollaborations(withoutCoverWorks((await loadData('songs', current.artist_id)).works, scope));
         if (token !== request) return;
         const readings = creatorReadings(data);
         populate($('top-pairs'), topThree(pairs), row => pairRow(row, current.artist_id, pairs[0].work_count, readings));
@@ -120,7 +133,7 @@ async function render(restore = false, live = false) {
     else if (isSearch) {
       query.disabled = sort.disabled = false;
       text = renderSearch(data, current);
-    } else text = renderRanking(data, current);
+    } else text = renderRanking(current.include_cover ? data : rankingsWithoutCovers(data), current);
     status(message, text);
   } catch {
     if (token !== request) return;
@@ -131,6 +144,10 @@ async function render(restore = false, live = false) {
 }
 
 setupArtist(render);
+cover?.addEventListener('change', () => {
+  update({ include_cover: cover.checked ? '1' : null }, { keepPosition: true });
+  render(true);
+});
 $('pair-mode')?.addEventListener('click', event => {
   const mode = event.target.closest('[data-mode]')?.dataset.mode;
   if (!mode || mode === (state().mode ?? 'all')) return;
@@ -141,7 +158,7 @@ retry?.addEventListener('click', async () => {
   const previous = location.href;
   await render();
   if (location.href === previous && document.activeElement === document.body) {
-    (retry.hidden ? query : retry).focus();
+    (retry.hidden ? query ?? cover : retry).focus();
   }
 });
 query?.addEventListener('input', () => {
