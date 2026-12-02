@@ -9,6 +9,29 @@ import { detailRequestError, isCreatorId } from './site-state.js';
 setupDetail($('detail-back'), 'pairs');
 let artist, first, second;
 const message = $('data-status');
+const help = $('breakdown-help');
+const dialog = $('breakdown-dialog');
+
+help.addEventListener('click', () => {
+  help.focus({ preventScroll: true });
+  dialog.showModal();
+});
+dialog.addEventListener('close', () => help.focus({ preventScroll: true }));
+
+function isBackdrop(event) {
+  if (event.target !== dialog) return false;
+  const { left, right, top, bottom } = dialog.getBoundingClientRect();
+  return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+}
+
+let startedOnBackdrop = false;
+dialog.addEventListener('pointerdown', event => {
+  startedOnBackdrop = isBackdrop(event);
+});
+dialog.addEventListener('click', event => {
+  if (startedOnBackdrop && isBackdrop(event)) dialog.close();
+  startedOnBackdrop = false;
+});
 
 function workRow(work) {
   const row = element('li');
@@ -92,7 +115,6 @@ async function render() {
         row.append(label, element('span', `${count}曲`, 'lab-count'));
         return row;
       }));
-      $('breakdown-note').hidden = !works.length;
       if (!works.length) $('collaboration-breakdown').append(element('li', '共同制作実績はありません。'));
       $('collaboration-works').replaceChildren(...recordings.map(workRow));
       $('collaboration-empty').hidden = works.length > 0;

@@ -826,3 +826,39 @@ div.lab-tabs[role=tablist] { flex-wrap: nowrap; }
 @media (max-width:1023px) { #collaboration-breakdown { max-width: none; } }
 
 .collaboration-credit-part { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+
+.breakdown-header {
+  display: flex;
+  align-items: center;
+  margin-block: 18px;
+}
+.breakdown-header h2 {
+  margin: 0;
+}
+.breakdown-header button {
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+}
+
+@media (max-width:1023px) {
+  .artist-detail > h1 { margin-block: 4px 8px; }
+  .artist-detail > .field { margin-block: 8px; }
+  .artist-detail > div > h2, .artist-detail section > h2, .artist-detail .breakdown-header { margin-block: 10px; }
+  .artist-detail .creator-ranks { margin-block: 8px 12px; }
+  #creator-overview, #collaboration-total,
+  #creator-collaborators, #collaboration-breakdown { margin-block: 8px; }
+}
+
+/* Keep the document still without changing its available width when the dialog opens. */
+html:has(#breakdown-dialog) {
+  scrollbar-gutter: stable;
+}
+html:has(#breakdown-dialog[open]) {
+  overflow: hidden;
+}
+#breakdown-dialog {
+  overscroll-behavior: contain;
+}
