@@ -168,3 +168,85 @@ test('loading, request failure, retry and stale artist responses', async () => w
   assert.deepEqual(await total(page), ['18', '19', '19']);
   assert(await page.locator('#include-cover').isChecked());
 }));
+
+test('legacy analysis evidence follows the active filter and falls back to the artist’s analysis home', async () => withPage(async page => {
+  const prefix = '/analysis/?' + juice;
+  for (const [query, invalid] of [
+    ['&mode=lyrics_composition&lyricist_id=C00014&composer_id=C00015', '&lyricist_id=bad'],
+    ['&tab=creator&creator_id=C00015&partner_id=C00014', '&tab=creator&creator_id=C00015&partner_id=C99999']
+  ]) {
+    await go(page, prefix + query + '&include_cover=1');
+    await page.locator('#collaboration-content').waitFor();
+    assert.equal(await page.locator('#collaboration-works > li').count(), 1);
+    await page.locator('#detail-back').click();
+    await page.locator('#results li').first().waitFor();
+    assert(await page.locator('#include-cover').isChecked());
+
+    for (const suffix of [query, invalid + '&include_cover=1']) {
+      await go(page, prefix + suffix);
+      await page.waitForURL(url => url.pathname === '/analysis/' && url.search === '?' + juice + '&tab=pairs');
+      await page.locator('#results li').first().waitFor();
+      assert.equal(await page.locator('#include-cover').isChecked(), false);
+      assert.equal(await page.locator('[data-mode=all]').getAttribute('aria-pressed'), 'true');
+    }
+  }
+
+  await page.locator('#results .lab-count').first().click();
+  await page.locator('#collaboration-content').waitFor();
+  assert.equal(await page.locator('#collaboration-works > li').count(), 12);
+
+  await go(page, '/analysis/?artist_id=' + rosie + '&tab=creator&creator_id=C00015&partner_id=bad');
+  await page.waitForURL(url => url.pathname === '/analysis/' && url.search === '?artist_id=' + rosie + '&tab=pairs');
+  await page.locator('#results li').first().waitFor();
+  assert.equal(await page.locator('#artist-select').inputValue(), rosie);
+}));
+
+test('retry refetches rejected cover data without reloading and keeps failures distinct from zero', async () => withPage(async page => {
+  const { cover_scope, ...missingScope } = ranking;
+  const zeroRanking = {
+    ...ranking,
+    summary: { target_work_count: 0, primary_song_count: 0 },
+    cover_scope: { work_ids: [], song_count: 0 },
+    lyrics_composition_pairs: { ...ranking.lyrics_composition_pairs, entries: [] },
+    categories: Object.fromEntries(Object.entries(ranking.categories).map(([key, category]) =>
+      [key, { ...category, entries: [] }]))
+  };
+  const pattern = '**/data/rankings/G00001.json';
+  for (const [path, query, retryId, ready] of [
+    ['/ranking/', '', '#search-retry', '#ranking li'],
+    ['/analysis/', '&mode=lyrics_composition', '#analysis-retry', '#results li'],
+    ['/analysis/', '&tab=creator&creator_id=C00028', '#analysis-retry', '#results li'],
+    ['/', '', null, '#top-creators li']
+  ]) {
+    let requests = 0;
+    await page.route(pattern, route => {
+      requests++;
+      return route.fulfill({ json: requests === 1 ? missingScope : path === '/ranking/' ? zeroRanking : ranking,
+        status: retryId && requests === 2 ? 503 : 200 });
+    });
+    await go(page, path + '?' + juice + query);
+    const error = page.getByText(/データを表示できません/);
+    await error.waitFor();
+    if (retryId) {
+      await page.evaluate(() => { window.retryTestMarker = true; });
+      await page.locator(retryId).click();
+      await error.waitFor();
+      assert.equal(requests, 2);
+      assert.deepEqual(await total(page), []);
+      await page.locator(retryId).click();
+      if (path !== '/ranking/') await page.locator(ready).first().waitFor();
+      if (path === '/ranking/') {
+        await page.getByText('表示できるデータがありません。').waitFor();
+        assert.deepEqual(await total(page), ['0', '0', '0']);
+      }
+      assert.equal(requests, 3);
+      assert(await page.evaluate(() => window.retryTestMarker));
+    } else {
+      await page.reload();
+      await page.locator(ready).first().waitFor();
+      assert.equal(requests, 2);
+      assert.deepEqual(await total(page), ['80', '105', '77']);
+    }
+    await page.unroute(pattern);
+  }
+}));

@@ -5,7 +5,7 @@ import { pageUrl } from './site-state.js';
 import { $, detailLink, element, path, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
 import { findCreators } from './creator-catalog-model.js';
 import { selectWorks } from './song-catalog-model.js';
-import { emptyData, loadData, loadError, loading, readPairs } from './public-data.js';
+import { emptyData, invalidateData, loadData, loadError, loading, readPairs } from './public-data.js';
 import { rankVisiblePairs } from './pair-analysis.js';
 import { pairRow, rankRow, topThree } from './ranking-view.js';
 
@@ -156,6 +156,7 @@ $('pair-mode')?.addEventListener('click', event => {
 });
 retry?.addEventListener('click', async () => {
   const previous = location.href;
+  if (cover) invalidateData('rankings', state().artist_id);
   await render();
   if (location.href === previous && document.activeElement === document.body) {
     (retry.hidden ? query ?? cover : retry).focus();

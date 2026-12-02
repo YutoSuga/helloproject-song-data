@@ -8,6 +8,10 @@ export const loading = 'データを読み込んでいます。';
 const cache = new Map();
 const readers = { rankings: readCreatorRankings, songs: readSongCatalog };
 
+export function invalidateData(kind, artist) {
+  cache.delete(`${kind}/${artist}.json`);
+}
+
 export function loadData(kind, artist) {
   if (!isPublished(artist) || !Object.hasOwn(readers, kind)) throw new Error('Unknown data source');
   const key = `${kind}/${artist}.json`;
@@ -19,7 +23,7 @@ export function loadData(kind, artist) {
       })
       .then(data => readers[kind](data, artist))
       .catch(error => {
-        cache.delete(key);
+        if (cache.get(key) === pending) cache.delete(key);
         throw error;
       });
     cache.set(key, pending);
