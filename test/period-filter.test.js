@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { periodIndex, periodEntries, periodRankings } from '../site/period-filter.js';
+import { readPairs } from '../site/public-data.js';
 import { allCollaborations } from '../site/collaborators.js';
 import { rankingsWithoutCovers, withoutCoverWorks } from '../site/cover-filter.js';
 const read = path => readFile(new URL('../site/data/' + path, import.meta.url), 'utf8').then(JSON.parse);
@@ -18,15 +19,15 @@ test('all-period regression and yearly partition for every creator/category/pair
       }
       const expected = id === 'G00001' ? include ? [91,118,88] : [80,105,77] : [18,19,19];
       assert.deepEqual([actual.summary.target_work_count,actual.summary.primary_song_count,actual.categories.all.entries.length], expected);
-      for (const rows of [...Object.values(ranked.categories).map(c => c.entries), allCollaborations(works), include ? data.pairs?.entries ?? [] : []]) {
+      for (const rows of [...Object.values(ranked.categories).map(c => c.entries), allCollaborations(works), readPairs(data).map(row => ({...row,works: row.works.filter(w => works.some(work => work.work_id === w.work_id))})).filter(row => row.works.length)]) {
         const totals = new Map();
         for (let y = Math.min(...dates.values()); y <= Math.max(...dates.values()); y++) {
           for (const row of periodEntries(rows, dates, {year_from:y,year_to:y})) {
-            const key = row.creator_id ?? `${row.first}:${row.second}`;
+            const key = row.creator_id ?? `${row.first ?? row.lyricist_creator_id}:${row.second ?? row.composer_creator_id}`;
             totals.set(key,(totals.get(key) ?? 0)+row.work_count);
           }
         }
-        for (const row of rows) assert.equal(totals.get(row.creator_id ?? `${row.first}:${row.second}`),row.work_count);
+        for (const row of rows) assert.equal(totals.get(row.creator_id ?? `${row.first ?? row.lyricist_creator_id}:${row.second ?? row.composer_creator_id}`),row.works.length);
       }
     }
   }

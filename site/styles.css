@@ -880,3 +880,8 @@ html:has(#breakdown-dialog[open]) {
   .period-row select { flex: 1; }
   .period-row { width: 100%; }
 }
+.period-row button { flex: none; white-space: nowrap; }
+@media (min-width: 601px) {
+  .period-field { flex: 0 0 auto; }
+  .period-row select { width: 114px; }
+}

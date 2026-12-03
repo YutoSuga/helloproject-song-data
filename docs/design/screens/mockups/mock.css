@@ -99,3 +99,5 @@ dialog::backdrop { background: #35212880; }
 .period-row {display:flex; align-items:center; gap:6px;}
 .aggregate-controls .checkbox {display:flex; align-items:center; min-height:44px;}
 @media(max-width:600px){.aggregate-controls {display:grid;gap:6px}.period-row select{min-width:0;flex:1}}
+.period-row button {flex:none;white-space:nowrap;}
+@media(min-width:601px){.period-field{flex:0 0 auto}.period-row select{width:114px}}
