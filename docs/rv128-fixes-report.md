@@ -40,7 +40,7 @@ Chromium、Juice=Juice、検索語なし、画面高900px、スクロール位�
 - [390px楽曲検索](screenshots/final-layout/review-fixes/search-songs-390.png)／[作家検索](screenshots/final-layout/review-fixes/search-creators-390.png)
 - [作家検索モック](screenshots/final-layout/review-fixes/creator-search-mock.png)
 
-順位表画像には4主要見出しのうち上部セクションを含む。全画面の既存画像は第一弾の保存先に維持し、修正箇所の画像のみ追加した。
+[4主要見出しの全画面画像](screenshots/final-layout/review-fixes/headings-390.png)も保存。全画面の既存画像は第一弾の保存先に維持し、修正箇所の画像のみ追加した。
 
 ## 検証
 
