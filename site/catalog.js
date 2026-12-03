@@ -1,3 +1,5 @@
+import { mountPeriod } from './period-controls.js';
+import { periodRankings } from './period-filter.js';
 import { pairsWithoutCovers, rankingsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorReadings } from './creator-name.js';
 import { allCollaborations } from './collaborators.js';
@@ -20,6 +22,7 @@ const isHome = path === '/';
 const isSearch = path === '/search/';
 const list = $('ranking') ?? $('results');
 let request = 0;
+const syncPeriod = mountPeriod(render);
 
 function populate(list, rows, render) {
   list.replaceChildren(...(rows.length ? rows.map(render) : [element('li', emptyData)]));
@@ -133,7 +136,15 @@ async function render(restore = false, live = false) {
     else if (isSearch) {
       query.disabled = sort.disabled = false;
       text = renderSearch(data, current);
-    } else text = renderRanking(current.include_cover ? data : rankingsWithoutCovers(data), current);
+    } else {
+      const catalog = await loadData('songs', current.artist_id);
+      if (token !== request) return;
+      syncPeriod(catalog.works);
+      const selected = state();
+      const filtered = selected.include_cover ? data : rankingsWithoutCovers(data);
+      const works = selected.include_cover ? catalog.works : withoutCoverWorks(catalog.works, readCoverScope(data));
+      text = renderRanking(periodRankings(filtered, works, selected), selected);
+    }
     status(message, text);
   } catch {
     if (token !== request) return;
@@ -156,7 +167,7 @@ $('pair-mode')?.addEventListener('click', event => {
 });
 retry?.addEventListener('click', async () => {
   const previous = location.href;
-  if (cover) invalidateData('rankings', state().artist_id);
+  if (cover) { invalidateData('rankings', state().artist_id); invalidateData('songs', state().artist_id); }
   await render();
   if (location.href === previous && document.activeElement === document.body) {
     (retry.hidden ? query ?? cover : retry).focus();

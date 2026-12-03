@@ -13,8 +13,8 @@
 <main id="main">
 
 <h1>分析</h1>
-<label class="field">アーティスト<select><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option disabled>OCHA NORMA（Coming Soon）</option><option disabled>ロージークロニクル（Coming Soon）</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
-<p><label class="checkbox"><input type="checkbox"> カバー曲を含める</label></p>
+<div class="aggregate-controls"><label class="field">アーティスト<select><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option disabled>OCHA NORMA（Coming Soon）</option><option disabled>ロージークロニクル（Coming Soon）</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
+<div class="period-field">集計期間<div class="period-row"><select aria-label="開始年"><option>指定なし</option><option>2021年</option></select>〜<select aria-label="終了年"><option>指定なし</option><option>2026年</option></select><button>クリア</button></div></div><label class="checkbox"><input type="checkbox"> カバー曲を含める</label></div>
 <div class="tabs" role="tablist" aria-label="分析方法"><button id="tab-pairs" role="tab" aria-selected="true" aria-controls="pairs" tabindex="0">組み合わせランキング</button><button id="tab-creator" role="tab" aria-selected="false" aria-controls="creator" tabindex="-1">作家指定分析</button></div>
 <section id="pairs" role="tabpanel" aria-labelledby="tab-pairs">
   <div class="tabs" aria-label="組み合わせの集計方式"><button data-mode="all" aria-pressed="true">すべて</button><button data-mode="lyrics_composition" aria-pressed="false">作詞 × 作曲</button></div>
