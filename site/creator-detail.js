@@ -1,3 +1,4 @@
+import { mountSections } from './detail-sections.js';
 import { renderYearly } from './detail-yearly.js';
 import { appendWorkMetadata } from './detail-work-metadata.js';
 import { readCoverScope } from './cover-filter.js';
@@ -33,6 +34,7 @@ function renderDetail(detail, songs, rankings) {
   }
 
   renderYearly(detail);
+  mountSections();
 
   const filters = [...document.querySelectorAll(".creator-work-filters button")];
   const workList = find("creator-work-list");
@@ -60,12 +62,15 @@ function renderDetail(detail, songs, rankings) {
       for (const value of new Set(orderedRoles)) {
         const badge = document.createElement("span");
         badge.className = "role-badge";
+        badge.dataset.role = value;
         badge.textContent = Object.hasOwn(ALL_ROLE_LABELS, value) ? ALL_ROLE_LABELS[value] : value;
         badges.append(badge);
       }
       item.append(title);
       appendWorkMetadata(item, work.first_release_date, covered.has(work.work_id));
-      item.append(badges);
+      const meta = document.createElement('div'); meta.className = 'work-meta';
+      const date = item.querySelector('time'); if (date) meta.append(date);
+      meta.append(badges); item.append(meta);
       return item;
     }));
   }

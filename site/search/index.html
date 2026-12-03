@@ -30,7 +30,7 @@
 </nav></aside>
 <div class="content">
 <a class="sp-brand" data-home href="/">ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a>
-<main id="main" tabindex="-1">
+<main class="search-page" id="main" tabindex="-1">
 <h1>検索</h1>
 <label class="field">アーティスト<select id="artist-select"><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option value="G00001" selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option disabled>OCHA NORMA（Coming Soon）</option><option value="G00004">ロージークロニクル</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
 <p id="artist-notice" role="status" hidden></p>
@@ -39,11 +39,11 @@
 <section id="tab-panel" role="tabpanel" aria-labelledby="tab-songs">
   <div class="lab-controls">
     <label class="field"><span id="query-label">曲名・作家名</span><input id="query" type="search" disabled></label>
-    <label class="field" id="sort-field">並び順<select id="song-sort" disabled><option value="new">発売日が新しい順</option><option value="old">発売日が古い順</option><option value="title">曲名順</option></select></label>
+
   </div>
   <p id="data-status" role="status">データを読み込んでいます。</p>
   <button type="button" id="search-retry" hidden>データ取得を再試行</button>
-  <p id="summary" role="status"></p>
+  <div class="search-result-tools"><p id="summary" role="status"></p><div id="sort-field" class="category-tabs" role="group" aria-label="並び替え"><span>発売日</span><button class="tab" data-sort="new">新しい順</button><button class="tab" data-sort="old">古い順</button><button class="tab" data-sort="title">曲名順</button></div></div>
   <ul id="results" class="lab-list"></ul>
 </section>
 </main>

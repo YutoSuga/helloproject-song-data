@@ -44,7 +44,7 @@ test('public pages have consistent static navigation, canonical URLs and assets'
 test('catalog, work detail and publications remain independently connected', async () => {
   const search = await read('site/search/index.html');
   assert.match(search, /id="query"/);
-  assert.match(search, /id="song-sort"/);
+  assert.match(search, /data-sort="new"/);
   assert.doesNotMatch(search, /<dialog/);
   assert.match(await read('site/songs/detail/index.html'), /id="work-content"/);
   for (const tab of ['songs','creators']) {

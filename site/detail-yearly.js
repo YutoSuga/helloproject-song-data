@@ -15,33 +15,38 @@ export function renderYearly(detail) {
   let mode = mobile ? 'graph' : 'table';
   const area = el('section', null, 'detail-yearly');
   area.id = 'detail-yearly';
-  const disclosure = el('details');
+  const disclosure = el('div');
   disclosure.open = true;
-  const summary = el('summary', '年別提供楽曲数');
+  const summary = el('h2', '年別提供楽曲数');
   disclosure.append(summary);
   const controls = el('div', null, 'yearly-controls');
   const tableButton = el('button', '表');
   const graphButton = el('button', 'グラフ');
-  const select = el('select');
+  const select = el('div', null, 'category-tabs yearly-role-tabs');
+  let selected = 0;
   select.setAttribute('aria-label', 'グラフの担当区分');
   detail.rows.forEach((row, i) => {
-    const option = el('option', row.label); option.value = i; select.append(option);
+    const button = el('button', row.label, 'tab');
+    button.type = 'button';
+    button.onclick = () => { selected = i; draw(); };
+    select.append(button);
   });
-  controls.append(tableButton, graphButton, select);
+  controls.append(tableButton, graphButton);
   const tableWrap = el('div', null, 'yearly-mobile-table');
   const table = el('table');
   const head = table.createTHead().insertRow();
-  ['年', ...detail.rows.map(r => r.label)].forEach(label => { const th = el('th', label); th.scope = 'col'; head.append(th); });
+  ['年', ...detail.rows.map(r => r.label.replaceAll(' ', '').replaceAll('&', '＆') === '作詞＆作曲' ? '詞＆曲' : r.label)].forEach(label => { const th = el('th', label); th.scope = 'col'; head.append(th); });
   const body = table.createTBody();
   [...detail.years, '合計'].forEach((year, i) => {
     const row = body.insertRow(); const th = el('th', year); th.scope = 'row'; row.append(th);
-    detail.rows.forEach((r, category) => row.insertCell().textContent = i === detail.years.length ? r.workCount : detail.yearly[category][i]);
+    detail.rows.forEach((r, category) => { const cell = row.insertCell(); const n = i === detail.years.length ? r.workCount : detail.yearly[category][i]; cell.textContent = n; cell.classList.toggle('zero', n === 0); });
   });
   tableWrap.append(table);
   const graph = el('div', null, 'yearly-graph');
   function draw() {
+    [...select.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     graph.replaceChildren();
-    const values = detail.yearly[Number(select.value)];
+    const values = detail.yearly[selected];
     const max = Math.max(1, ...values);
     graph.style.setProperty('--year-count', detail.years.length);
     detail.years.forEach((year, i) => {
@@ -64,8 +69,8 @@ export function renderYearly(detail) {
     tableWrap.hidden = mode !== 'table'; graph.hidden = mode !== 'graph'; select.hidden = mode !== 'graph';
     parent.classList.toggle('yearly-table-mode', mode === 'table');
   }
-  tableButton.onclick = () => show('table'); graphButton.onclick = () => show('graph'); select.onchange = draw;
-  disclosure.append(controls, tableWrap, graph); area.append(disclosure); parent.after(area);
+  tableButton.onclick = () => show('table'); graphButton.onclick = () => show('graph');
+  disclosure.append(controls, select, tableWrap, graph); area.append(disclosure); parent.after(area);
   {
     const header = ranks.tHead.rows[0];
     detail.years.forEach(year => { const th = el('th', year, 'year-cell'); th.scope = 'col'; header.append(th); });

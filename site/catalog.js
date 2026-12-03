@@ -14,7 +14,7 @@ import { pairRow, rankRow, topThree } from './ranking-view.js';
 const message = $('data-status');
 const summary = $('summary');
 const query = $('query');
-const sort = $('song-sort');
+const sort = $('sort-field');
 const retry = $('search-retry');
 const counts = $('aggregate-counts');
 const cover = $('include-cover');
@@ -101,7 +101,7 @@ async function render(restore = false, live = false) {
     if (!live) query.value = current.q ?? '';
     $('query-label').textContent = songs ? '曲名・作家名' : '作家名・読み仮名';
     $('sort-field').hidden = !songs;
-    sort.value = current.sort ?? 'new';
+    sort.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sort === (current.sort ?? 'new'))));
     if (!live) query.disabled = sort.disabled = true;
   }
   if (!live) {
@@ -177,8 +177,10 @@ query?.addEventListener('input', () => {
   update({ q: query.value }, { replace: true });
   render(false, true);
 });
-sort?.addEventListener('change', () => {
-  update({ sort: sort.value }, { keepPosition: true });
+sort?.addEventListener('click', event => {
+  const value = event.target.closest('[data-sort]')?.dataset.sort;
+  if (!value) return;
+  update({ sort: value }, { keepPosition: true });
   render(false, true);
 });
 render(true);

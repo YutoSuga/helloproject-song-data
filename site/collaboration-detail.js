@@ -46,6 +46,10 @@ function workRow(work) {
       : `該当${work.songs.length}音源／全${work.totalSongs}音源`;
     row.append(element('span', count, 'collaboration-song-count'));
   }
+  const meta = element('div', null, 'work-meta');
+  const date = row.querySelector('time'); if (date) meta.append(date);
+  const creditsArea = element('div', null, 'collaboration-role-lines');
+  meta.append(creditsArea); row.append(meta);
   for (const group of groupRecordings(work.songs)) {
     const section = element('div', null, 'collaboration-song-group');
     if (work.totalSongs > 1) {
@@ -57,12 +61,14 @@ function workRow(work) {
       }
       section.append(names);
     }
-    const lines = Object.entries(ALL_ROLE_LABELS).flatMap(([role, label]) => {
+    const line = element('p', null, 'collaboration-credits');
+    for (const [role, label] of Object.entries(ALL_ROLE_LABELS)) {
       const credits = creditsInRole(group.credits, role);
-      return credits.length ? [`${label}：${credits.map(creditName).join('、')}`] : [];
-    });
-    section.append(element('p', lines.join(' ／ '), 'collaboration-credits'));
-    row.append(section);
+      if (!credits.length) continue;
+      const badge = element('span', `${label}：${credits.map(creditName).join('、')}`, 'role-badge');
+      badge.dataset.role = role; line.append(badge);
+    }
+    section.append(line); creditsArea.append(section);
   }
   return row;
 }
