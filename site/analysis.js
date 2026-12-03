@@ -1,3 +1,5 @@
+import { mountPeriod } from './period-controls.js';
+import { periodIndex, periodEntries } from './period-filter.js';
 import { pairsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorName, creatorReadings } from './creator-name.js';
 import { $, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
@@ -14,6 +16,7 @@ const retry = $('analysis-retry');
 const flags = { include_cover: $('include-cover'), lyrics: $('pair-lyrics'), composition: $('pair-composition'), include_self: $('include-self') };
 const evidenceKeys = { lyricist_id: null, composer_id: null, partner_id: null };
 let request = 0;
+const syncPeriod = mountPeriod(render);
 
 function change(patch, keepPosition = true) {
   update({ ...evidenceKeys, ...patch }, { keepPosition });
@@ -69,7 +72,7 @@ async function render(restore = false, originalParams) {
   status($('analysis-notice'), '');
   const kind = directed ? 'rankings' : 'songs';
   const source = `${kind}/${current.artist_id}/${current.tab}`;
-  const filter = current.include_cover ?? '0';
+  const filter = [current.include_cover ?? '0', current.year_from, current.year_to].join(':');
   if (results.dataset.source !== source || results.dataset.cover !== filter) {
     results.replaceChildren();
     summary.textContent = $('pair-condition').textContent = '';
@@ -77,15 +80,16 @@ async function render(restore = false, originalParams) {
     if (results.dataset.source !== source) syncPicker(new Map());
   }
   try {
-    const [data, rankings] = await Promise.all([
+    const [data, rankings, catalog] = await Promise.all([
       loadData(kind, current.artist_id),
-      directed ? null : loadData('rankings', current.artist_id).catch(error => {
-        if (!current.include_cover) throw error;
-        return null;
-      })
+      directed ? null : loadData('rankings', current.artist_id)
+      , loadData('songs', current.artist_id)
     ]);
     const readings = creatorReadings(directed ? data : rankings);
     if (token !== request) return;
+    syncPeriod(catalog.works);
+    current = state();
+    const dates = periodIndex(catalog.works);
     const published = directed ? readPairs(data) : [];
     const creators = directed ? new Map(published.flatMap(row => [
       [row.lyricist_creator_id, row.lyricist_name], [row.composer_creator_id, row.composer_name]
@@ -106,8 +110,8 @@ async function render(restore = false, originalParams) {
     const scope = current.include_cover ? null : readCoverScope(directed ? data : rankings);
     const works = directed ? [] : scope ? withoutCoverWorks(data.works, scope) : data.works;
     if (pairs) {
-      const all = directed ? [] : allCollaborations(works);
-      const entries = directed ? rankVisiblePairs(scope ? pairsWithoutCovers(published, scope) : published, current)
+      const all = directed ? [] : periodEntries(allCollaborations(works), dates, current);
+      const entries = directed ? rankVisiblePairs(periodEntries(scope ? pairsWithoutCovers(published, scope) : published, dates, current), current)
         : current.creator_id ? all.filter(row => [row.first, row.second].includes(current.creator_id)) : all;
       const roles = current.lyrics && current.composition ? '作詞・作曲の両方'
         : current.lyrics ? '作詞' : current.composition ? '作曲' : '作詞または作曲';
@@ -125,7 +129,10 @@ async function render(restore = false, originalParams) {
       }
     } else {
       $('pair-condition').textContent = '';
-      const { assigned, entries } = analyzeCollaborators(works, current.creator_id);
+      const analysis = analyzeCollaborators(works, current.creator_id);
+      const entries = periodEntries(analysis.entries, dates, current);
+      const ranked = periodEntries((rankings.categories.all.entries).filter(row => row.creator_id === current.creator_id).map(row => ({ ...row, works: row.works.filter(w => !scope || !scope.work_ids.includes(w.work_id)) })), dates, current);
+      const assigned = ranked[0]?.work_count ?? 0;
       summary.textContent = current.creator_id ? `担当作品数：${assigned}作品 · 共同制作作家数：${entries.length}作家` : '';
       status(message, !creators.size ? emptyData : !current.creator_id ? '分析する作家を選択してください。'
         : !entries.length ? '共同制作相手が見つかりません。' : '');
@@ -155,7 +162,7 @@ setupArtist(render);
 retry.addEventListener('click', async () => {
   const current = state();
   invalidateData('rankings', current.artist_id);
-  if (current.mode !== 'lyrics_composition') invalidateData('songs', current.artist_id);
+  invalidateData('songs', current.artist_id);
   await render();
   if (retry.hidden && document.activeElement === document.body) flags.include_cover.focus();
 });

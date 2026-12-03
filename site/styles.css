@@ -866,3 +866,22 @@ html:has(#breakdown-dialog[open]) {
 .lab-cover { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
 .lab-cover input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }
 .lab-cover-note { margin: -8px 0 12px; }
+
+.aggregate-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 20px; margin-block: 12px; }
+.aggregate-controls .field { margin: 0; }
+.period-field { display: grid; gap: 4px; min-width: 0; }
+.period-row { display: flex; align-items: center; gap: 6px; }
+.period-row select { min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); }
+.period-row button { padding-inline: 6px; }
+.aggregate-controls .lab-cover { margin: 0; }
+@media (max-width: 600px) {
+  .aggregate-controls { display: grid; gap: 6px; }
+  .aggregate-controls .field { width: 100%; }
+  .period-row select { flex: 1; }
+  .period-row { width: 100%; }
+}
+.period-row button { flex: none; white-space: nowrap; }
+@media (min-width: 601px) {
+  .period-field { flex: 0 0 auto; }
+  .period-row select { width: 114px; }
+}

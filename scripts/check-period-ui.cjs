@@ -1,0 +1,45 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {mkdir}=require('node:fs/promises');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ const page=await browser.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await mkdir('docs/screenshots/period',{recursive:true});
+ for(const width of [320,390,430,1280]) for(const [name,route] of [['ranking','ranking/?category=all'],['pairs','analysis/?tab=pairs'],['creator','analysis/?tab=creator&creator_id=C00028']]) {
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://localhost:4173/'+route+'&artist_id=G00001&year_from=2021&year_to=2026');
+  await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
+  await page.waitForFunction(()=>!document.querySelector('#data-status').textContent.includes('読み込'));
+  assert.equal(await page.locator('#year-from').inputValue(),'2021');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.screenshot({path:`docs/screenshots/period/${name}-${width}.png`,fullPage:false});
+ }
+ await page.goto('http://localhost:4173/ranking/?artist_id=G00001');
+ await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
+ await page.selectOption('#year-from','2025');await page.selectOption('#year-to','2025');
+ await page.check('#include-cover');await page.click('[data-value=arrangement]');
+ await page.waitForFunction(()=>document.querySelector('#ranking a'));
+ await page.locator('#ranking a').first().click();await page.goBack();
+ assert.equal(await page.locator('#year-from').inputValue(),'2025');
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
+ assert.equal(await page.locator('#year-to').inputValue(),'2025');
+ await page.click('#period-clear');assert.equal(await page.locator('#include-cover').isChecked(),true);
+ assert.equal(await page.locator('#year-from').inputValue(),'');
+ await page.selectOption('#year-to','2015'); await page.selectOption('#year-from','2025');
+ assert.equal(await page.locator('#year-to').inputValue(),'2025');
+ await page.selectOption('#artist-select','G00004');await page.waitForFunction(()=>document.querySelector('#year-from').options.length<10);
+ assert.equal(await page.locator('#year-from').inputValue(),'2025');
+ await page.goto('http://localhost:4173/analysis/?artist_id=G00001&tab=creator&creator_id=C00028&year_from=2025&year_to=2025');
+ await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('担当作品数'));
+ assert(new URL(page.url()).searchParams.get('creator_id')==='C00028');
+ await page.click('#tab-pairs');await page.click('[data-mode=lyrics_composition]');
+ assert(new URL(page.url()).searchParams.get('year_from')==='2025');
+ await page.check('#include-cover');assert(new URL(page.url()).searchParams.get('year_to')==='2025');
+ await page.route('**/data/songs/G00001.json',route=>route.abort());
+ await page.goto('http://localhost:4173/ranking/?artist_id=G00001&year_to=2015');
+ await page.waitForSelector('#search-retry:visible');
+ await page.unroute('**/data/songs/G00001.json');await page.click('#search-retry');
+ await page.waitForSelector('#ranking a');assert.equal(await page.locator('#year-from').inputValue(),'');
+ assert.equal(await page.locator('#year-to').inputValue(),'2015');
+ assert.deepEqual(errors,[]);await browser.close();console.log('Period UI and 12 viewport captures passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

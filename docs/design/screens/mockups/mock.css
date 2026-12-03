@@ -93,3 +93,11 @@ dialog::backdrop { background: #35212880; }
 .mock-breakdown-header { display: flex; align-items: center; }
 .mock-breakdown-header button { min-width: 44px; border: 0; background: transparent; color: var(--accent); }
 .mock-dialog-close { float: right; min-width: 44px; }
+
+.aggregate-controls { display:flex; flex-wrap:wrap; gap:6px 20px; align-items:end; margin-block:12px; }
+.aggregate-controls .field {margin:0;}
+.period-row {display:flex; align-items:center; gap:6px;}
+.aggregate-controls .checkbox {display:flex; align-items:center; min-height:44px;}
+@media(max-width:600px){.aggregate-controls {display:grid;gap:6px}.period-row select{min-width:0;flex:1}}
+.period-row button {flex:none;white-space:nowrap;}
+@media(min-width:601px){.period-field{flex:0 0 auto}.period-row select{width:114px}}
