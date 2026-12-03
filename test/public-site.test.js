@@ -132,7 +132,7 @@ test('design mock locates pair analysis and collaborator analysis in their own t
   assert.match(analysis, /data-value="pairs"[^>]*aria-controls="tab-panel"[^>]*>組み合わせランキング<\/button>/);
   assert.match(analysis, /data-value="creator"[^>]*aria-controls="tab-panel"[^>]*>作家指定分析<\/button>/);
   assert.doesNotMatch(analysis, /<dialog/);
-  assert.match(analysis, /href="\/analysis\/detail\/\?artist_id=/);
+  assert.match(analysis, /href="collaboration-detail\.html\?artist_id=/);
 });
 
 test('pair mocks share all tied top ranks and illustrate the opt-in ranking', async () => {
