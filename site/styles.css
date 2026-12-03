@@ -974,8 +974,8 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
   .section-toggle::after { content:''; width:28px; height:28px; flex:none; border-radius:50%; background:var(--soft); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='m9 16 5-5 5 5' fill='none' stroke='%238a2853' stroke-width='2'/%3E%3C/svg%3E"); }
   .section-toggle[aria-expanded=false]::after { transform:rotate(180deg); }
   .creator-ranks .year-cell { display:none; }
-  .yearly-table-mode .creator-ranks :is(th,td) { position:static; background:var(--soft); min-width:0; }
-  .creator-ranks :is(th,td) { background:var(--soft); }
+  .yearly-table-mode .creator-ranks :is(th,td) { position:static; min-width:0; }
+
   .yearly-mobile-table table { min-width:0; width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; }
   .yearly-mobile-table :is(th,td) { padding:8px 1px; text-align:center; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
   .yearly-mobile-table thead, .yearly-mobile-table tr:last-child { background:var(--soft); }
@@ -984,12 +984,15 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
   .yearly-role-tabs button { flex-shrink:0; }
   .search-page .field:has(#query), .search-page #query { width:100%; box-sizing:border-box; }
   .search-page .controls { gap:8px; margin-block:10px; }
-  .search-page #results li { padding-block:8px; }
-  .search-page #results small { margin-top:2px; }
+  .search-page #results li { padding-block:4px; }
+  .search-page #results small { margin-top:0; }
+  .search-page #results li > a { align-items:flex-end; }
 }
 
 .detail-section-content { min-width:0; }
-.yearly-table-mode > .detail-section-content { overflow-x:auto; }
+@media(min-width:641px) {
+  .yearly-table-mode > .detail-section-content { overflow-x:auto; }
+}
 #collaboration-works > li { display:block; padding-block:10px; overflow-wrap:anywhere; }
 .collaboration-credits { display:flex; flex-wrap:wrap; gap:4px; margin:0; }
 @media(max-width:640px) {
@@ -997,7 +1000,8 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
 }
 
 @media(max-width:640px) {
- .yearly-table-mode .creator-ranks :is(th,td):nth-child(n) { background:var(--soft); }
+ .artist-detail .creator-ranks :is(th,td):nth-child(n) { background:transparent; position:static; }
+ .detail-yearly h2 { margin-block:10px; }
  .search-page .lab-controls { margin-block:8px; gap:8px; }
  .search-page .lab-tabs { margin-block:12px; }
  .search-page #summary { margin-block:8px; }
