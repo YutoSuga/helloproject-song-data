@@ -1,21 +1,30 @@
+import { pairsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorName, creatorReadings } from './creator-name.js';
 import { $, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
 import { allCollaborations, analyzeCollaborators, collaborationIndex } from './collaborators.js';
 import { mountCreatorPicker } from './creator-picker.js';
 import { rankVisiblePairs } from './pair-analysis.js';
 import { collaborationLink, collaboratorRow, pairRow } from './ranking-view.js';
-import { emptyData, loadData, loadError, loading, readPairs } from './public-data.js';
+import { emptyData, invalidateData, loadData, loadError, loading, readPairs } from './public-data.js';
 
 const results = $('results');
 const summary = $('summary');
 const message = $('data-status');
-const flags = { lyrics: $('pair-lyrics'), composition: $('pair-composition'), include_self: $('include-self') };
+const retry = $('analysis-retry');
+const flags = { include_cover: $('include-cover'), lyrics: $('pair-lyrics'), composition: $('pair-composition'), include_self: $('include-self') };
 const evidenceKeys = { lyricist_id: null, composer_id: null, partner_id: null };
 let request = 0;
 
 function change(patch, keepPosition = true) {
   update({ ...evidenceKeys, ...patch }, { keepPosition });
   render(keepPosition);
+}
+
+function resetAnalysis() {
+  update({ ...evidenceKeys, tab: null, mode: null, creator_id: null, lyrics: null,
+    composition: null, include_self: null, include_cover: null }, { replace: true });
+  scrollTo(0, 0);
+  return render();
 }
 
 const syncTabs = tabs(document.querySelector('[role=tablist]'), state().tab, tab => {
@@ -39,8 +48,17 @@ async function render(restore = false, originalParams) {
   const token = ++request;
   let current = state();
   const raw = originalParams ?? new URLSearchParams(location.search);
+  const hasEvidence = Object.keys(evidenceKeys).some(key => raw.has(key));
+  retry.hidden = true;
+  for (const [key, control] of Object.entries(flags)) control.checked = current[key] === '1';
   const pairs = current.tab === 'pairs';
   const directed = pairs && current.mode === 'lyrics_composition';
+  if (hasEvidence) {
+    const validEvidence = directed
+      ? current.lyricist_id && current.composer_id && !raw.has('partner_id')
+      : !pairs && current.creator_id && current.partner_id && !raw.has('lyricist_id') && !raw.has('composer_id');
+    if (!validEvidence) return resetAnalysis();
+  }
   syncTabs(current.tab);
   $('pair-mode').hidden = !pairs;
   for (const button of $('pair-mode').querySelectorAll('button')) button.setAttribute('aria-pressed', button.dataset.mode === (current.mode ?? 'all'));
@@ -51,16 +69,20 @@ async function render(restore = false, originalParams) {
   status($('analysis-notice'), '');
   const kind = directed ? 'rankings' : 'songs';
   const source = `${kind}/${current.artist_id}/${current.tab}`;
-  if (results.dataset.source !== source) {
+  const filter = current.include_cover ?? '0';
+  if (results.dataset.source !== source || results.dataset.cover !== filter) {
     results.replaceChildren();
     summary.textContent = $('pair-condition').textContent = '';
     status(message, loading);
-    syncPicker(new Map());
+    if (results.dataset.source !== source) syncPicker(new Map());
   }
   try {
     const [data, rankings] = await Promise.all([
       loadData(kind, current.artist_id),
-      directed ? null : loadData('rankings', current.artist_id).catch(() => null)
+      directed ? null : loadData('rankings', current.artist_id).catch(error => {
+        if (!current.include_cover) throw error;
+        return null;
+      })
     ]);
     const readings = creatorReadings(directed ? data : rankings);
     if (token !== request) return;
@@ -69,6 +91,7 @@ async function render(restore = false, originalParams) {
       [row.lyricist_creator_id, row.lyricist_name], [row.composer_creator_id, row.composer_name]
     ])) : collaborationIndex(data.works).creators;
     if (raw.has('creator_id') && !creators.has(current.creator_id)) {
+      if (hasEvidence) return resetAnalysis();
       update({ creator_id: null, lyrics: null, composition: null }, { replace: true });
       current = state();
       status($('analysis-notice'), '指定の作家が見つかりません。');
@@ -80,9 +103,11 @@ async function render(restore = false, originalParams) {
     for (const [key, control] of Object.entries(flags)) control.checked = Boolean(current[key]);
     flags.lyrics.disabled = flags.composition.disabled = !current.creator_id;
     syncPicker(new Map([...creators].map(([id, name]) => [id, creatorName(id, name, readings)])), current.creator_id);
+    const scope = current.include_cover ? null : readCoverScope(directed ? data : rankings);
+    const works = directed ? [] : scope ? withoutCoverWorks(data.works, scope) : data.works;
     if (pairs) {
-      const all = directed ? [] : allCollaborations(data.works);
-      const entries = directed ? rankVisiblePairs(published, current)
+      const all = directed ? [] : allCollaborations(works);
+      const entries = directed ? rankVisiblePairs(scope ? pairsWithoutCovers(published, scope) : published, current)
         : current.creator_id ? all.filter(row => [row.first, row.second].includes(current.creator_id)) : all;
       const roles = current.lyrics && current.composition ? '作詞・作曲の両方'
         : current.lyrics ? '作詞' : current.composition ? '作曲' : '作詞または作曲';
@@ -94,27 +119,30 @@ async function render(restore = false, originalParams) {
         ? '条件に一致する組み合わせがありません。' + (current.lyrics && current.composition && !current.include_self
           ? '「同一作家の組み合わせを含む」を選択すると対象を表示できます。' : '') : emptyData);
       results.replaceChildren(...entries.map(row => pairRow(row, current.artist_id, undefined, readings)));
-      if (directed && entries.some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {
+      if (directed && hasEvidence && entries.some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {
         location.replace(collaborationLink(current.lyricist_id, current.composer_id, current.artist_id, '').href);
         return;
       }
     } else {
       $('pair-condition').textContent = '';
-      const { assigned, entries } = analyzeCollaborators(data.works, current.creator_id);
+      const { assigned, entries } = analyzeCollaborators(works, current.creator_id);
       summary.textContent = current.creator_id ? `担当作品数：${assigned}作品 · 共同制作作家数：${entries.length}作家` : '';
       status(message, !creators.size ? emptyData : !current.creator_id ? '分析する作家を選択してください。'
         : !entries.length ? '共同制作相手が見つかりません。' : '');
       results.replaceChildren(...entries.map(row => collaboratorRow(row, current.creator_id, current.artist_id, entries[0].work_count)));
-      if (entries.some(row => row.creator_id === current.partner_id)) {
+      if (hasEvidence && entries.some(row => row.creator_id === current.partner_id)) {
         location.replace(collaborationLink(current.creator_id, current.partner_id, current.artist_id, '').href);
         return;
       }
     }
-    if (Object.keys(evidenceKeys).some(key => raw.has(key))) update(evidenceKeys, { replace: true });
+    if (hasEvidence) return resetAnalysis();
     results.dataset.source = source;
+    results.dataset.cover = filter;
   } catch {
     if (token !== request) return;
     status(message, loadError);
+    retry.hidden = false;
+    delete results.dataset.source;
     results.replaceChildren();
     summary.textContent = $('pair-condition').textContent = '';
     syncPicker(new Map());
@@ -124,4 +152,11 @@ async function render(restore = false, originalParams) {
 
 const initialQuery = new URLSearchParams(location.search);
 setupArtist(render);
+retry.addEventListener('click', async () => {
+  const current = state();
+  invalidateData('rankings', current.artist_id);
+  if (current.mode !== 'lyrics_composition') invalidateData('songs', current.artist_id);
+  await render();
+  if (retry.hidden && document.activeElement === document.body) flags.include_cover.focus();
+});
 render(true, initialQuery);

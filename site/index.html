@@ -37,7 +37,8 @@
 <p id="artist-notice" role="status" hidden></p>
 <p id="data-status" role="status">データを読み込んでいます。</p>
 <div id="dashboard" hidden>
-  <dl class="lab-summary" id="summary"></dl>
+  <dl class="lab-summary" id="aggregate-counts"></dl>
+  <p class="lab-cover-note">※カバー曲を除く</p>
   <div class="lab-dashboard">
     <section><h2>作家ランキング TOP3</h2><ol id="top-creators" class="lab-list"></ol><p><a data-artist-link href="/ranking/">ランキング全体を見る</a></p></section>
     <section><h2>組み合わせランキング TOP3</h2><div class="lab-controls" id="pair-mode" role="group" aria-label="組み合わせの集計方式"><button data-mode="all" aria-pressed="true">すべて</button><button data-mode="lyrics_composition" aria-pressed="false">作詞 × 作曲</button></div><ol id="top-pairs" class="lab-list"></ol><p><a id="analyze-pairs" data-artist-link href="/analysis/?tab=pairs">組み合わせを分析する</a></p></section>

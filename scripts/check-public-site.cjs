@@ -8,7 +8,7 @@ const base = process.env.PUBLIC_SITE_URL || 'http://localhost:4173';
 const output = process.env.PUBLIC_SITE_SCREENSHOTS;
 const G = 'G00001';
 const search = '/search/?artist_id=' + G;
-const analysis = '/analysis/?artist_id=' + G;
+const analysis = '/analysis/?artist_id=' + G + '&include_cover=1';
 const read = file => readFile(resolve(__dirname, '../site', file), 'utf8').then(JSON.parse);
 
 async function check() {
@@ -165,9 +165,12 @@ async function check() {
       }
     }
 
+    const { pairsWithoutCovers, rankingsWithoutCovers, withoutCoverWorks } = await import('../site/cover-filter.js');
+    const homeRanking = rankingsWithoutCovers(ranking);
+    const homeWorks = withoutCoverWorks(catalog.works, ranking.cover_scope);
     await open('/', '#top-pairs .lab-count');
-    assert.deepEqual(await page.locator('#summary dd').allTextContents(), [
-      ranking.summary.target_work_count, ranking.summary.primary_song_count, ranking.categories.all.entries.length
+    assert.deepEqual(await page.locator('#aggregate-counts dd').allTextContents(), [
+      homeRanking.summary.target_work_count, homeRanking.summary.primary_song_count, homeRanking.categories.all.entries.length
     ].map(value => value.toLocaleString('ja-JP')));
     const rowValues = selector => page.locator(selector).evaluateAll(rows => rows.map(row => [
       parseInt(row.querySelector('.lab-rank-number').textContent),
@@ -178,13 +181,13 @@ async function check() {
     const expectedPairs = rows => rows.map(row => [row.rank, row.lyricist_name + ' × ' + row.composer_name, row.work_count]);
     const publishedPairs = ranking.lyrics_composition_pairs.entries;
     const offPairs = rankVisiblePairs(publishedPairs);
-    assert.deepEqual(await rowValues('#top-creators li'), expectedCreators(ranking.categories.all.entries.filter(row => row.rank <= 3)));
+    assert.deepEqual(await rowValues('#top-creators li'), expectedCreators(homeRanking.categories.all.entries.filter(row => row.rank <= 3)));
     const all = allCollaborations(catalog.works);
     const readings = creatorReadings(ranking);
     const allRows = rows => rows.map(row => [row.rank,
       [creatorName(row.first, row.first_name, readings), creatorName(row.second, row.second_name, readings)]
         .sort(compareCreatorNames).map(author => author.creator_name).join(' × '), row.work_count]);
-    assert.deepEqual(await rowValues('#top-pairs li'), allRows(all.filter(row => row.rank <= 3)));
+    assert.deepEqual(await rowValues('#top-pairs li'), allRows(allCollaborations(homeWorks).filter(row => row.rank <= 3)));
     await page.locator('#top-pairs .lab-count').first().click();
     await page.locator('#collaboration-content').waitFor();
     assert.equal(await page.locator('#collaboration-works > li').count(), all[0].work_count);
@@ -193,8 +196,10 @@ async function check() {
     assert.equal(await page.locator('#top-pairs .lab-count').first().evaluate(el => el === document.activeElement), true);
     await page.locator('[data-mode=lyrics_composition]').click();
     await page.locator('#top-pairs .lab-count').first().waitFor();
-    assert.deepEqual(await rowValues('#top-pairs li'), expectedPairs(offPairs.filter(row => row.rank <= 3)));
+    assert.deepEqual(await rowValues('#top-pairs li'), expectedPairs(
+      rankVisiblePairs(pairsWithoutCovers(publishedPairs, ranking.cover_scope)).filter(row => row.rank <= 3)));
     await page.locator('#analyze-pairs').click();
+    await page.locator('#include-cover').check();
     await page.locator('#results li').first().waitFor();
     assert.equal(new URL(page.url()).searchParams.get('mode'), 'lyrics_composition');
     assert.deepEqual(await rowValues('#results li'), expectedPairs(offPairs));
@@ -229,14 +234,14 @@ async function check() {
     await page.locator('#include-self').waitFor();
     assert.equal(await page.locator('#include-self').isChecked(), true);
 
-    await open('/ranking/', '#ranking li');
+    await open('/ranking/?include_cover=1', '#ranking li');
     for (const [id, category] of Object.entries(ranking.categories)) {
       await page.locator('#category-' + id).click();
       await page.locator('#ranking li').first().waitFor();
       assert.deepEqual(await rowValues('#ranking li'), expectedCreators(category.entries));
     }
     await page.locator('#category-arrangement').press('Home');
-    await page.waitForURL('**category=all');
+    await page.waitForURL(url => url.searchParams.get('category') === 'all');
     await page.goBack();
     assert.equal(await page.locator('#category-arrangement').getAttribute('aria-selected'), 'true');
 
@@ -375,6 +380,8 @@ async function check() {
     assert.equal(await page.locator('[data-role="lyrics"]').getAttribute('aria-pressed'), 'true');
     await page.locator('#creator-analyze').click();
     await page.locator('#summary').getByText(/担当作品数/).waitFor();
+    await page.locator('#include-cover').check();
+    await page.locator('#results li').first().waitFor();
     const id = new URL(detailUrl).searchParams.get('creator_id');
     const collaboration = analyzeCollaborators(catalog.works, id);
     assert.deepEqual(await rowValues('#results li'), expectedCreators(collaboration.entries));
@@ -435,7 +442,7 @@ async function check() {
     await page.goBack();
     await page.locator('#collaboration-content').waitFor();
     assert.equal(await page.getByText(/根拠音源/).count(), 0);
-    assert.equal(await page.locator('dialog').count(), 0);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
 
     const withoutWork = [...collaborationIndex(catalog.works).creators.keys()].find(id =>
       id !== 'C00001' && !collaborationIndex(catalog.works).pairs.has(pairKey(id, 'C00001')));
@@ -523,7 +530,7 @@ async function check() {
     const stateSource = await readFile(resolve(__dirname, '../site/site-state.js'), 'utf8');
     await twoArtists.route('**/site-state.js', route => route.fulfill({
       contentType: 'text/javascript',
-      body: stateSource.replace("{ [publishedArtistId]: 'Juice=Juice' }", "{ [publishedArtistId]: 'Juice=Juice', G99999: 'Fixture' }")
+      body: stateSource.replace("G00004: 'ロージークロニクル' };", "G00004: 'ロージークロニクル', G99999: 'Fixture' };")
     }));
     await twoArtists.route(/\/(search|analysis)\//, async route => {
       if (!route.request().isNavigationRequest()) return route.continue();
@@ -541,6 +548,9 @@ async function check() {
       await route.fulfill({ json: catalog }).catch(() => {});
     });
     await twoArtists.route('**/data/songs/G99999.json', route => route.fulfill({ json: fixture }));
+    await twoArtists.route('**/data/rankings/G99999.json', route => route.fulfill({
+      json: { ...ranking, artist: fixture.artist }
+    }));
     await twoArtists.goto(base + '/search/?sort=old', { waitUntil: 'domcontentloaded' });
     await twoArtists.locator('#artist-select').selectOption(fixtureArtist);
     const fixtureTitle = twoArtists.locator('#results li a');

@@ -4,9 +4,9 @@ export const publishedArtists = { [publishedArtistId]: 'Juice=Juice', G00004: 'ã
 const artistKey = 'creator-lab.artist';
 const fieldsByPath = {
   '/': ['artist_id', 'mode'],
-  '/ranking/': ['artist_id', 'category'],
+  '/ranking/': ['artist_id', 'category', 'include_cover'],
   '/search/': ['artist_id', 'tab', 'q', 'sort'],
-  '/analysis/': ['artist_id', 'tab', 'mode', 'creator_id', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id', 'partner_id'],
+  '/analysis/': ['artist_id', 'tab', 'mode', 'creator_id', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id', 'partner_id', 'include_cover'],
   '/more/': ['artist_id'],
   '/creators/detail/': ['artist_id', 'creator_id', 'role'],
   '/songs/detail/': ['artist_id', 'work_id'],
@@ -45,6 +45,7 @@ export function readState(path, params) {
     const value = single(params, key);
     if (value !== null) state[key] = value;
   }
+  if (state.include_cover !== '1') delete state.include_cover;
   if (!isPublished(state.artist_id)) delete state.artist_id;
   if (path === '/ranking/') state.category = cleanSearch(state.category, categoryIds, 'all');
   if (path === '/search/') {

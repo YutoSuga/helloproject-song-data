@@ -144,7 +144,7 @@ test('pair mocks share all tied top ranks and illustrate the opt-in ranking', as
     return [...list[1].matchAll(/data-pair="([^"]+)" data-rank="(\d+)" data-count="(\d+)"/g)]
       .map(([, pair, rank, count]) => [pair, Number(rank), Number(count)]);
   };
-  // The design snapshots use the public JSON at the PR #119 merge commit.
+  // Both snapshots show the same cover-excluded data as the default view.
   const expectedTop = [
     ['C00006/C00008', 1, 3],
     ['C00001/C00002', 2, 2],
@@ -153,8 +153,8 @@ test('pair mocks share all tied top ranks and illustrate the opt-in ranking', as
   ];
   assert.deepEqual(pairRows(home, 'home-pairs'), expectedTop);
   assert.deepEqual(pairRows(analysis, 'pairs-different'), expectedTop);
-  assert.deepEqual(pairRows(analysis, 'pairs-all').map(([, rank, count]) => [rank, count]),
-    [[1, 25], [2, 5], [3, 4]]);
+  assert.deepEqual(pairRows(analysis, 'pairs-all'),
+    [['C00028/C00028', 1, 19], ['C00001/C00001', 2, 5], ['C00003/C00003', 3, 4]]);
   assert.match(analysis, /id="include-self" type="checkbox" aria-controls="pairs-different pairs-all"> 同一作家の組み合わせを含む/);
   assert.match(analysis, /id="pairs-all" data-pair-view="self" hidden/);
   assert.doesNotMatch(home, /include.self/);

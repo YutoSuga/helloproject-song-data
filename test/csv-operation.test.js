@@ -10,6 +10,7 @@ import { loadCanonicalData } from '../src/canonical.js';
 import { loadSongTables, generateSongCatalog } from '../src/song-catalog.js';
 import { loadReviewCanonical } from '../src/prepare-reviews.js';
 import { loadTitleIndex } from '../src/collector/match-existing.js';
+import { coverScope } from '../src/cover-scope.js';
 import { aggregateCreatorRankings } from '../src/rankings.js';
 import { parseHighWater, validateIdChanges, ID_MASTERS } from '../src/id-high-water.js';
 import { validateIdDiff } from '../src/id-diff.js';
@@ -42,7 +43,7 @@ test('all ordinary readers/generators ignore corrupt FN-004 state and gate; byte
   assert.deepEqual(await loadSongTables(root),Object.fromEntries(['artists','works','songs','song_artists','creators','song_creators'].map(n=>[n,tables[n]])));
   const canonical = await loadCanonicalData(root);
   for (const artistId of Object.keys(publishedArtists)) {
-    const ranking = aggregateCreatorRankings(canonical, artistId);
+    const ranking = { ...aggregateCreatorRankings(canonical, artistId), cover_scope: coverScope(canonical, artistId) };
     const catalog = generateSongCatalog(tables, artistId);
     for (const [kind, value] of [['rankings', ranking], ['songs', catalog]]) {
       const file = new URL(`site/data/${kind}/${artistId}.json`, sourceRoot);

@@ -3,10 +3,13 @@ import { resolve } from "node:path";
 import { loadCanonicalData } from "../src/canonical.js";
 import { aggregateCreatorRankings } from "../src/rankings.js";
 
+import { coverScope } from "../src/cover-scope.js";
+
 const artistId = process.argv[2] ?? "G00001";
 const root = resolve(import.meta.dirname, "..");
 const outputDirectory = resolve(root, "site/data/rankings");
-const ranking = aggregateCreatorRankings(await loadCanonicalData(root), artistId);
+const data = await loadCanonicalData(root);
+const ranking = { ...aggregateCreatorRankings(data, artistId), cover_scope: coverScope(data, artistId) };
 await mkdir(outputDirectory, { recursive: true });
 const outputPath = resolve(outputDirectory, `${artistId}.json`);
 await writeFile(outputPath, `${JSON.stringify(ranking, null, 2)}\n`);

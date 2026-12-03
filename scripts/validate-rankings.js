@@ -4,6 +4,9 @@ import { resolve } from "node:path";
 import { loadCanonicalData } from "../src/canonical.js";
 import { aggregateCreatorRankings, CATEGORY_DEFINITIONS } from "../src/rankings.js";
 
+import { coverScope } from "../src/cover-scope.js";
+import { pairsWithoutCovers, rankingsWithoutCovers } from "../site/cover-filter.js";
+
 const root = resolve(import.meta.dirname, "..");
 const data = await loadCanonicalData(root);
 const artistId = process.argv[2] ?? "G00001";
@@ -16,6 +19,19 @@ const primary = data.songArtists.filter((row) => row.artist_id === artistId && r
 const targetSongIds = new Set(primary.map((row) => row.song_id));
 const targetCredits = data.songCreators.filter((row) => targetSongIds.has(row.song_id));
 const targetWorkIds = new Set([...targetSongIds].map((id) => songById.get(id)?.work_id));
+
+const cover_scope = coverScope(data, artistId);
+const covered = new Set(cover_scope.work_ids);
+const filteredCanonical = aggregateCreatorRankings({
+  ...data,
+  songArtists: data.songArtists.filter(row => row.artist_id !== artistId ||
+    !covered.has(songById.get(row.song_id)?.work_id))
+}, artistId);
+const filteredPublic = rankingsWithoutCovers({ ...ranking, cover_scope });
+assert.deepEqual(filteredPublic.summary, filteredCanonical.summary);
+assert.deepEqual(filteredPublic.categories, filteredCanonical.categories);
+assert.deepEqual(pairsWithoutCovers(ranking.lyrics_composition_pairs.entries, cover_scope),
+  filteredCanonical.lyrics_composition_pairs.entries);
 
 const primaryCounts = new Map();
 for (const row of data.songArtists.filter((item) => item.role === "primary")) {
@@ -135,6 +151,8 @@ const report = {
   })),
   song_vs_work: differences,
   versions: versionSummary,
+  cover_scope,
+  without_covers: { ...filteredPublic.summary, creator_count: filteredPublic.categories.all.entries.length },
   all_evidence_verified: true,
   specialized_roles_in_all_only: Object.fromEntries(creatorRoles
     .filter(role => !["lyrics", "composition", "arrangement"].includes(role))
