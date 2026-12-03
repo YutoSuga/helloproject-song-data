@@ -60,14 +60,17 @@ CSV、ID管理、公開JSON、生成処理、集計モデルに変更なし。�
 - [SP変更前](screenshots/final-layout/before-creator-390.png) → [変更後](screenshots/final-layout/after-creator-390.png)
 - [320px表](screenshots/final-layout/after-table-320.png)
 - [年別のみ閉じる](screenshots/final-layout/after-year-collapsed-390.png)／[全閉じる](screenshots/final-layout/after-all-collapsed-390.png)
-- [PC表](screenshots/final-layout/after-table-1280.png)
+- [PC表](screenshots/final-layout/after-table-1280.png)／[PCグラフ軸](screenshots/final-layout/after-axis-1280.png)／[SP担当タブ](screenshots/final-layout/after-graph-390.png)
 - [検索変更前](screenshots/final-layout/before-search-390.png) → [変更後](screenshots/final-layout/after-search-390.png)
 - [共同制作](screenshots/final-layout/after-pair-390.png)
 - [ホーム変更前](screenshots/final-layout/before-home-390.png) → [変更後](screenshots/final-layout/after-home-390.png)
 
+- `node test/browser/final-navigation.cjs`：ランキングのブラウザ戻る／画面内リンク戻る、検索3並び順の復元、PC軸目盛り座標の一致に成功。
+- ID検証：追加・削除・identity reviewすべて空、成功。
+
 ## H. GitHub情報
 
-ブランチ：feat/final-layout-polish。Base：5735a55（PR #122〜#127マージ済み）。Draft PR、Head、CIはPR画面で確認。マージは実施しない。
+[Draft PR #128](https://github.com/YutoSuga/helloproject-song-data/pull/128)。ブランチ：feat/final-layout-polish。Base：5735a55d3050b3a39c23add327f64c6d27e60499（PR #122〜#127マージ済み）。Head・最終CIはPR画面で確認。マージは実施しない。
 
 ## I. 総合判定
 

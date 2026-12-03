@@ -1002,3 +1002,5 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
  .search-page .lab-tabs { margin-block:12px; }
  .search-page #summary { margin-block:8px; }
 }
+
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role]:not([data-role=lyrics]):not([data-role=composition]):not([data-role=arrangement]) { background:#eae5f1; color:#695580; }

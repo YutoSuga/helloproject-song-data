@@ -20,6 +20,7 @@ for (const width of [320,390,430,640,641,1280]) {
     await page.screenshot({path:`docs/screenshots/final-layout/after-table-${width}.png`,fullPage:true});
     await page.getByRole('button',{name:'グラフ',exact:true}).click();
     await page.locator('.yearly-role-tabs button').last().click();
+    await page.screenshot({path:`docs/screenshots/final-layout/after-graph-${width}.png`,fullPage:true});
     if(width<=640) {
      await page.locator('#detail-yearly .section-toggle').click();
      await page.screenshot({path:`docs/screenshots/final-layout/after-year-collapsed-${width}.png`,fullPage:true});

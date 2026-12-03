@@ -129,10 +129,10 @@ test('design mock locates pair analysis and collaborator analysis in their own t
   const ranking = await read('docs/design/screens/mockups/creators.html');
   const analysis = await read('docs/design/screens/mockups/analysis.html');
   assert.doesNotMatch(ranking, /組み合わせランキング|共同制作楽曲/);
-  assert.match(analysis, /aria-controls="pairs"[^>]*>組み合わせランキング<\/button>/);
-  assert.match(analysis, /aria-controls="creator"[^>]*>作家指定分析<\/button>/);
+  assert.match(analysis, /data-value="pairs"[^>]*aria-controls="tab-panel"[^>]*>組み合わせランキング<\/button>/);
+  assert.match(analysis, /data-value="creator"[^>]*aria-controls="tab-panel"[^>]*>作家指定分析<\/button>/);
   assert.doesNotMatch(analysis, /<dialog/);
-  assert.match(analysis, /href="collaboration-detail\.html\?pair=/);
+  assert.match(analysis, /href="\/analysis\/detail\/\?artist_id=/);
 });
 
 test('pair mocks share all tied top ranks and illustrate the opt-in ranking', async () => {
@@ -152,11 +152,17 @@ test('pair mocks share all tied top ranks and illustrate the opt-in ranking', as
     ['C00027/C00010', 2, 2]
   ];
   assert.deepEqual(pairRows(home, 'home-pairs'), expectedTop);
-  assert.deepEqual(pairRows(analysis, 'pairs-different'), expectedTop);
-  assert.deepEqual(pairRows(analysis, 'pairs-all'),
-    [['C00028/C00028', 1, 19], ['C00001/C00001', 2, 5], ['C00003/C00003', 3, 4]]);
-  assert.match(analysis, /id="include-self" type="checkbox" aria-controls="pairs-different pairs-all"> 同一作家の組み合わせを含む/);
-  assert.match(analysis, /id="pairs-all" data-pair-view="self" hidden/);
+  // The refreshed mock uses the production default all-role ranking DOM.
+  assert.match(analysis, /id="pair-mode"[\s\S]*data-mode="all" aria-pressed="true"/);
+  assert.match(analysis, /data-mode="lyrics_composition" aria-pressed="false"/);
+  assert.match(analysis, /id="include-self" type="checkbox"/);
+  const catalog = JSON.parse(await read('site/data/songs/G00001.json'));
+  const ranking = JSON.parse(await read('site/data/rankings/G00001.json'));
+  const { allCollaborations } = await import('../site/collaborators.js');
+  const { withoutCoverWorks, readCoverScope } = await import('../site/cover-filter.js');
+  const rows = allCollaborations(withoutCoverWorks(catalog.works, readCoverScope(ranking)));
+  const displayed = [...analysis.matchAll(/class="lab-count"[^>]*>(\d+)曲/g)].map(match => Number(match[1]));
+  assert.deepEqual(displayed, rows.map(row => row.work_count));
   assert.doesNotMatch(home, /include.self/);
 });
 
