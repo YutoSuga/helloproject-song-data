@@ -885,3 +885,64 @@ html:has(#breakdown-dialog[open]) {
   .period-field { flex: 0 0 auto; }
   .period-row select { width: 114px; }
 }
+
+/* Detail annual evidence; tables scroll inside their own viewport. */
+.detail-release-date { display:block; color:var(--muted, #666); font-size:.85rem; margin:.25rem 0; }
+.detail-cover { margin-left:.5rem; }
+.detail-yearly { min-width:0; margin-block:1rem 2rem; }
+.detail-yearly summary { font-weight:700; cursor:pointer; }
+.yearly-controls { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+.yearly-controls button[aria-pressed=true] { background:var(--accent); color:white; }
+.yearly-controls select { max-width:100%; }
+.creator-ranks { white-space:nowrap; }
+.creator-ranks .year-cell { display:none; }
+.yearly-table-mode .year-cell { display:table-cell; }
+section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
+.yearly-table-mode .creator-ranks th:first-child,
+.yearly-table-mode .creator-ranks td:nth-child(2),
+.yearly-table-mode .creator-ranks th:nth-child(2),
+.yearly-table-mode .creator-ranks td:nth-child(3),
+.yearly-table-mode .creator-ranks th:nth-child(3) { position:sticky; background:#fff; z-index:1; }
+.yearly-table-mode .creator-ranks :is(th,td):first-child { left:0; min-width:112px; }
+.yearly-table-mode .creator-ranks :is(th,td):nth-child(2) { left:112px; min-width:64px; }
+.yearly-table-mode .creator-ranks :is(th,td):nth-child(3) { left:176px; min-width:72px; }
+.yearly-mobile-table { display:none; overflow:auto; }
+.yearly-graph { overflow-x:auto; display:grid; grid-template-columns:repeat(var(--year-count), minmax(64px,1fr)); padding:30px 16px 0; }
+.yearly-graph[hidden] { display:none; }
+.yearly-bar-item { height:230px; display:flex; flex-direction:column-reverse; align-items:stretch; text-align:center; }
+.yearly-label { height:30px; font-size:.8rem; white-space:nowrap; }
+.yearly-track { height:190px; display:flex; align-items:flex-end; justify-content:center; border-bottom:1px solid #aaa; }
+.yearly-bar { position:relative; background:var(--accent); width:28px; height:calc(var(--value) * 160px); }
+.yearly-value { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-size:.85rem; padding-bottom:4px; color:#333; }
+.yearly-axis { grid-column:1/-1; display:flex; justify-content:space-between; font-size:.75rem; color:#666; }
+@media(min-width:641px) { .detail-yearly summary { pointer-events:none; list-style:none; } .yearly-table-mode + .detail-yearly .yearly-mobile-table { display:none; } }
+@media(max-width:640px) {
+  .creator-ranks .year-cell { display:none; }
+  .yearly-mobile-table:not([hidden]) { display:block; }
+  .yearly-mobile-table table { min-width:400px; font-size:.8rem; }
+  .yearly-graph { display:block; padding:8px 32px 8px 0; }
+  .yearly-bar-item { height:36px; flex-direction:row; align-items:center; }
+  .yearly-label { width:62px; flex-shrink:0; height:auto; }
+  .yearly-track { display:block; flex:1; height:20px; border:0; border-left:1px solid #aaa; }
+  .yearly-bar { width:calc(var(--value) * 100%); height:20px; }
+  .yearly-value { bottom:auto; top:0; left:100%; transform:none; padding:0 0 0 5px; }
+  .yearly-axis { margin-left:62px; }
+}
+
+.creator-overview-grid { grid-template-columns:minmax(0,1fr); }
+
+.yearly-controls select { width:auto; }
+@media(min-width:641px) {
+  .yearly-graph { position:relative; padding-left:44px; }
+  .yearly-axis { position:absolute; left:0; bottom:40px; height:160px; width:40px; }
+  .yearly-axis span { position:absolute; bottom:calc(var(--tick) * 100%); left:0; transform:translateY(50%); }
+  .yearly-table-mode .creator-ranks { table-layout:fixed; width:max-content; max-width:none; }
+  .yearly-table-mode .creator-ranks :is(th,td) { box-sizing:border-box; width:64px; }
+  .yearly-table-mode .creator-ranks :is(th,td):first-child { width:112px; }
+  .yearly-table-mode .creator-ranks :is(th,td):nth-child(3) { width:72px; }
+}
+@media(max-width:640px) {
+  .yearly-axis { position:relative; height:22px; }
+  .yearly-axis span { position:absolute; left:calc(var(--tick) * 100%); transform:translateX(-50%); white-space:nowrap; }
+  .yearly-axis span:first-child { transform:none; }
+}

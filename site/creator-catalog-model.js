@@ -1,3 +1,4 @@
+import { periodIndex, periodEntries } from './period-filter.js';
 import { buildCreatorRoleIndex, ROLE_LABELS } from "./creator-roles.js";
 import { compareWorkDates } from "./song-catalog-model.js";
 
@@ -66,17 +67,24 @@ export { searchCreators as findCreators } from "./creator-name.js";
 export function getCreatorDetail(rankings, catalog, creatorId, creators = new Map()) {
   const creator = rankings.categories.all.entries.find(entry => entry.creator_id === creatorId);
   if (!creator && !creators.has(creatorId)) return null;
-  const dates = new Map(catalog.works.map(work => [work.work_id, work.first_release_date]));
+  const dates = new Map(catalog.works.flatMap(work => work.songs.map(song => [song.song_id, song.release_date])));
   const works = (creator?.works ?? []).map(work => ({
     ...work,
-    first_release_date: dates.get(work.work_id) ?? null
+    first_release_date: work.song_ids.map(id => dates.get(id)).sort()[0] ?? null
   })).sort(compareWorkDates);
   const rows = categoryIds.map(id => {
     const { label, entries } = rankings.categories[id];
     const entry = entries.find(item => item.creator_id === creatorId);
     return { label, rank: entry?.rank ?? null, workCount: entry?.work_count ?? 0 };
   });
-  return { name: creator?.creator_name ?? creators.get(creatorId), total: creator?.work_count ?? 0, works, rows };
+  const index = periodIndex(catalog.works);
+  const activeYears = categoryIds.flatMap(id => (rankings.categories[id].entries.find(e => e.creator_id === creatorId)?.works ?? [])
+    .map(work => Math.min(...work.song_ids.map(id => index.get(id)))));
+  const years = activeYears.length ? Array.from({ length: Math.max(...activeYears) - Math.min(...activeYears) + 1 }, (_, i) => Math.min(...activeYears) + i) : [];
+  const yearly = categoryIds.map(id => years.map(year => periodEntries(
+    rankings.categories[id].entries.filter(e => e.creator_id === creatorId), index,
+    { year_from: year, year_to: year })[0]?.work_count ?? 0));
+  return { years, yearly, name: creator?.creator_name ?? creators.get(creatorId), total: creator?.work_count ?? 0, works, rows };
 }
 
 export function filterCreatorWorks(works, role) {

@@ -1,3 +1,6 @@
+import { renderYearly } from './detail-yearly.js';
+import { appendWorkMetadata } from './detail-work-metadata.js';
+import { readCoverScope } from './cover-filter.js';
 import { analyzeCollaborators } from './collaborators.js';
 import { collaboratorRow, topThree } from './ranking-view.js';
 import { filterCreatorWorks, getCreatorDetail } from './creator-catalog-model.js';
@@ -10,7 +13,8 @@ const find = $;
 setupDetail(find('creator-back'), 'creators');
 let creatorId, artistId;
 
-function renderDetail(detail, songs) {
+function renderDetail(detail, songs, rankings) {
+  const covered = new Set(readCoverScope(rankings).work_ids);
   find("creator-heading").textContent = detail.name;
   document.title = `${detail.name} | ハロプロ作家研究所`;
   find("creator-overview").textContent = `提供楽曲 ${detail.total}曲`;
@@ -27,6 +31,8 @@ function renderDetail(detail, songs) {
     row.insertCell().textContent = rank === null ? "―" : `${rank}位`;
     row.insertCell().textContent = `${workCount}曲`;
   }
+
+  renderYearly(detail);
 
   const filters = [...document.querySelectorAll(".creator-work-filters button")];
   const workList = find("creator-work-list");
@@ -57,7 +63,9 @@ function renderDetail(detail, songs) {
         badge.textContent = Object.hasOwn(ALL_ROLE_LABELS, value) ? ALL_ROLE_LABELS[value] : value;
         badges.append(badge);
       }
-      item.append(title, badges);
+      item.append(title);
+      appendWorkMetadata(item, work.first_release_date, covered.has(work.work_id));
+      item.append(badges);
       return item;
     }));
   }
@@ -92,7 +100,7 @@ async function render() {
     if (detail) {
       const workIds = new Set(songs.works.map(work => work.work_id));
       if (detail.works.some(work => !workIds.has(work.work_id))) throw new Error('Missing catalog evidence');
-      renderDetail(detail, songs);
+      renderDetail(detail, songs, rankings);
       restorePosition();
     } else status(message, '指定された作家が見つかりません。');
   } catch {
