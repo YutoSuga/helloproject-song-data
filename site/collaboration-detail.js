@@ -1,3 +1,6 @@
+import { appendWorkMetadata } from './detail-work-metadata.js';
+import { readCoverScope } from './cover-filter.js';
+import { compareWorkDates } from './song-catalog-model.js';
 import { compareCreatorNames, creatorName, creatorReadings } from './creator-name.js';
 import { collaborationRecordings, groupRecordings, roleBreakdown, creditName, creditsInRole } from './collaboration-credits.js';
 import { $, detailLink, element, restorePosition, setupDetail, setupDetailArtist, state, status, update } from './common.js';
@@ -8,6 +11,7 @@ import { detailRequestError, isCreatorId } from './site-state.js';
 
 setupDetail($('detail-back'), 'pairs');
 let artist, first, second;
+let covered = new Set();
 const message = $('data-status');
 const help = $('breakdown-help');
 const dialog = $('breakdown-dialog');
@@ -36,6 +40,7 @@ dialog.addEventListener('click', event => {
 function workRow(work) {
   const row = element('li');
   row.append(detailLink('work', work.work_id, work.title, artist));
+  appendWorkMetadata(row, work.first_release_date, covered.has(work.work_id));
   if (work.totalSongs > 1) {
     const count = work.songs.length === work.totalSongs ? `${work.totalSongs}音源`
       : `該当${work.songs.length}音源／全${work.totalSongs}音源`;
@@ -103,7 +108,8 @@ async function render() {
       $('collaboration-total').textContent = self
         ? `本人が同じ音源で作詞・作曲を両方担当した作品：${works.length}曲`
         : `共同制作曲数（全担当区分）：${works.length}曲`;
-      const recordings = collaborationRecordings(catalog.works, works);
+      covered = new Set(readCoverScope(ranking).work_ids);
+      const recordings = collaborationRecordings(catalog.works, works).map(work => ({ ...work, first_release_date: work.songs.map(song => song.release_date).sort()[0] })).sort(compareWorkDates);
       const patterns = roleBreakdown(recordings, [first, second]);
       $('collaboration-breakdown').replaceChildren(...patterns.map(({ credits, count }) => {
         const row = element('li');

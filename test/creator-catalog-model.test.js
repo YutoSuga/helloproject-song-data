@@ -16,13 +16,14 @@ test("search matches normalized name substrings, and same names keep separate ID
   assert.deepEqual(findCreators(entries, "C00001"), []);
 });
 
-test("detail reuses published ranks and work evidence, sorts missing dates last and retains overlapping roles", () => {
+test("detail reuses published ranks and work evidence, sorts qualifying recording dates and retains overlapping roles", () => {
   const works = [
     { work_id: "W4", title: "Missing date", roles: ["future_role"] },
     { work_id: "W3", title: "Later", roles: ["arrangement"] },
     { work_id: "W2", title: "Same date", roles: ["composition"] },
     { work_id: "W1", title: "Same date", roles: ["english_lyrics", "lyrics"], song_ids: ["S1", "S2"] }
   ];
+  works.forEach((w,i) => { w.song_ids ??= [`S${i+3}`]; });
   const creator = { creator_id: "C1", creator_name: "Creator", rank: 2, work_count: works.length, works };
   const categories = Object.fromEntries(["all", "lyrics", "composition", "lyrics_composition", "arrangement"].map(
     label => [label, { label, entries: label === "all" ? [creator] : [] }]));
@@ -32,6 +33,7 @@ test("detail reuses published ranks and work evidence, sorts missing dates last 
     { work_id: "W3", first_release_date: "2000-01-02" },
     { work_id: "W4", first_release_date: null }
   ] };
+  catalog.works.forEach(w => { w.songs = works.find(e => e.work_id === w.work_id).song_ids.map(song_id => ({ song_id, release_date: w.first_release_date ?? '2001-01-01' })); });
   const detail = getCreatorDetail({ categories }, catalog, "C1");
   assert.equal(detail.total, 4);
   assert.deepEqual(detail.rows[0], { label: "all", rank: 2, workCount: 4 });
