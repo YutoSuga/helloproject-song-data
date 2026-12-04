@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs');const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});const phase=process.env.PHASE||'after',out='docs/screenshots/ui-21-23',results=[];
+for(const width of [320,390,430,640,641,1280,1440]){const p=await b.newPage({viewport:{width,height:900},hasTouch:true});
+for(const artist of ['G00001','G00004']){await p.goto(`http://localhost:4173/ranking/?artist_id=${artist}`);await p.locator('.period-histogram span').first().waitFor();await p.locator('.period-slider').scrollIntoViewIfNeeded();
+const m=await p.locator('.period-slider').evaluate(e=>{const r=e.getBoundingClientRect(),input=e.querySelector('input'),ir=input.getBoundingClientRect(),t=getComputedStyle(input,'::-webkit-slider-thumb'),tr=e.querySelector('.period-track').getBoundingClientRect();return {surface:{x:r.x,width:r.width,y:r.y},input:{x:ir.x,width:ir.width,height:ir.height},thumb:{width:t.width,height:t.height,box:t.boxSizing},trackY:tr.y+tr.height/2,bars:[...document.querySelectorAll('.period-histogram span')].map(b=>{const r=b.getBoundingClientRect();return {year:b.dataset.year,x:r.x+r.width/2}})}});results.push({width,artist,...m});
+if([390,1280].includes(width))await p.screenshot({path:`${out}/${phase}-${width}-${artist}-all.png`});
+const s=p.locator('#period-end');await p.mouse.click(m.surface.x+m.surface.width,m.surface.y+18);assert.equal(await s.inputValue(),await s.getAttribute('max'));
+if(width===390){await p.touchscreen.tap(m.surface.x,m.surface.y+18);await p.screenshot({path:`${out}/${phase}-${artist}-touch.png`});await p.locator('#period-clear').focus();await p.keyboard.press('Tab');assert.equal(await p.locator('#period-start').evaluate(e=>e.matches(':focus-visible')),true);await p.screenshot({path:`${out}/${phase}-${artist}-keyboard.png`});}
+if(phase==='after'){assert.equal(m.input.height,36);assert.equal(m.input.width,m.surface.width+24);assert.equal(m.trackY,m.surface.y+18);}
+}
+if(width===390){await p.goto('http://localhost:4173/analysis/detail/?artist_id=G00001&creator_id=C00001&partner_id=C00076');await p.locator('#breakdown-help').tap();await p.locator('dialog[open]').waitFor();await p.screenshot({path:`${out}/${phase}-dialog.png`});if(phase==='after')assert.equal(await p.evaluate(()=>document.activeElement.id),'breakdown-dialog-title');await p.keyboard.press('Tab');await p.screenshot({path:`${out}/${phase}-dialog-keyboard.png`});await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'breakdown-help');}
+await p.goto('http://localhost:4173/');await p.screenshot({path:`${out}/${phase}-home-${width}.png`});await p.close();}
+fs.writeFileSync(`${out}/${phase}.json`,JSON.stringify(results,null,2));await b.close();})().catch(e=>{console.error(e);process.exit(1)});

@@ -64,7 +64,7 @@ for (const width of [320, 390, 430, 1440]) {
       assert.equal(await dialog.getByRole('heading').textContent(), title);
       assert.equal(await dialog.locator('p').textContent(), description);
       const closeIcon = dialog.getByText('×', { exact: true });
-      assert(await closeIcon.evaluate(node => node === document.activeElement));
+      assert(await dialog.getByRole('heading').evaluate(node => node === document.activeElement));
       await page.keyboard.press('Tab');
       assert(await dialog.getByText('閉じる', { exact: true }).evaluate(node => node === document.activeElement));
       await press(dialog.locator('p'));

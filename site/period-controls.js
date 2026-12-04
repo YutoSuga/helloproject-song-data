@@ -44,6 +44,7 @@ export function mountPeriod(render) {
   const surface = host.querySelector('.period-slider');
   surface.addEventListener('pointerdown', event => {
     if (min == null || min === max) return;
+    // Pointer dragging updates values directly; keep keyboard focus under native Tab control.
     event.preventDefault();
     const rect = surface.getBoundingClientRect();
     const valueAt = e => Math.max(min, Math.min(max, Math.round(min + (e.clientX - rect.left) / rect.width * (max-min))));
@@ -55,12 +56,11 @@ export function mountPeriod(render) {
         const distance = e.clientX - event.clientX;
         if (Math.abs(distance) < 4) return;
         i = distance < 0 ? 0 : 1;
-        sliders[i].focus({preventScroll:true});
       }
       sliders[i].value = valueAt(e); sliders[i].dispatchEvent(new Event('input'));
     };
     surface.setPointerCapture(event.pointerId);
-    if (i !== null) { sliders[i].focus({preventScroll:true}); move(event); }
+    if (i !== null) move(event);
     surface.onpointermove = move;
     surface.onpointerup = () => {
       surface.onpointermove = null; surface.onpointerup = null;
