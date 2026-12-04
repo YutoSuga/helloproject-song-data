@@ -218,6 +218,7 @@ test('retry refetches rejected cover data without reloading and keeps failures d
     ['/analysis/', '&tab=creator&creator_id=C00028', '#analysis-retry', '#results li'],
     ['/', '', null, '#top-creators li']
   ]) {
+    if (path === '/ranking/') await page.route('**/data/songs/G00001.json', route => route.fulfill({ json: { ...catalog, works: [] } }));
     let requests = 0;
     await page.route(pattern, route => {
       requests++;
@@ -248,5 +249,6 @@ test('retry refetches rejected cover data without reloading and keeps failures d
       assert.deepEqual(await total(page), ['80', '105', '77']);
     }
     await page.unroute(pattern);
+    await page.unroute('**/data/songs/G00001.json');
   }
 }));

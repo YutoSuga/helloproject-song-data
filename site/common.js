@@ -71,7 +71,7 @@ export function update(patch, { replace = false, keepPosition = false } = {}) {
   }
   const target = pageUrl(path, next, location.hash);
   if (target === relative()) return;
-  const current = remember();
+  const current = replace ? { ...history.state, entryId: entryId() } : remember();
   if (replace) history.replaceState(current, '', target);
   else history.pushState(keepPosition ? { ...current, entryId: crypto.randomUUID() } : { entryId: crypto.randomUUID() }, '', target);
 }

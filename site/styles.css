@@ -946,3 +946,65 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
   .yearly-axis span { position:absolute; left:calc(var(--tick) * 100%); transform:translateX(-50%); white-space:nowrap; }
   .yearly-axis span:first-child { transform:none; }
 }
+
+/* Final layout polish: scoped to the requested screens. */
+.section-toggle { all:unset; display:flex; width:100%; align-items:center; justify-content:space-between; box-sizing:border-box; font:inherit; color:inherit; }
+.section-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.yearly-role-tabs { margin-bottom:12px; }
+.yearly-role-tabs[hidden] { display:none; }
+#creator-work-list > li { display:block; }
+#creator-work-list > li > a { display:inline; min-height:0; }
+.work-meta { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-top:4px; }
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role=lyrics] { background:#f1dce6; color:#8a2853; }
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role=composition] { background:#e1eaf5; color:#345e89; }
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role=arrangement] { background:#e0ede4; color:#38654a; }
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role=other] { background:#eae5f1; color:#695580; }
+.detail-cover { background:#e9e6e3; color:#645b54; }
+.search-result-tools { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 12px; }
+.search-result-tools .category-tabs { margin:0; flex-wrap:wrap; align-items:center; }
+.search-result-tools .category-tabs[hidden] { display:none; }
+@media(min-width:641px) {
+  .yearly-axis { bottom:31px; }
+  .yearly-table-mode + .detail-yearly h2 { display:none; }
+}
+@media(max-width:640px) {
+  #creator-content section > h2, .detail-yearly h2 { border-bottom:1px solid var(--line); padding-bottom:8px; }
+  #creator-content section > h2::before, .detail-yearly h2::before { display:none; }
+  .section-toggle { min-height:44px; cursor:pointer; }
+  .section-toggle::after { content:''; width:28px; height:28px; flex:none; border-radius:50%; background:var(--soft); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='m9 16 5-5 5 5' fill='none' stroke='%238a2853' stroke-width='2'/%3E%3C/svg%3E"); }
+  .section-toggle[aria-expanded=false]::after { transform:rotate(180deg); }
+  .creator-ranks .year-cell { display:none; }
+  .yearly-table-mode .creator-ranks :is(th,td) { position:static; min-width:0; }
+
+  .yearly-mobile-table table { min-width:0; width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; }
+  .yearly-mobile-table :is(th,td) { padding:8px 1px; text-align:center; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  .yearly-mobile-table thead, .yearly-mobile-table tr:last-child { background:var(--soft); }
+  .yearly-mobile-table .zero { color:#707070; }
+  .yearly-role-tabs { flex-wrap:nowrap; overflow-x:auto; max-width:100%; }
+  .yearly-role-tabs button { flex-shrink:0; }
+  .search-page .field:has(#query), .search-page #query { width:100%; box-sizing:border-box; }
+  .search-page .controls { gap:8px; margin-block:10px; }
+  .search-page #results li { padding-block:4px; }
+  .search-page #results small { margin-top:0; }
+  .search-page #results li > a { align-items:flex-end; }
+}
+
+.detail-section-content { min-width:0; }
+@media(min-width:641px) {
+  .yearly-table-mode > .detail-section-content { overflow-x:auto; }
+}
+#collaboration-works > li { display:block; padding-block:10px; overflow-wrap:anywhere; }
+.collaboration-credits { display:flex; flex-wrap:wrap; gap:4px; margin:0; }
+@media(max-width:640px) {
+  main:has(> .aggregate-controls) .aggregate-controls { margin-block:10px; }
+}
+
+@media(max-width:640px) {
+ .artist-detail .creator-ranks :is(th,td):nth-child(n) { background:transparent; position:static; }
+ .detail-yearly h2 { margin-block:10px; }
+ .search-page .lab-controls { margin-block:8px; gap:8px; }
+ .search-page .lab-tabs { margin-block:12px; }
+ .search-page #summary { margin-block:8px; }
+}
+
+:is(#creator-work-list, #collaboration-works) .role-badge[data-role]:not([data-role=lyrics]):not([data-role=composition]):not([data-role=arrangement]) { background:#eae5f1; color:#695580; }
