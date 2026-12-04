@@ -1,0 +1,170 @@
+[
+  {
+    "width": 320,
+    "input": "mouse",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 320,
+    "input": "mouse",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  },
+  {
+    "width": 320,
+    "input": "touch",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 320,
+    "input": "touch",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "input": "mouse",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "input": "mouse",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "input": "touch",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "input": "touch",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "input": "mouse",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "input": "mouse",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "input": "touch",
+    "direction": -1,
+    "actual": [
+      2017,
+      2019
+    ],
+    "expected": [
+      2017,
+      2019
+    ],
+    "pass": true
+  },
+  {
+    "width": 1280,
+    "input": "touch",
+    "direction": 1,
+    "actual": [
+      2019,
+      2021
+    ],
+    "expected": [
+      2019,
+      2021
+    ],
+    "pass": true
+  }
+]

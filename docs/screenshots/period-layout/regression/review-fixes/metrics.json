@@ -1,0 +1,110 @@
+[
+  {
+    "width": 320,
+    "port": 4174,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 3,
+    "tap": 44
+  },
+  {
+    "width": 320,
+    "port": 4174,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  },
+  {
+    "width": 320,
+    "port": 4173,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 3,
+    "tap": 44
+  },
+  {
+    "width": 320,
+    "port": 4173,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  },
+  {
+    "width": 390,
+    "port": 4174,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 4,
+    "tap": 44
+  },
+  {
+    "width": 390,
+    "port": 4174,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  },
+  {
+    "width": 390,
+    "port": 4173,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 4,
+    "tap": 44
+  },
+  {
+    "width": 390,
+    "port": 4173,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  },
+  {
+    "width": 430,
+    "port": 4174,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 5,
+    "tap": 44
+  },
+  {
+    "width": 430,
+    "port": 4174,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  },
+  {
+    "width": 430,
+    "port": 4173,
+    "tab": "songs",
+    "height": 73.3125,
+    "gap": 2.59375,
+    "visible": 5,
+    "tap": 44
+  },
+  {
+    "width": 430,
+    "port": 4173,
+    "tab": "creators",
+    "height": 52,
+    "gap": null,
+    "visible": 7,
+    "tap": 44
+  }
+]

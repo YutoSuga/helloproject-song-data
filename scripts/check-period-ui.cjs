@@ -4,30 +4,30 @@ const {mkdir}=require('node:fs/promises');
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
  const page=await browser.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await mkdir('docs/screenshots/period',{recursive:true});
+ await mkdir('docs/screenshots/period-layout/controls',{recursive:true});
  for(const width of [320,390,430,1280]) for(const [name,route] of [['ranking','ranking/?category=all'],['pairs','analysis/?tab=pairs'],['creator','analysis/?tab=creator&creator_id=C00028']]) {
   await page.setViewportSize({width,height:900});
   await page.goto('http://localhost:4173/'+route+'&artist_id=G00001&year_from=2021&year_to=2026');
-  await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
+  await page.waitForFunction(()=>document.querySelectorAll('.period-histogram span').length>2);
   await page.waitForFunction(()=>!document.querySelector('#data-status').textContent.includes('読み込'));
   assert.equal(await page.locator('#year-from').inputValue(),'2021');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.screenshot({path:`docs/screenshots/period/${name}-${width}.png`,fullPage:false});
+  await page.screenshot({path:`docs/screenshots/period-layout/controls/${name}-${width}.png`,fullPage:false});
  }
  await page.goto('http://localhost:4173/ranking/?artist_id=G00001');
- await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
- await page.selectOption('#year-from','2025');await page.selectOption('#year-to','2025');
+ await page.waitForFunction(()=>document.querySelectorAll('.period-histogram span').length>2);
+ await page.locator('#year-from').fill('2025');await page.locator('#year-from').press('Tab');await page.locator('#year-to').fill('2025');await page.locator('#year-to').press('Tab');
  await page.check('#include-cover');await page.click('[data-value=arrangement]');
  await page.waitForFunction(()=>document.querySelector('#ranking a'));
  await page.locator('#ranking a').first().click();await page.goBack();
  assert.equal(await page.locator('#year-from').inputValue(),'2025');
- await page.reload();await page.waitForFunction(()=>document.querySelector('#year-from').options.length>2);
+ await page.reload();await page.waitForFunction(()=>document.querySelectorAll('.period-histogram span').length>2);
  assert.equal(await page.locator('#year-to').inputValue(),'2025');
  await page.click('#period-clear');assert.equal(await page.locator('#include-cover').isChecked(),true);
  assert.equal(await page.locator('#year-from').inputValue(),'');
- await page.selectOption('#year-to','2015'); await page.selectOption('#year-from','2025');
+ await page.locator('#year-to').fill('2015');await page.locator('#year-to').press('Tab'); await page.locator('#year-from').fill('2025');await page.locator('#year-from').press('Tab');
  assert.equal(await page.locator('#year-to').inputValue(),'2025');
- await page.selectOption('#artist-select','G00004');await page.waitForFunction(()=>document.querySelector('#year-from').options.length<10);
+ await page.selectOption('#artist-select','G00004');await page.waitForFunction(()=>document.querySelectorAll('.period-histogram span').length<10);
  assert.equal(await page.locator('#year-from').inputValue(),'2025');
  await page.goto('http://localhost:4173/analysis/?artist_id=G00001&tab=creator&creator_id=C00028&year_from=2025&year_to=2025');
  await page.waitForFunction(()=>document.querySelector('#summary').textContent.includes('担当作品数'));

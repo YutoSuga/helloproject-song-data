@@ -139,7 +139,7 @@ async function render(restore = false, live = false) {
     } else {
       const catalog = await loadData('songs', current.artist_id);
       if (token !== request) return;
-      syncPeriod(catalog.works);
+      syncPeriod(catalog.works, readCoverScope(data));
       const selected = state();
       const filtered = selected.include_cover ? data : rankingsWithoutCovers(data);
       const works = selected.include_cover ? catalog.works : withoutCoverWorks(catalog.works, readCoverScope(data));

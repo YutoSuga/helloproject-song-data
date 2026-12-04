@@ -1,0 +1,1118 @@
+[
+  {
+    "width": 320,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 288,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 96,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 120,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 216,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 288,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 288,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 288,
+      "height": 144
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 288,
+      "height": 283
+    },
+    "following": [
+      948.546875,
+      1468.140625
+    ]
+  },
+  {
+    "width": 320,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 288,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 96,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 120,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 216,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 288,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 288,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 288,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 288,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1676.140625
+    ]
+  },
+  {
+    "width": 320,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 288,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 96,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 120,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 96,
+        "textX": 216,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 288,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 288,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 288,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 288,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1752.140625
+    ]
+  },
+  {
+    "width": 390,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 358,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 119.328125,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.328125,
+        "textX": 143.328125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.34375,
+        "textX": 262.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 358,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 358,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 358,
+      "height": 144
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 358,
+      "height": 283
+    },
+    "following": [
+      948.546875,
+      1468.140625
+    ]
+  },
+  {
+    "width": 390,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 358,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 119.328125,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.328125,
+        "textX": 143.328125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.34375,
+        "textX": 262.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 358,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 358,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 358,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 358,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1676.140625
+    ]
+  },
+  {
+    "width": 390,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 358,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 119.328125,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.328125,
+        "textX": 143.328125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 119.34375,
+        "textX": 262.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 358,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 358,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 358,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 358,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1752.140625
+    ]
+  },
+  {
+    "width": 430,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 398,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 132.65625,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.65625,
+        "textX": 156.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.6875,
+        "textX": 289.3125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 398,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 398,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 398,
+      "height": 144
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 398,
+      "height": 283
+    },
+    "following": [
+      948.546875,
+      1468.140625
+    ]
+  },
+  {
+    "width": 430,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 398,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 132.65625,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.65625,
+        "textX": 156.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.6875,
+        "textX": 289.3125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 398,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 398,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 398,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 398,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1676.140625
+    ]
+  },
+  {
+    "width": 430,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 398,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 132.65625,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.65625,
+        "textX": 156.65625,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 132.6875,
+        "textX": 289.3125,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 398,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 398,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 398,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 398,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1752.140625
+    ]
+  },
+  {
+    "width": 640,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 608,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 608,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 608,
+      "height": 144
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 608,
+      "height": 283
+    },
+    "following": [
+      948.546875,
+      1468.140625
+    ]
+  },
+  {
+    "width": 640,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 608,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 608,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 608,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 608,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1676.140625
+    ]
+  },
+  {
+    "width": 640,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 16,
+      "y": 349.984375,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 643.546875,
+      "width": 608,
+      "height": 53
+    },
+    "controls": {
+      "x": 16,
+      "y": 712.546875,
+      "width": 608,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 772.546875,
+      "width": 608,
+      "height": 504
+    },
+    "section": {
+      "x": 16,
+      "y": 633.546875,
+      "width": 608,
+      "height": 643
+    },
+    "following": [
+      1308.546875,
+      1752.140625
+    ]
+  },
+  {
+    "width": 641,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 332.171875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 633.984375,
+      "width": 609,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 16,
+      "y": 687.421875,
+      "width": 609,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 747.421875,
+      "width": 609,
+      "height": 330
+    },
+    "section": {
+      "x": 16,
+      "y": 615.734375,
+      "width": 609,
+      "height": 461.6875
+    },
+    "following": [
+      1109.421875,
+      1611.203125
+    ]
+  },
+  {
+    "width": 641,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 16,
+      "y": 332.171875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 633.984375,
+      "width": 609,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 16,
+      "y": 687.421875,
+      "width": 609,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 747.421875,
+      "width": 609,
+      "height": 330
+    },
+    "section": {
+      "x": 16,
+      "y": 615.734375,
+      "width": 609,
+      "height": 461.6875
+    },
+    "following": [
+      1109.421875,
+      1459.203125
+    ]
+  },
+  {
+    "width": 641,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 16,
+      "y": 332.171875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 24,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 184,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 344,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 16,
+      "y": 633.984375,
+      "width": 609,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 16,
+      "y": 687.421875,
+      "width": 609,
+      "height": 44
+    },
+    "viewport": {
+      "x": 16,
+      "y": 747.421875,
+      "width": 609,
+      "height": 330
+    },
+    "section": {
+      "x": 16,
+      "y": 615.734375,
+      "width": 609,
+      "height": 461.6875
+    },
+    "following": [
+      1109.421875,
+      1535.203125
+    ]
+  },
+  {
+    "width": 1280,
+    "artist": "G00004",
+    "creator": "C00008",
+    "ranks": {
+      "x": 264,
+      "y": 392.296875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 272,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 432,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 592,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 264,
+      "y": 730.109375,
+      "width": 992,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 264,
+      "y": 783.546875,
+      "width": 992,
+      "height": 44
+    },
+    "viewport": {
+      "x": 264,
+      "y": 843.546875,
+      "width": 992,
+      "height": 330
+    },
+    "section": {
+      "x": 264,
+      "y": 711.859375,
+      "width": 992,
+      "height": 461.6875
+    },
+    "following": [
+      1229.546875,
+      1756.078125
+    ]
+  },
+  {
+    "width": 1280,
+    "artist": "G00001",
+    "creator": "C00008",
+    "ranks": {
+      "x": 264,
+      "y": 392.296875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 272,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 432,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 592,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 264,
+      "y": 730.109375,
+      "width": 992,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 264,
+      "y": 783.546875,
+      "width": 992,
+      "height": 44
+    },
+    "viewport": {
+      "x": 264,
+      "y": 843.546875,
+      "width": 992,
+      "height": 330
+    },
+    "section": {
+      "x": 264,
+      "y": 711.859375,
+      "width": 992,
+      "height": 461.6875
+    },
+    "following": [
+      1229.546875,
+      1604.078125
+    ]
+  },
+  {
+    "width": 1280,
+    "artist": "G00001",
+    "creator": "C00028",
+    "ranks": {
+      "x": 264,
+      "y": 392.296875,
+      "width": 480,
+      "height": 255.5625
+    },
+    "columns": [
+      {
+        "width": 160,
+        "textX": 272,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 432,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      },
+      {
+        "width": 160,
+        "textX": 592,
+        "height": 42.59375,
+        "background": "rgba(0, 0, 0, 0)",
+        "padding": "8px"
+      }
+    ],
+    "heading": {
+      "x": 264,
+      "y": 730.109375,
+      "width": 992,
+      "height": 35.1875
+    },
+    "controls": {
+      "x": 264,
+      "y": 783.546875,
+      "width": 992,
+      "height": 44
+    },
+    "viewport": {
+      "x": 264,
+      "y": 843.546875,
+      "width": 992,
+      "height": 330
+    },
+    "section": {
+      "x": 264,
+      "y": 711.859375,
+      "width": 992,
+      "height": 461.6875
+    },
+    "following": [
+      1229.546875,
+      1680.078125
+    ]
+  }
+]
