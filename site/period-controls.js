@@ -40,7 +40,7 @@ export function mountPeriod(render) {
     });
     slider.addEventListener('change', () => commit({ [keys[i]]: slider.value }));
   });
-  // A shared hit surface chooses the closest handle, including coincident handles.
+  // Coincident handles choose a side only after the drag direction is known.
   const surface = host.querySelector('.period-slider');
   surface.addEventListener('pointerdown', event => {
     if (min == null || min === max) return;
@@ -48,11 +48,24 @@ export function mountPeriod(render) {
     const rect = surface.getBoundingClientRect();
     const valueAt = e => Math.max(min, Math.min(max, Math.round(min + (e.clientX - rect.left) / rect.width * (max-min))));
     const value = valueAt(event), a = Number(sliders[0].value), b = Number(sliders[1].value);
-    const i = a === b ? (value <= a ? 0 : 1) : (Math.abs(value-a) <= Math.abs(value-b) ? 0 : 1);
-    const move = e => { sliders[i].value = valueAt(e); sliders[i].dispatchEvent(new Event('input')); };
-    surface.setPointerCapture(event.pointerId); sliders[i].focus({preventScroll:true}); move(event);
+    let i = a === b ? null : (Math.abs(value-a) <= Math.abs(value-b) ? 0 : 1);
+    const move = e => {
+      // Ignore click/tap jitter. Once selected, retain the same handle until release.
+      if (i === null) {
+        const distance = e.clientX - event.clientX;
+        if (Math.abs(distance) < 4) return;
+        i = distance < 0 ? 0 : 1;
+        sliders[i].focus({preventScroll:true});
+      }
+      sliders[i].value = valueAt(e); sliders[i].dispatchEvent(new Event('input'));
+    };
+    surface.setPointerCapture(event.pointerId);
+    if (i !== null) { sliders[i].focus({preventScroll:true}); move(event); }
     surface.onpointermove = move;
-    surface.onpointerup = () => { surface.onpointermove = null; surface.onpointerup = null; sliders[i].dispatchEvent(new Event('change')); };
+    surface.onpointerup = () => {
+      surface.onpointermove = null; surface.onpointerup = null;
+      if (i !== null) sliders[i].dispatchEvent(new Event('change'));
+    };
     surface.onpointercancel = () => { surface.onpointermove = null; surface.onpointerup = null; render(true); };
   });
   $('period-clear').onclick = () => commit({ year_from: null, year_to: null });
