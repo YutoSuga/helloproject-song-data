@@ -11,4 +11,4 @@ if(phase==='after'){assert.equal(m.input.height,36);assert.equal(m.input.width,m
 }
 if(width===390){await p.goto('http://localhost:4173/analysis/detail/?artist_id=G00001&creator_id=C00001&partner_id=C00076');await p.locator('#breakdown-help').tap();await p.locator('dialog[open]').waitFor();await p.screenshot({path:`${out}/${phase}-dialog.png`});if(phase==='after')assert.equal(await p.evaluate(()=>document.activeElement.id),'breakdown-dialog-title');await p.keyboard.press('Tab');await p.screenshot({path:`${out}/${phase}-dialog-keyboard.png`});await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'breakdown-help');}
 await p.goto('http://localhost:4173/');await p.screenshot({path:`${out}/${phase}-home-${width}.png`});await p.close();}
-fs.writeFileSync(`${out}/${phase}.json`,JSON.stringify(results,null,2));await b.close();})().catch(e=>{console.error(e);process.exit(1)});
+fs.writeFileSync(`${out}/${phase}.json`,JSON.stringify(results,null,2));await require('./dialog-reopen.cjs').checkDialogReopen(b);await b.close();})().catch(e=>{console.error(e);process.exit(1)});

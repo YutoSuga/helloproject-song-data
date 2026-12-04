@@ -57,3 +57,24 @@ Chromiumのタッチエミュレーションであり、iPhone/Safari実機確�
 ## I. Draft PR
 
 実際の採番・Head SHA・Actions結果はPRと作業完了報告を参照。自動マージ・本番反映・独立レビューは実施しない。
+
+
+## RV130-01 独立レビュー指摘対応
+
+対象は既存Draft PR #130。修正前Head `7dd66d7693238d88852761c1e104a635f6dd8ec0`、Baseは上記のまま。
+
+原因：Escapeで閉じて入力方式を切り替えると、再表示時の静的見出しがブラウザの `:focus-visible` に一致し、UAの `outline:auto` が表示された。初回のフォーカス先だけを検査する既存テストでは検出できなかった。
+
+修正：`#breakdown-dialog-title:focus { outline: none; }` を共通CSSに追加。静的見出しだけに限定し、autofocus・tabindex・aria-labelledby・aria-describedby・操作ボタンのCSSやJavaScriptは変更しない。HTMLモックは既に同CSSを参照するため追加のHTML変更は不要。モックREADMEに方針を追記した。
+
+回帰検証：`dialog-reopen.cjs` を追加し、既存 `post-release-ui.cjs` からも呼び出す。390/1280px × マウス/Chromiumタッチで、初回、Escape後、閉じるボタン後、繰り返し、キーボード表示の20条件を検査。見出しのactiveElement・focus-visible・outlineStyle/Widthを計測する。Tab/Shift+Tab、両閉じるボタンのキーボード枠、背景へのフォーカス漏れ防止、終了後の起点への復帰、背景スクロール抑止、開閉時の幅・スクロール位置も検証。
+
+修正前は20条件中12条件で見出し枠チェックが不一致（再現モードで記録）。Escape後の再表示は4条件すべて `focus-visible=true / auto / 1px`。修正後は20条件すべて成功し、同じ再表示で `focus-visible=true / none` となった。フォーカスそのものは維持している。
+
+エビデンス：`docs/screenshots/ui-21-23/rv130-01/{before,after}.json` および同ディレクトリの390/1280px・マウス/タッチの再表示／キーボード画像。初期フォーカスと操作要素のアクセシビリティを維持し、静的見出しの枠だけを抑制した。
+
+UI-20〜22のコード、CSV・ID・公開JSON・集計ロジック・ホーム・無関係なレイアウトに変更なし。旧Pythonブラウザ4スクリプトは既知のBase/Head共通不整合として今回変更・再実行しない。
+
+WebKitは対応リビジョンのバイナリがなく、既存の別リビジョンも `libharfbuzz-icu.so.0` 不足で起動不可。Safari・iPhone実機・Firefoxは未確認。タッチ確認はChromiumエミュレーションである。
+
+今回の最終検証：通常テスト244件、現行CJSブラウザ14スクリプト（period-overlap / post-release-ui / dialog-reopenを含む）、canonical検証、ID検証、site:build、songs/rankings検証、生成物一致検証、独立CSV oracle 24条件がすべて成功。テストが再生成した無関係な既存スクリーンショットは差分から除外した。
