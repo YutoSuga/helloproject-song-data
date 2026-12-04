@@ -1,0 +1,222 @@
+[
+  {
+    "width": 390,
+    "pointer": "mouse",
+    "scenario": "first",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "mouse",
+    "scenario": "reopen-after-escape",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "mouse",
+    "scenario": "reopen-after-button",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "mouse",
+    "scenario": "repeat",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "mouse",
+    "scenario": "keyboard",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "touch",
+    "scenario": "first",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "touch",
+    "scenario": "reopen-after-escape",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "touch",
+    "scenario": "reopen-after-button",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "touch",
+    "scenario": "repeat",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 390,
+    "pointer": "touch",
+    "scenario": "keyboard",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "mouse",
+    "scenario": "first",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "mouse",
+    "scenario": "reopen-after-escape",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "mouse",
+    "scenario": "reopen-after-button",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "mouse",
+    "scenario": "repeat",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "mouse",
+    "scenario": "keyboard",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "touch",
+    "scenario": "first",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "touch",
+    "scenario": "reopen-after-escape",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "touch",
+    "scenario": "reopen-after-button",
+    "active": true,
+    "focusVisible": false,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "touch",
+    "scenario": "repeat",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  },
+  {
+    "width": 1280,
+    "pointer": "touch",
+    "scenario": "keyboard",
+    "active": true,
+    "focusVisible": true,
+    "outlineStyle": "none",
+    "outlineWidth": "3px",
+    "pass": true,
+    "restoredAfterClose": true
+  }
+]
