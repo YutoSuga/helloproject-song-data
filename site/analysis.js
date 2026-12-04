@@ -87,7 +87,7 @@ async function render(restore = false, originalParams) {
     ]);
     const readings = creatorReadings(directed ? data : rankings);
     if (token !== request) return;
-    syncPeriod(catalog.works);
+    syncPeriod(catalog.works, readCoverScope(directed ? data : rankings));
     current = state();
     const dates = periodIndex(catalog.works);
     const published = directed ? readPairs(data) : [];

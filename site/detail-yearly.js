@@ -7,10 +7,12 @@ const el = (tag, text, cls) => {
 export function renderYearly(detail) {
   document.querySelector('#detail-yearly')?.remove();
   const ranks = document.querySelector('.creator-ranks');
-  ranks.querySelectorAll('.year-cell').forEach(n => n.remove());
   const parent = ranks.closest('section');
-  parent.classList.remove('yearly-table-mode');
-  if (!detail.years.length) return;
+  if (!detail.years.length) {
+    const empty = el('section', null, 'detail-yearly'); empty.id = 'detail-yearly';
+    empty.append(el('h2', '年別提供楽曲数'), el('p', 'このアーティストへの提供楽曲はありません。'));
+    parent.after(empty); return;
+  }
   const mobile = matchMedia('(max-width: 640px)').matches;
   let mode = mobile ? 'graph' : 'table';
   const area = el('section', null, 'detail-yearly');
@@ -67,14 +69,23 @@ export function renderYearly(detail) {
     tableButton.setAttribute('aria-pressed', String(mode === 'table'));
     graphButton.setAttribute('aria-pressed', String(mode === 'graph'));
     tableWrap.hidden = mode !== 'table'; graph.hidden = mode !== 'graph'; select.hidden = mode !== 'graph';
-    parent.classList.toggle('yearly-table-mode', mode === 'table');
+    desktopWrap.hidden = mode !== 'table';
   }
   tableButton.onclick = () => show('table'); graphButton.onclick = () => show('graph');
-  disclosure.append(controls, select, tableWrap, graph); area.append(disclosure); parent.after(area);
-  {
-    const header = ranks.tHead.rows[0];
-    detail.years.forEach(year => { const th = el('th', year, 'year-cell'); th.scope = 'col'; header.append(th); });
-    [...ranks.tBodies[0].rows].forEach((row, i) => detail.yearly[i].forEach(n => row.append(el('td', n, 'year-cell'))));
-  }
+  disclosure.append(controls); area.append(disclosure); parent.after(area);
+  const desktopWrap = el('div', null, 'yearly-desktop-table');
+  const desktop = el('table');
+  const heading = desktop.createTHead().insertRow();
+  ['カテゴリ', ...detail.years.map(year => `${year}年`), '合計'].forEach(label => { const th = el('th', label); th.scope = 'col'; heading.append(th); });
+  const desktopBody = desktop.createTBody();
+  detail.rows.forEach((category, i) => {
+    const row = desktopBody.insertRow(); row.append(el('th', category.label));
+    [...detail.yearly[i], category.workCount].forEach(n => row.append(el('td', n)));
+  });
+  desktopWrap.append(desktop);
+  const viewport = el('div', null, 'yearly-viewport');
+  viewport.style.setProperty('--year-count', detail.years.length);
+  viewport.append(select, tableWrap, desktopWrap, graph);
+  disclosure.append(viewport);
   draw(); show(mode);
 }

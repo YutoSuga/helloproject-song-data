@@ -16,3 +16,5 @@
 第一弾改善：作家詳細・共同制作詳細・楽曲検索・ランキング・分析の本体を実装由来の描画済みHTMLに更新。これらはリポジトリ内のsite/styles.cssを参照する静的表示見本で、動的操作はsite:previewで確認する。[変更・検証記録](../../../final-layout-report.md)。ホームと楽曲詳細・その他の見本は維持。
 
 作家検索は専用の静的見本 creator-search.html。検索見本のタブリンクから相互に移動できる。動的検索・並び替えの追加実装は行わない。
+
+第二弾：creators.html / analysis.html / analysis-creator.html は新しい共通期間選択UIの静的表示見本。creator-detail.html（表）とcreator-detail-graph.html（グラフ）は独立順位表・年別集計のPC/SPレスポンシブ見本。切り替え操作は本番実装で確認する。PC統合テーブルは廃止。[期間UI仕様](../public/共通期間選択UI.md)。
