@@ -72,4 +72,4 @@ CSV正本・ID管理・公開JSON・データ生成・集計仕様は変更な�
 
 ## I. GitHub
 
-Base：83b4c0081670447327435e531ac816dc18a0f6b4（PR #128のマージコミット）。ブランチ：feat/period-slider-final-layout。Draft PR・Head・CIは最終チャット報告参照。マージ・Draft解除は実施しない。
+Base：83b4c0081670447327435e531ac816dc18a0f6b4（PR #128のマージコミット）。ブランチ：feat/period-slider-final-layout。Draft PR：[#129](https://github.com/YutoSuga/helloproject-song-data/pull/129)。変更80ファイル（画像・実測JSONを含む）。最新Head・CIは最終チャット報告参照。マージ・Draft解除は実施しない。
