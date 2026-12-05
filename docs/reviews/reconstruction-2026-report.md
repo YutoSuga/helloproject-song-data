@@ -30,6 +30,8 @@ SP画像は4セクションを含む全体画像。PC画像は独立スクロー
 
 Chromium headless（Linux /usr/bin/chromium）を使用。viewport-results.jsonに11幅の結果。320/390/430/640/641/1024/1199/1200/1280/1440/1920で比較4セクション、ページ横あふれなし、JSエラーなし。PC一覧→詳細→曲→戻る、ナビ開閉、分析共同制作、比較タブ、検索詳細を操作して画像保存。
 
+追加操作検証：一覧100px・詳細300pxの独立スクロール、詳細固定ヘッダーtop=0、ドラッグ後詳細幅720px、閉じた後一覧100px維持を確認。
+
 Safari、Firefox、実iOS/Android端末は未検証。実タッチの操作感・スクリーンリーダー・ブラウザ進む／再読み込みの復元は未検証またはモック対象外。全状態×全幅の総当たりではない。
 
 ## H. 既存影響
@@ -38,7 +40,7 @@ npm test: 244 pass / 0 fail。
 canonical:validate: 14テーブル正常。
 rankings:validate / songs:validate: 両公開アーティスト正常。
 site:build成功、site:check-generatedでHEADと一致。
-ID検証は初回base=candidateのため失敗し、変更コミット後に明示baseで再実行する。
+ID検証はコミット後に指定base=7cb8e93で再実行し成功。追加・削除・identity reviewはすべて空。
 
 sandbox内では子プロセス制限で一部テストが失敗したため通常権限で再実行して上記を確認。検証サーバーの全リポジトリ外部配信は自動承認レビューに拒否されたため、必要公開ファイルのみの検証用コピーをlocalhost配信して確認した。
 
