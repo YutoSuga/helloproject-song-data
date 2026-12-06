@@ -1,3 +1,4 @@
+import './analytics.js';
 import { isPublished, legacyDestination, pageUrl, pathOf, readSavedArtist, readState, resolveArtist, safeFrom, saveArtist, single, publishedArtists } from './site-state.js';
 
 export const $ = id => document.getElementById(id);
