@@ -175,3 +175,22 @@ test('design-only brand asset and retired video mock reflect the review', async 
   assert.match(videos, /name="robots" content="noindex"/);
   assert.match(videos, /href="index.html">ホームへ戻る/);
 });
+
+test('public pages share direct policy access and policy discloses external transmission', async () => {
+  for (const page of [...primary, ...detail, '/videos/']) {
+    const html = await read(`site${page}index.html`);
+    assert.match(html, /<footer>ハロプロ作家研究所 · 非公式ファンサイト<\/footer>/);
+    // Each entry uses common.js, directly or through its page module.
+    const entry = html.match(/<script type="module" src="\/([^\"]+)"/)[1];
+    assert(entry === 'common.js' || (await read(`site/${entry}`)).includes("from './common.js'"));
+  }
+  const common = await read('site/common.js');
+  assert.match(common, /link\('プライバシーポリシー', '\/more\/#privacy-policy', 'privacy-link'\)/);
+  const html = await read('site/more/index.html');
+  assert.match(html, /id="privacy-policy" tabindex="-1"/);
+  for (const heading of ['送信される情報', '情報の送信先', '本サイトにおける利用目的', '送信先における利用目的']) {
+    assert(html.includes(`<h4>${heading}</h4>`));
+  }
+  for (const heading of ['個人情報について', 'ブラウザへの情報保存について', 'アクセス解析の無効化について', 'プライバシーポリシーの変更について']) assert(html.includes(`<h3>${heading}</h3>`));
+  for (const url of ['https://policies.google.com/privacy?hl=ja', 'https://policies.google.com/technologies/partner-sites?hl=ja', 'https://tools.google.com/dlpage/gaoptout?hl=ja']) assert(html.includes(`href="${url}"`));
+});
