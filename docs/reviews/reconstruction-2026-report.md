@@ -53,3 +53,7 @@ canonical CSV・ID・公開JSON・site本番ソースは変更なし。通常ビ
 ## K. GitHub
 
 新規Draft PR。Ready化・マージ・本番デプロイを行わない。URL・HEAD・Actionsの最終結果はPRおよび作業完了コメントに記載。
+
+## 第一次独立レビュー対応
+
+最新の限定修正結果は [RV131対応報告](rv131-first-review-fixes.md) を参照。従来のviewport結果は今回の修正前後・ナビ開閉実測に更新。

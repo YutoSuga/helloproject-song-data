@@ -1,60 +1,790 @@
 {
-  "results": [
+  "widths": [
     {
       "width": 320,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 320,
+        "right": 320
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 320,
+        "right": 320
+      }
+    },
+    {
+      "width": 320,
+      "nav": {
+        "x": 0,
+        "width": 320,
+        "right": 320
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 320,
+        "right": 320
+      }
     },
     {
       "width": 390,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 390,
+        "right": 390
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 390,
+        "right": 390
+      }
+    },
+    {
+      "width": 390,
+      "nav": {
+        "x": 0,
+        "width": 390,
+        "right": 390
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 390,
+        "right": 390
+      }
     },
     {
       "width": 430,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 430,
+        "right": 430
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 430,
+        "right": 430
+      }
+    },
+    {
+      "width": 430,
+      "nav": {
+        "x": 0,
+        "width": 430,
+        "right": 430
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 430,
+        "right": 430
+      }
     },
     {
       "width": 640,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 640,
+        "right": 640
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 640,
+        "right": 640
+      }
+    },
+    {
+      "width": 640,
+      "nav": {
+        "x": 0,
+        "width": 640,
+        "right": 640
+      },
+      "#filters": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 0,
+        "width": 640,
+        "right": 640
+      }
     },
     {
       "width": 641,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 432,
+        "width": 209,
+        "right": 641
+      }
+    },
+    {
+      "width": 641,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 284,
+        "width": 357,
+        "right": 641
+      }
     },
     {
       "width": 1024,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#divider": {
+        "x": 0,
+        "width": 0,
+        "right": 0
+      },
+      "#detail": {
+        "x": 432,
+        "width": 592,
+        "right": 1024
+      }
+    },
+    {
+      "width": 1024,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 376.8125,
+        "right": 660.8125
+      },
+      "#divider": {
+        "x": 660.8125,
+        "width": 8,
+        "right": 668.8125
+      },
+      "#detail": {
+        "x": 668.8125,
+        "width": 355.1875,
+        "right": 1024
+      }
     },
     {
       "width": 1199,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 432,
+        "width": 390.84375,
+        "right": 822.84375
+      },
+      "#divider": {
+        "x": 822.84375,
+        "width": 8,
+        "right": 830.84375
+      },
+      "#detail": {
+        "x": 830.84375,
+        "width": 368.15625,
+        "right": 1199
+      }
+    },
+    {
+      "width": 1199,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 538.84375,
+        "right": 822.84375
+      },
+      "#divider": {
+        "x": 822.84375,
+        "width": 8,
+        "right": 830.84375
+      },
+      "#detail": {
+        "x": 830.84375,
+        "width": 368.15625,
+        "right": 1199
+      }
     },
     {
       "width": 1200,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 432,
+        "width": 391.375,
+        "right": 823.375
+      },
+      "#divider": {
+        "x": 823.375,
+        "width": 8,
+        "right": 831.375
+      },
+      "#detail": {
+        "x": 831.375,
+        "width": 368.625,
+        "right": 1200
+      }
+    },
+    {
+      "width": 1200,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 539.375,
+        "right": 823.375
+      },
+      "#divider": {
+        "x": 823.375,
+        "width": 8,
+        "right": 831.375
+      },
+      "#detail": {
+        "x": 831.375,
+        "width": 368.625,
+        "right": 1200
+      }
     },
     {
       "width": 1280,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 432,
+        "width": 432.96875,
+        "right": 864.96875
+      },
+      "#divider": {
+        "x": 864.96875,
+        "width": 8,
+        "right": 872.96875
+      },
+      "#detail": {
+        "x": 872.96875,
+        "width": 407.03125,
+        "right": 1280
+      }
+    },
+    {
+      "width": 1280,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 580.96875,
+        "right": 864.96875
+      },
+      "#divider": {
+        "x": 864.96875,
+        "width": 8,
+        "right": 872.96875
+      },
+      "#detail": {
+        "x": 872.96875,
+        "width": 407.03125,
+        "right": 1280
+      }
     },
     {
       "width": 1440,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 432,
+        "width": 516.171875,
+        "right": 948.171875
+      },
+      "#divider": {
+        "x": 948.171875,
+        "width": 8,
+        "right": 956.171875
+      },
+      "#detail": {
+        "x": 956.171875,
+        "width": 483.828125,
+        "right": 1440
+      }
+    },
+    {
+      "width": 1440,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 664.171875,
+        "right": 948.171875
+      },
+      "#divider": {
+        "x": 948.171875,
+        "width": 8,
+        "right": 956.171875
+      },
+      "#detail": {
+        "x": 956.171875,
+        "width": 483.828125,
+        "right": 1440
+      }
     },
     {
       "width": 1920,
-      "overflow": false,
-      "sections": 4
+      "nav": {
+        "x": 0,
+        "width": 208,
+        "right": 208
+      },
+      "#filters": {
+        "x": 208,
+        "width": 224,
+        "right": 432
+      },
+      "main": {
+        "x": 432,
+        "width": 765.765625,
+        "right": 1197.765625
+      },
+      "#divider": {
+        "x": 1197.765625,
+        "width": 8,
+        "right": 1205.765625
+      },
+      "#detail": {
+        "x": 1205.765625,
+        "width": 714.234375,
+        "right": 1920
+      }
+    },
+    {
+      "width": 1920,
+      "nav": {
+        "x": 0,
+        "width": 60,
+        "right": 60
+      },
+      "#filters": {
+        "x": 60,
+        "width": 224,
+        "right": 284
+      },
+      "main": {
+        "x": 284,
+        "width": 913.765625,
+        "right": 1197.765625
+      },
+      "#divider": {
+        "x": 1197.765625,
+        "width": 8,
+        "right": 1205.765625
+      },
+      "#detail": {
+        "x": 1205.765625,
+        "width": 714.234375,
+        "right": 1920
+      }
     }
   ],
-  "errors": []
+  "scroll": [
+    {
+      "width": 320,
+      "route": "ranking",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 320,
+      "route": "songs",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 320,
+      "route": "creators",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 320,
+      "route": "compare",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 390,
+      "route": "ranking",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 390,
+      "route": "songs",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 390,
+      "route": "creators",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 390,
+      "route": "compare",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 430,
+      "route": "ranking",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 430,
+      "route": "songs",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 430,
+      "route": "creators",
+      "before": 800,
+      "after": 800
+    },
+    {
+      "width": 430,
+      "route": "compare",
+      "before": 800,
+      "after": 800
+    }
+  ],
+  "analysis": [
+    {
+      "target": "C00028",
+      "rows": 12
+    },
+    {
+      "target": "C00001",
+      "rows": 12
+    },
+    {
+      "target": "C00006",
+      "rows": 16
+    }
+  ],
+  "errors": [],
+  "before": {
+    "nav": {
+      "x": 0,
+      "width": 208,
+      "right": 208
+    },
+    "#filters": {
+      "x": 208,
+      "width": 224,
+      "right": 432
+    },
+    "main": {
+      "x": 432,
+      "width": 280,
+      "right": 712
+    },
+    "#divider": {
+      "x": 712,
+      "width": 8,
+      "right": 720
+    },
+    "#detail": {
+      "x": 720,
+      "width": 576,
+      "right": 1296
+    }
+  },
+  "drag": {
+    "nav": {
+      "x": 0,
+      "width": 208,
+      "right": 208
+    },
+    "#filters": {
+      "x": 208,
+      "width": 224,
+      "right": 432
+    },
+    "main": {
+      "x": 432,
+      "width": 460,
+      "right": 892
+    },
+    "#divider": {
+      "x": 892,
+      "width": 8,
+      "right": 900
+    },
+    "#detail": {
+      "x": 900,
+      "width": 1020,
+      "right": 1920
+    }
+  },
+  "shrink": {
+    "nav": {
+      "x": 0,
+      "width": 208,
+      "right": 208
+    },
+    "#filters": {
+      "x": 208,
+      "width": 224,
+      "right": 432
+    },
+    "main": {
+      "x": 432,
+      "width": 280,
+      "right": 712
+    },
+    "#divider": {
+      "x": 712,
+      "width": 8,
+      "right": 720
+    },
+    "#detail": {
+      "x": 720,
+      "width": 480,
+      "right": 1200
+    }
+  }
 }

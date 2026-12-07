@@ -1,0 +1,1094 @@
+{
+  "method": "15 representative conditions: existing data module results before/after; not independent canonical recount",
+  "conditions": [
+    {
+      "a": "C00028",
+      "b": "C00009",
+      "from": "",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            18
+          ]
+        ],
+        "lyrics": [
+          [
+            1,
+            25
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            1,
+            25
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            1,
+            25
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            18
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00029",
+          "W00031",
+          "W00032",
+          "W00033",
+          "W00035",
+          "W00043",
+          "W00047",
+          "W00049",
+          "W00050",
+          "W00051",
+          "W00052",
+          "W00053",
+          "W00055"
+        ],
+        [
+          "W00028",
+          "W00030",
+          "W00034",
+          "W00036",
+          "W00037",
+          "W00038",
+          "W00039",
+          "W00048",
+          "W00054",
+          "W00060",
+          "W00072",
+          "W00080"
+        ],
+        [
+          "W00008",
+          "W00018",
+          "W00025",
+          "W00071",
+          "W00082",
+          "W00089"
+        ]
+      ]
+    },
+    {
+      "a": "C00009",
+      "b": "C00001",
+      "from": "2020",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "arrangement": [
+          [
+            1,
+            5
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00008",
+          "W00018",
+          "W00080",
+          "W00082",
+          "W00089"
+        ],
+        [],
+        [
+          "W00007",
+          "W00012",
+          "W00017",
+          "W00074",
+          "W00075",
+          "W00078",
+          "W00081",
+          "W00085",
+          "W00091"
+        ]
+      ]
+    },
+    {
+      "a": "C00001",
+      "b": "C00008",
+      "from": "2025",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            2,
+            2
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "lyrics": [
+          [
+            2,
+            2
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00085",
+          "W00091"
+        ],
+        [],
+        [
+          "W00089"
+        ]
+      ]
+    },
+    {
+      "a": "C00008",
+      "b": "C00006",
+      "from": "2026",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            2,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00089"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "a": "C00006",
+      "b": "C00035",
+      "from": "2100",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "a": "C00035",
+      "b": "C00028",
+      "from": "",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            5,
+            10
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        "arrangement": [
+          [
+            2,
+            7
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00004",
+          "W00007",
+          "W00014",
+          "W00068",
+          "W00075",
+          "W00087"
+        ],
+        [
+          "W00029",
+          "W00030",
+          "W00031",
+          "W00033"
+        ],
+        [
+          "W00028",
+          "W00032",
+          "W00034",
+          "W00035",
+          "W00036",
+          "W00037",
+          "W00038",
+          "W00039",
+          "W00043",
+          "W00053",
+          "W00054",
+          "W00055",
+          "W00060",
+          "W00072",
+          "W00080"
+        ]
+      ]
+    },
+    {
+      "a": "C00028",
+      "b": "C00009",
+      "from": "2020",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            22,
+            1
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "lyrics": [
+          [
+            7,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            13,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            3,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      "groups": [
+        [],
+        [
+          "W00080"
+        ],
+        [
+          "W00008",
+          "W00018",
+          "W00082",
+          "W00089"
+        ]
+      ]
+    },
+    {
+      "a": "C00009",
+      "b": "C00001",
+      "from": "2025",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "arrangement": [
+          [
+            1,
+            2
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00082",
+          "W00089"
+        ],
+        [],
+        [
+          "W00085",
+          "W00091"
+        ]
+      ]
+    },
+    {
+      "a": "C00001",
+      "b": "C00008",
+      "from": "2026",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "lyrics": [
+          [
+            2,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00091"
+        ],
+        [],
+        [
+          "W00089"
+        ]
+      ]
+    },
+    {
+      "a": "C00008",
+      "b": "C00006",
+      "from": "2100",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "a": "C00006",
+      "b": "C00035",
+      "from": "",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            10
+          ]
+        ],
+        "lyrics": [
+          [
+            3,
+            10
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00005",
+          "W00009",
+          "W00023",
+          "W00026",
+          "W00045",
+          "W00058",
+          "W00062",
+          "W00064",
+          "W00067",
+          "W00069"
+        ],
+        [],
+        [
+          "W00004",
+          "W00007",
+          "W00014",
+          "W00029",
+          "W00030",
+          "W00031",
+          "W00033",
+          "W00068",
+          "W00075",
+          "W00087"
+        ]
+      ]
+    },
+    {
+      "a": "C00035",
+      "b": "C00028",
+      "from": "2020",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            4,
+            4
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "arrangement": [
+          [
+            2,
+            4
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00007",
+          "W00014",
+          "W00075",
+          "W00087"
+        ],
+        [],
+        [
+          "W00080"
+        ]
+      ]
+    },
+    {
+      "a": "C00028",
+      "b": "C00009",
+      "from": "2025",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "groups": [
+        [],
+        [],
+        [
+          "W00082",
+          "W00089"
+        ]
+      ]
+    },
+    {
+      "a": "C00009",
+      "b": "C00001",
+      "from": "2026",
+      "cover": false,
+      "metrics": {
+        "all": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [
+          "W00089"
+        ],
+        [],
+        [
+          "W00091"
+        ]
+      ]
+    },
+    {
+      "a": "C00001",
+      "b": "C00008",
+      "from": "2100",
+      "cover": true,
+      "metrics": {
+        "all": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "lyrics_composition": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ],
+        "arrangement": [
+          [
+            null,
+            0
+          ],
+          [
+            null,
+            0
+          ]
+        ]
+      },
+      "groups": [
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "paths": [
+    "ranking",
+    "search",
+    "analysis",
+    "creator"
+  ]
+}
