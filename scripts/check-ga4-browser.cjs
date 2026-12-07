@@ -12,7 +12,7 @@ const fs = require('fs'); const assert = require('assert/strict');
  const ext=p.split('.').pop();try{return route.fulfill({body:fs.readFileSync(p),contentType:({html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',png:'image/png'})[ext]||'application/octet-stream'});}catch{return route.fulfill({status:404,body:''});}
  });
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
- for(const path of ['/','/ranking/','/search/?q=secret','/analysis/','/more/','/creators/detail/?creator_id=C00001','/songs/detail/?work_id=W00001','/analysis/detail/']){
+ for(const path of ['/','/ranking/','/search/?q=secret','/analysis/','/more/','/creators/detail/?creator_id=C00001','/songs/detail/?work_id=W00001','/analysis/detail/?creator_id=C00002&partner_id=C00001','/videos/']){
  await page.goto('https://hellosongdb.com'+path);await page.waitForTimeout(250);
  assert.equal(await page.locator('h1').count(),1);
  const commands=await page.evaluate(()=>dataLayer.map(x=>[...x]));
@@ -22,7 +22,17 @@ const fs = require('fs'); const assert = require('assert/strict');
  }
  await page.goto('https://hellosongdb.com/search/'); await page.waitForTimeout(200);
  const inputs=await page.locator('input').evaluateAll(nodes=>nodes.map(n=>({id:n.id,type:n.type})));
- const search=page.locator('input[type="search"]').first(); if(await search.count()){await search.fill('テスト');await page.waitForTimeout(350);assert.equal(await page.evaluate(()=>dataLayer.filter(x=>x[1]==='page_view').length),1);}
+ const countViews = () => page.evaluate(() => dataLayer.filter(x => x[1] === 'page_view').length);
+ const assertConditionChange = async (action, parameter, value) => {
+   await action();
+   await page.waitForURL(url => url.searchParams.get(parameter) === value);
+   assert.equal(await countViews(), 1);
+ };
+ await assertConditionChange(() => page.selectOption('#artist-select', 'G00004'), 'artist_id', 'G00004');
+ await assertConditionChange(() => page.click('#tab-creators'), 'tab', 'creators');
+ await assertConditionChange(() => page.fill('#query', 'テスト'), 'q', 'テスト');
+ await page.reload();
+ assert.equal(await countViews(), 1);
  assert.deepEqual(errors,[]);results.push({width,blocked,tags,errors,inputs});await context.close();
  }
  await browser.close();fs.writeFileSync('/tmp/ga4-browser-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));

@@ -337,3 +337,36 @@ GA4計測module・測定条件・page_view・URL除外・BFCache仕様・管理�
 ### マージ前最終文書更新の検証
 
 2026年12月7日実施。通常テスト258件成功・失敗0。canonical・最新main基準ID・rankings・songs validation、site build、生成物整合性、git diff --check成功。レビュー対象HEAD `1df1c982fa0aeb77218864ba0d70c9f729fa14a0` からの変更は本設計書への追記のみで、既存記録の全文と本番確認手順を維持した。ソース・公開ポリシー・共通フッター・テストコード・データは変更なし。新たな法令調査・ブラウザ試験・実GA送信・管理画面操作は実施していない。
+
+## PR #132公開後の不具合と修正
+
+本番公開はマージコミット `e5ac689d2dedc1c9354e95bf1896aa39e384c96f` の [Actions実行](https://github.com/YutoSuga/helloproject-song-data/actions/runs/47721096354) で成功。運営者はリアルタイムへの反映、公開ポリシーと共通フッターを確認済み。リアルタイムには汎用タイトルとホーム用タイトルが出現した。初回ページビューの重複と送信情報の制限違反が見つかったため、**R-02は修正後の本番再確認完了まで未完了**とする。
+
+| ID | 公開版で確認した現象 | 修正 |
+| --- | --- | --- |
+| GA-BUG-001 | 初回訪問・再読み込みで、実タグの自動と手動の `page_view` が各1件 | 初期化前にもグローバルな `send_page_view: false` を設定 |
+| GA-BUG-002 | 自動 `page_view` と `user_engagement` の `dl` にクエリ付き閲覧URL | グローバルな固定 `page_location` を初期化前に設定 |
+| GA-BUG-003 | 同イベントの `dr` に内部流入元のパス・クエリ | グローバルな `page_referrer` を流入元オリジンに制限。直接訪問は空 |
+| GA-BUG-004 | 同イベントの `dt` にホームの実タイトル | グローバルな画面別固定 `page_title` を設定 |
+
+### 原因と公式仕様
+
+公開中のホーム・検索のHTML、共通module、ホーム/検索module、計測moduleはマージコミットのファイルと一致した。対象画面の共通moduleから計測moduleを1箇所で読み込み、ガードにより1文書につき1回だけGoogleタグを挿入する。現行版のdataLayerは `js → config → event` をタグ挿入前に投入し、広告関連の無効化・固定値・抑制を `config` に指定していた。同じ配信コードと取得した実タグをクリーンなChromiumで実行し、初回と再読み込みで共有された2種類の `page_view` を再現した。BFCacheを経由しない初回から発生し、旧キャッシュやタグの二重挿入を前提とせず再現する。
+
+実タグを読み込む最小ページでも、手動 `page_view` を外した場合とストリームの `config` も外した場合に、未加工のページ情報で自動 `page_view` が発生した。ストリームの `config` だけでは、この測定IDのタグが自身で開始する初回送信とそのページ情報を制御できていなかった。 `js` と `config` の順序の入れ替えでは再現し、ページ情報だけをグローバルに指定すると値は固定化されたが重複した。ページ情報と抑制をともにグローバルに指定すると、手動イベントなしの対照試験で `page_view` が0件、手動イベントありでは1件になった。タグ配信設定とGA4管理画面の個々のトグルの因果関係、およびタグ内部のどの処理が先行したかは未確認。
+
+- Googleタグの標準スニペットは `js`、`config` の順。 `config` は基本的に宛先ごとに一度実行する。スコープはイベント、宛先の `config`、グローバルの `set` の順に優先する。今回、 `config` を後から再実行する方式は採用せず、タグ挿入前に同じ設定で `set → js → config → 手動event` を投入する。[GoogleタグAPIリファレンス](https://developers.google.com/tag-platform/gtagjs/reference)
+- `send_page_view: false` はページごとに指定する。GA4設定リファレンスは、ストリームの `config` とグローバルな `set` の両方を公式例として示す。 `page_location`・`page_referrer`・`page_title` の既定値はブラウザ由来で、グローバルに上書きできる。手動イベントにも固定値を指定し、広告関連の無効化をグローバルと宛先の両方に指定する。[ページビュー](https://developers.google.com/analytics/devguides/collection/ga4/views) · [GA4設定リファレンス](https://developers.google.com/analytics/devguides/collection/ga4/reference/config)
+- 履歴変更に伴う拡張計測のページビューは `config` の `send_page_view` と独立する。Googleタグの自動イベント検出と宛先での収集は管理画面上も別の設定。Googleタグ側では初回ページビューの検出スイッチを無効にできない。実装は履歴イベントを計測せず、拡張計測OFFという運営者確認済みの前提を維持する。[ページビュー](https://developers.google.com/analytics/devguides/collection/ga4/views) · [拡張計測](https://support.google.com/analytics/answer/9216061?hl=en) · [Googleタグの設定](https://support.google.com/tagmanager/answer/12131703?hl=en)
+
+### 管理画面の照合
+
+運営者確認済みの設定は本書の既存記録に従う。修正の適用に設定変更は不要。再確認時は「管理 → データの収集と修正 → データ ストリーム → 対象Webストリーム」でIDと拡張計測OFFを照合する。必要に応じ、拡張計測のページビュー詳細でブラウザ履歴に基づく計測が無効であることを確認する。履歴変更だけで送信が見つかった場合は、同ストリームから「Googleタグ → タグ設定を行う → 自動イベント検出を管理」と「接続先」も照合する。履歴検出を必要とする接続先がある場合は、当該GA4ストリームの収集OFFという条件で切り分ける。公開タグの設定データにはユーザー提供データ関連の内部フラグも含まれるが、GA4の受信設定や個人データ送信の証拠にはできない。必要に応じて「ユーザー提供データの機能を許可」と当該GA4プロパティの収集OFFを別々に照合する。[Googleタグの設定](https://support.google.com/tagmanager/answer/12131703?hl=en)
+
+### テストと本番再確認
+
+旧Node・ブラウザモックはdataLayerと手動イベントを検査し、Googleタグの自動イベント処理・送信内容を実行しなかった。Node回帰では `set → js → config → event` の順序と両スコープの値、URL・リファラー・詳細IDの除外、BFCache用イベント、非本番、タグ待機・失敗を検査する。PC/SPのブラウザモックでは9画面の表示、タグ遮断、検索のアーティスト・タブ・検索語変更と再読み込みを確認した。
+
+実タグ試験はGoogleからタグのJavaScriptだけを取得し、Chromiumのルーティングで本番と同じオリジンのローカル生成物へ供給した。計測リクエストはローカルで捕捉し、測定IDを使用した検証データを外部へ送信していない。対照試験では自動 `user_engagement` にも未加工のページ情報があった。修正後は初回・再読み込み・画面遷移と、 `pageshow.persisted === true` を確認したBFCache復元で手動 `page_view` が出て、捕捉した `user_engagement` のページ情報も固定値になった。1440px・390pxで各9画面、追加の遷移・再読み込み・BFCache復元を含め各13件のページビューと各1件のエンゲージメントを捕捉した。検索画面のアーティスト・タブ・検索語変更による追加イベントは0件。390pxではタグ読込みを600ms遅延させた。ブラウザ・配信設定の全組合せ、GA側の実受信、通常レポートへの反映は引き続き本番確認対象とする。
+
+本番再確認では、新しい配信のActions・Pages公開と `analytics.js` を確認後、クリーンなChromeでNetworkの `collect` を記録する。初回とF5を別々に記録し、送信待ち時間を置いたうえで `en=page_view` が各1件であることを確認する。 `dl` のクエリ・ハッシュ・詳細ID・検索語、 `dr` のパス・クエリ、 `dt` の動的タイトルを `user_engagement` を含めて確認する。主な画面遷移と、同一文書のアーティスト・タブ・検索条件変更、実際の戻る・進む（ `pageshow.persisted` も確認）を比較し、リアルタイムと翌日以降のレポート、公開ポリシーとの整合を運営者が確認する。
