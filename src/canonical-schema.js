@@ -34,7 +34,7 @@ export const CANONICAL_TABLES = [
   table("song_artists", [id("song_id", "songs"), id("artist_id", "artists"), enumeration("role", ["primary", "featured"]), integer("credit_order"), source()],
     ["song_id", "artist_id", "role"], { foreignKeys: [fk("song_id", "songs"), fk("artist_id", "artists")], orders: [{ scope: ["song_id", "role"], column: "credit_order" }] }),
   table("song_creators", [id("song_id", "songs"), id("creator_id", "creators"),
-    enumeration("role", ["lyrics", "english_lyrics", "composition", "arrangement", "brass_arrangement"]), text("credit_name", true), integer("credit_order"), source()],
+    enumeration("role", ["lyrics", "english_lyrics", "japanese_lyrics", "composition", "arrangement", "brass_arrangement"]), text("credit_name", true), integer("credit_order"), source()],
     ["song_id", "creator_id", "role"], { foreignKeys: [fk("song_id", "songs"), fk("creator_id", "creators")], orders: [{ scope: ["song_id", "role"], column: "credit_order" }] }),
   table("members", [id("member_id", "members"), text("name", true), text("name_kana"), date("birth_date"), text("notes"), source(false), ...timestamps()], ["member_id"]),
   table("member_affiliations", [id("member_id", "members"), id("artist_id", "artists"), date("start_date", true), date("end_date"), text("notes"), source()],
