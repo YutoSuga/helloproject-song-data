@@ -28,11 +28,14 @@ export function initializeAnalytics(win = window, doc = document) {
       page_title: `${pages[path]} | ハロプロ作家研究所`,
       page_referrer: referrer
     };
-    gtag('js', new Date());
-    gtag('config', measurementId, {
+    const settings = {
       ...page, send_page_view: false,
       allow_google_signals: false, allow_ad_personalization_signals: false
-    });
+    };
+    // The tag can generate a view before the stream config takes effect.
+    gtag('set', settings);
+    gtag('js', new Date());
+    gtag('config', measurementId, settings);
     const view = () => {
       try { gtag('event', 'page_view', { ...page, send_to: measurementId }); } catch { /* Optional. */ }
     };
