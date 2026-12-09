@@ -11,14 +11,28 @@ const dateValue = (value) => {
 };
 function creditsFor(item) {
   const credits = Object.fromEntries(["lyrics", "composition", "arrangement", "performer"].map((key) => [key, { raw: null, names: [] }]));
+  const add = (key, raw, name) => {
+    credits[key] ??= { raw: null, names: [] };
+    credits[key].raw = credits[key].raw ? `${credits[key].raw} / ${raw}` : raw;
+    if (name) credits[key].names.push(name);
+  };
   for (const span of byClass(firstClass(item, "TrackListItem__notes") ?? item, "pr-[1em]")) {
     const raw = clean(span);
-    const match = raw.match(/^(作詞|作曲|編曲|歌|出演)\s*[：:]\s*(.+)$/);
+    const match = raw.match(/^(日本語詞|英語詞|作詞|作曲|編曲|歌|出演)\s*[：:]\s*(.+)$/);
     if (!match) continue;
-    const key = { 作詞: "lyrics", 作曲: "composition", 編曲: "arrangement", 歌: "performer", 出演: "performer" }[match[1]];
-    credits[key].raw = credits[key].raw ? `${credits[key].raw} / ${raw}` : raw;
-    // Do not guess person boundaries from separators in official names.
-    credits[key].names.push(match[2]);
+    const key = { 作詞: "lyrics", 日本語詞: "japanese_lyrics", 英語詞: "english_lyrics", 作曲: "composition", 編曲: "arrangement", 歌: "performer", 出演: "performer" }[match[1]];
+    // Only an explicit translated-lyrics label delimits a role. A/B remains one
+    // observed name, not two inferred people. Preserve the entire lyrics raw.
+    const labels = ["lyrics", "japanese_lyrics", "english_lyrics"].includes(key)
+      ? [...match[2].matchAll(/[/／]\s*(日本語詞|英語詞)\s*[：:]\s*/g)] : [];
+    add(key, raw, labels.length ? match[2].slice(0, labels[0].index).trim() : match[2]);
+    for (const [index, label] of labels.entries()) {
+      const start = label.index + label[0].length;
+      const end = labels[index + 1]?.index ?? match[2].length;
+      const name = match[2].slice(start, end).trim();
+      const translatedRaw = match[2].slice(label.index + 1, end).trim();
+      add(label[1] === "日本語詞" ? "japanese_lyrics" : "english_lyrics", translatedRaw, name);
+    }
   }
   return credits;
 }

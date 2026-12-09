@@ -1,5 +1,5 @@
 const versions = ['original', 'new_vocal', 're_recording', 'cover', 'other'];
-const roles = ['lyrics', 'english_lyrics', 'composition', 'arrangement', 'brass_arrangement'];
+const roles = ['lyrics', 'english_lyrics', 'japanese_lyrics', 'composition', 'arrangement', 'brass_arrangement'];
 const text = value => typeof value === 'string' && value.length > 0;
 const optional = value => value === null || typeof value === 'string';
 const date = value => value === null || (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value));

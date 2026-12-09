@@ -77,7 +77,7 @@ JSON生成・CI契約検証・画面を実装済み。キー・型・null・構�
 
 表内songs/creditsはworks[].songsおよびその配下の略記。CSV空欄の任意値はnull、空リストは[]。0や仮日付を入れない。必須列・FK不整合は生成失敗とし黙って削除しない。未知role/enum/schemaも失敗。日付が全てnullならfirst_release_date=null、date_incomplete=true。一部nullなら不明を除外した最小既知日を使う。PR #103追加UI改善により、一覧のfirst_release_date・詳細音源のrelease_dateがnullの場合は「音源初出日：確認中」を画面で表示する。JSONには文言を入れずnullを維持する。date_incompleteは画面表示に使用しない。これはデータ網羅性保証ではない。
 
-credit_nameは正式仕様で必須のため正規名で隠れて補完しない。検索用名集合は同名複数IDでも文字列単位で重複排除してよいが、creditsのIDやroleは保持。検索は全role対象でもランキングJSONの対象role・作品数は変えない。
+credit_nameは正式仕様で必須のため正規名で隠れて補完しない。検索用名集合は同名複数IDでも文字列単位で重複排除してよいが、creditsのIDやroleは保持。検索は日本語詞を含む全role対象でもランキングJSONの対象role・作品数は変えない。`japanese_lyrics`は既存credits内の許容role追加とし、schema_version 1・キー・型・role ASCII順を維持する。生成・契約検証・ブラウザーreaderを同時に対応させる。
 
 ## 順序・確定範囲
 
