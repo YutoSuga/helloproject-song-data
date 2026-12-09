@@ -24,13 +24,13 @@ function creditsFor(item) {
     // Only an explicit translated-lyrics label delimits a role. A/B remains one
     // observed name, not two inferred people. Preserve the entire lyrics raw.
     const labels = ["lyrics", "japanese_lyrics", "english_lyrics"].includes(key)
-      ? [...match[2].matchAll(/[/／]\s*(日本語詞|英語詞)\s*[：:]\s*/g)] : [];
+      ? [...match[2].matchAll(/(?:^|[/／、,;；]\s*|\s+)(日本語詞|英語詞)\s*[：:]\s*/g)] : [];
     add(key, raw, labels.length ? match[2].slice(0, labels[0].index).trim() : match[2]);
     for (const [index, label] of labels.entries()) {
       const start = label.index + label[0].length;
       const end = labels[index + 1]?.index ?? match[2].length;
       const name = match[2].slice(start, end).trim();
-      const translatedRaw = match[2].slice(label.index + 1, end).trim();
+      const translatedRaw = match[2].slice(label.index + label[0].indexOf(label[1]), end).trim();
       add(label[1] === "日本語詞" ? "japanese_lyrics" : "english_lyrics", translatedRaw, name);
     }
   }

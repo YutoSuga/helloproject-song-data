@@ -25,7 +25,9 @@ test('explicit embedded translated labels split roles, preserve complete lyrics 
   for (const [raw, original, japanese, english] of [
     ['作詞：Mook Ake Chongmankhong/日本語詞：つんく', 'Mook Ake Chongmankhong', 'つんく', null],
     ['作詞：A/B / 英語詞: C/D', 'A/B', null, 'C/D'],
-    ['作詞：A／日本語詞：B/C／英語詞：D/E', 'A', 'B/C', 'D/E']
+    ['作詞：A／日本語詞：B/C／英語詞：D/E', 'A', 'B/C', 'D/E'],
+    ['作詞：A 日本語詞：B、英語詞：C', 'A', 'B', 'C'],
+    ['作詞：A, 日本語詞：B; 英語詞：C', 'A', 'B', 'C']
   ]) {
     const c = parse(raw).tracks[0].credits;
     assert.equal(c.lyrics.raw, raw); assert.deepEqual(c.lyrics.names, [original]);
@@ -34,6 +36,9 @@ test('explicit embedded translated labels split roles, preserve complete lyrics 
   }
   const c = parse('作詞：A/日本語詞：B/英語詞：C').tracks[0].credits;
   assert.equal(c.japanese_lyrics.raw, '日本語詞：B'); assert.equal(c.english_lyrics.raw, '英語詞：C');
+  const only = parse('作詞：日本語詞：B').tracks[0].credits;
+  assert.deepEqual(only.lyrics, { raw: '作詞：日本語詞：B', names: [] });
+  assert.deepEqual(only.japanese_lyrics, { raw: '日本語詞：B', names: ['B'] });
 });
 
 test('unsupported special labels are not converted and ordinary credits/performer labels remain unchanged', () => {
