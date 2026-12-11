@@ -3,7 +3,7 @@
   "meaning": "Canonical registration and OCHA generation validated; normal suite/build/CI blocked by existing pending OCHA coverage entry. No test/schema/config relaxation.",
   "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "source_commit": "6c7407abb9a5c56e8402afb55ecbff493fa05850",
-  "checked_at": "2026-12-11T17:06:25.442301+00:00",
+  "checked_at": "2026-12-11T17:07:00.198397+00:00",
   "commands": [
     {
       "command": "npm run canonical:validate",
@@ -49,11 +49,13 @@
     },
     {
       "command": "npm run ids:validate -- --base 82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
-      "state": "run after registration commit"
+      "exit_code": 0,
+      "checked_data_commit": "48daa2bdf361830d5ce5016078e0c01470566712"
     },
     {
       "command": "npm run site:check-generated",
-      "state": "run after generated data commit"
+      "exit_code": 0,
+      "checked_data_commit": "48daa2bdf361830d5ce5016078e0c01470566712"
     }
   ],
   "isolation": {
@@ -88,6 +90,571 @@
     "34 Song individual performers unknown; only3 songs10 relations registered",
     "Full source research remains on research branch, not merged into work"
   ],
-  "ci": "Draft PR to be created; no production deploy",
-  "persistence": "exact final commit, remote HEAD and separate clone restoration reported externally"
+  "ci": "Main-target Draft PR will run normal CI; the observed run is reported with final SHA in the final report. No deploy is eligible for pull_request events.",
+  "persistence": "exact final commit, remote HEAD and separate clone restoration reported externally",
+  "id_validation": {
+    "base": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+    "candidate": "48daa2bdf361830d5ce5016078e0c01470566712",
+    "migration": false,
+    "additions": [
+      {
+        "table": "artists",
+        "id": "G00005"
+      },
+      {
+        "table": "creators",
+        "id": "C00099"
+      },
+      {
+        "table": "creators",
+        "id": "C00100"
+      },
+      {
+        "table": "creators",
+        "id": "C00101"
+      },
+      {
+        "table": "creators",
+        "id": "C00102"
+      },
+      {
+        "table": "creators",
+        "id": "C00103"
+      },
+      {
+        "table": "creators",
+        "id": "C00104"
+      },
+      {
+        "table": "creators",
+        "id": "C00105"
+      },
+      {
+        "table": "creators",
+        "id": "C00106"
+      },
+      {
+        "table": "creators",
+        "id": "C00107"
+      },
+      {
+        "table": "creators",
+        "id": "C00108"
+      },
+      {
+        "table": "works",
+        "id": "W00110"
+      },
+      {
+        "table": "works",
+        "id": "W00111"
+      },
+      {
+        "table": "works",
+        "id": "W00112"
+      },
+      {
+        "table": "works",
+        "id": "W00113"
+      },
+      {
+        "table": "works",
+        "id": "W00114"
+      },
+      {
+        "table": "works",
+        "id": "W00115"
+      },
+      {
+        "table": "works",
+        "id": "W00116"
+      },
+      {
+        "table": "works",
+        "id": "W00117"
+      },
+      {
+        "table": "works",
+        "id": "W00118"
+      },
+      {
+        "table": "works",
+        "id": "W00119"
+      },
+      {
+        "table": "works",
+        "id": "W00120"
+      },
+      {
+        "table": "works",
+        "id": "W00121"
+      },
+      {
+        "table": "works",
+        "id": "W00122"
+      },
+      {
+        "table": "works",
+        "id": "W00123"
+      },
+      {
+        "table": "works",
+        "id": "W00124"
+      },
+      {
+        "table": "works",
+        "id": "W00125"
+      },
+      {
+        "table": "works",
+        "id": "W00126"
+      },
+      {
+        "table": "works",
+        "id": "W00127"
+      },
+      {
+        "table": "works",
+        "id": "W00128"
+      },
+      {
+        "table": "works",
+        "id": "W00129"
+      },
+      {
+        "table": "works",
+        "id": "W00130"
+      },
+      {
+        "table": "works",
+        "id": "W00131"
+      },
+      {
+        "table": "works",
+        "id": "W00132"
+      },
+      {
+        "table": "works",
+        "id": "W00133"
+      },
+      {
+        "table": "works",
+        "id": "W00134"
+      },
+      {
+        "table": "works",
+        "id": "W00135"
+      },
+      {
+        "table": "works",
+        "id": "W00136"
+      },
+      {
+        "table": "works",
+        "id": "W00137"
+      },
+      {
+        "table": "works",
+        "id": "W00138"
+      },
+      {
+        "table": "works",
+        "id": "W00139"
+      },
+      {
+        "table": "works",
+        "id": "W00140"
+      },
+      {
+        "table": "works",
+        "id": "W00141"
+      },
+      {
+        "table": "works",
+        "id": "W00142"
+      },
+      {
+        "table": "works",
+        "id": "W00143"
+      },
+      {
+        "table": "works",
+        "id": "W00144"
+      },
+      {
+        "table": "songs",
+        "id": "O00001"
+      },
+      {
+        "table": "songs",
+        "id": "O00002"
+      },
+      {
+        "table": "songs",
+        "id": "O00003"
+      },
+      {
+        "table": "songs",
+        "id": "O00004"
+      },
+      {
+        "table": "songs",
+        "id": "O00005"
+      },
+      {
+        "table": "songs",
+        "id": "O00006"
+      },
+      {
+        "table": "songs",
+        "id": "O00007"
+      },
+      {
+        "table": "songs",
+        "id": "O00008"
+      },
+      {
+        "table": "songs",
+        "id": "O00009"
+      },
+      {
+        "table": "songs",
+        "id": "O00010"
+      },
+      {
+        "table": "songs",
+        "id": "O00011"
+      },
+      {
+        "table": "songs",
+        "id": "O00012"
+      },
+      {
+        "table": "songs",
+        "id": "O00013"
+      },
+      {
+        "table": "songs",
+        "id": "O00014"
+      },
+      {
+        "table": "songs",
+        "id": "O00015"
+      },
+      {
+        "table": "songs",
+        "id": "O00016"
+      },
+      {
+        "table": "songs",
+        "id": "O00017"
+      },
+      {
+        "table": "songs",
+        "id": "O00018"
+      },
+      {
+        "table": "songs",
+        "id": "O00019"
+      },
+      {
+        "table": "songs",
+        "id": "O00020"
+      },
+      {
+        "table": "songs",
+        "id": "O00021"
+      },
+      {
+        "table": "songs",
+        "id": "O00022"
+      },
+      {
+        "table": "songs",
+        "id": "O00023"
+      },
+      {
+        "table": "songs",
+        "id": "O00024"
+      },
+      {
+        "table": "songs",
+        "id": "O00025"
+      },
+      {
+        "table": "songs",
+        "id": "O00026"
+      },
+      {
+        "table": "songs",
+        "id": "O00027"
+      },
+      {
+        "table": "songs",
+        "id": "O00028"
+      },
+      {
+        "table": "songs",
+        "id": "O00029"
+      },
+      {
+        "table": "songs",
+        "id": "O00030"
+      },
+      {
+        "table": "songs",
+        "id": "O00031"
+      },
+      {
+        "table": "songs",
+        "id": "O00032"
+      },
+      {
+        "table": "songs",
+        "id": "O00033"
+      },
+      {
+        "table": "songs",
+        "id": "O00034"
+      },
+      {
+        "table": "songs",
+        "id": "O00035"
+      },
+      {
+        "table": "songs",
+        "id": "O00036"
+      },
+      {
+        "table": "songs",
+        "id": "O00037"
+      },
+      {
+        "table": "members",
+        "id": "P00027"
+      },
+      {
+        "table": "members",
+        "id": "P00028"
+      },
+      {
+        "table": "members",
+        "id": "P00029"
+      },
+      {
+        "table": "members",
+        "id": "P00030"
+      },
+      {
+        "table": "members",
+        "id": "P00031"
+      },
+      {
+        "table": "members",
+        "id": "P00032"
+      },
+      {
+        "table": "members",
+        "id": "P00033"
+      },
+      {
+        "table": "members",
+        "id": "P00034"
+      },
+      {
+        "table": "members",
+        "id": "P00035"
+      },
+      {
+        "table": "members",
+        "id": "P00036"
+      },
+      {
+        "table": "releases",
+        "id": "L00166"
+      },
+      {
+        "table": "releases",
+        "id": "L00167"
+      },
+      {
+        "table": "releases",
+        "id": "L00168"
+      },
+      {
+        "table": "releases",
+        "id": "L00169"
+      },
+      {
+        "table": "releases",
+        "id": "L00170"
+      },
+      {
+        "table": "releases",
+        "id": "L00171"
+      },
+      {
+        "table": "releases",
+        "id": "L00172"
+      },
+      {
+        "table": "releases",
+        "id": "L00173"
+      },
+      {
+        "table": "releases",
+        "id": "L00174"
+      },
+      {
+        "table": "releases",
+        "id": "L00175"
+      },
+      {
+        "table": "releases",
+        "id": "L00176"
+      },
+      {
+        "table": "releases",
+        "id": "L00177"
+      },
+      {
+        "table": "releases",
+        "id": "L00178"
+      },
+      {
+        "table": "releases",
+        "id": "L00179"
+      },
+      {
+        "table": "releases",
+        "id": "L00180"
+      },
+      {
+        "table": "releases",
+        "id": "L00181"
+      },
+      {
+        "table": "releases",
+        "id": "L00182"
+      },
+      {
+        "table": "releases",
+        "id": "L00183"
+      },
+      {
+        "table": "releases",
+        "id": "L00184"
+      },
+      {
+        "table": "releases",
+        "id": "L00185"
+      },
+      {
+        "table": "releases",
+        "id": "L00186"
+      },
+      {
+        "table": "releases",
+        "id": "L00187"
+      },
+      {
+        "table": "releases",
+        "id": "L00188"
+      },
+      {
+        "table": "releases",
+        "id": "L00189"
+      },
+      {
+        "table": "releases",
+        "id": "L00190"
+      },
+      {
+        "table": "releases",
+        "id": "L00191"
+      },
+      {
+        "table": "releases",
+        "id": "L00192"
+      },
+      {
+        "table": "releases",
+        "id": "L00193"
+      },
+      {
+        "table": "releases",
+        "id": "L00194"
+      },
+      {
+        "table": "releases",
+        "id": "L00195"
+      },
+      {
+        "table": "releases",
+        "id": "L00196"
+      },
+      {
+        "table": "releases",
+        "id": "L00197"
+      },
+      {
+        "table": "releases",
+        "id": "L00198"
+      },
+      {
+        "table": "releases",
+        "id": "L00199"
+      },
+      {
+        "table": "releases",
+        "id": "L00200"
+      },
+      {
+        "table": "releases",
+        "id": "L00201"
+      },
+      {
+        "table": "releases",
+        "id": "L00202"
+      },
+      {
+        "table": "releases",
+        "id": "L00203"
+      },
+      {
+        "table": "releases",
+        "id": "L00204"
+      },
+      {
+        "table": "releases",
+        "id": "L00205"
+      },
+      {
+        "table": "releases",
+        "id": "L00206"
+      },
+      {
+        "table": "releases",
+        "id": "L00207"
+      },
+      {
+        "table": "releases",
+        "id": "L00208"
+      },
+      {
+        "table": "releases",
+        "id": "L00209"
+      },
+      {
+        "table": "releases",
+        "id": "L00210"
+      },
+      {
+        "table": "releases",
+        "id": "L00211"
+      }
+    ],
+    "deletions": [],
+    "identity_review": []
+  }
 }
