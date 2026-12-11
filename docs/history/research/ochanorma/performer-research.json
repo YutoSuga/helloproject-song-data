@@ -1,0 +1,503 @@
+{
+  "status": "initial_official_credit_check_only",
+  "songs": [
+    {
+      "song_key": "ocha:song:6ef6b7949b52",
+      "title": "運命 CHACHACHACHA～N",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6842/",
+        "https://helloproject.com/ochanorma/release/6889/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:0f27dd616fe1",
+      "title": "ウチらの地元は地球じゃん！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6842/",
+        "https://helloproject.com/ochanorma/release/6889/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:09f11351c912",
+      "title": "Go Your Way",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6842/",
+        "https://helloproject.com/ochanorma/release/6889/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:eb1792a70ce9",
+      "title": "素肌は熱帯夜",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6842/",
+        "https://helloproject.com/ochanorma/release/6889/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:2b819bc4bcd6",
+      "title": "恋のクラウチングスタート",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6720/",
+        "https://helloproject.com/ochanorma/release/6783/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:b16564acdc0f",
+      "title": "お祭りデビューだぜ！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6720/",
+        "https://helloproject.com/ochanorma/release/6783/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:5e4b9497ee88",
+      "title": "デート前夜狂想曲",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6720/",
+        "https://helloproject.com/ochanorma/release/6783/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:beb7a1e77f15",
+      "title": "ラーメン大好き小泉さんの唄(Single Ver.)",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6720/",
+        "https://helloproject.com/ochanorma/release/6783/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:f2300730daa9",
+      "title": "ラーメン大好き小泉さんの唄",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6668/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:0abca1833ba0",
+      "title": "ちょっと情緒不安定？…夏",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7004/",
+        "https://helloproject.com/ochanorma/release/7030/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:b90f5eae1c8b",
+      "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7004/",
+        "https://helloproject.com/ochanorma/release/7030/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:adb03fbe13f8",
+      "title": "シェケナーレ",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7004/",
+        "https://helloproject.com/ochanorma/release/7030/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:82853ae4f28d",
+      "title": "ヨリドリ ME DREAM",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7004/",
+        "https://helloproject.com/ochanorma/release/7030/",
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:c463e787014f",
+      "title": "ちはやぶる",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7284/",
+        "https://helloproject.com/ochanorma/release/7322/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:f4af446a9896",
+      "title": "友達天体図",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7284/",
+        "https://helloproject.com/ochanorma/release/7322/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:119b213e4047",
+      "title": "Super Duper Sugar Power",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7284/",
+        "https://helloproject.com/ochanorma/release/7322/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:dcd69663b6e8",
+      "title": "ウットーシー！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7284/",
+        "https://helloproject.com/ochanorma/release/7322/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:b50b7530d475",
+      "title": "宇宙規模でダイスキ宣言！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:3421369e0a87",
+      "title": "ラヴィ・ダヴィ",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:8e1f234dc8a3",
+      "title": "Hello! 生まれた意味がきっとある(OCHA NORMA Ver.)",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:3fa901ffee1a",
+      "title": "ミステイク(OCHA NORMA Ver.)",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:fa7ea8b42290",
+      "title": "cha cha SING(2024 OCHA NORMA Ver.)",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:55628d9a20d4",
+      "title": "Good Luckの胸騒ぎ",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:48a54d521cd4",
+      "title": "なんだかんだエヴリデー！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:1265413e6c7f",
+      "title": "イージーイージー",
+      "completeness": "all_confirmed",
+      "evidence_level": "A",
+      "confirmed_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f"
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "公式音源の個人歌唱クレジット",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:d939926f0544",
+      "title": "1/2",
+      "completeness": "all_confirmed",
+      "evidence_level": "A",
+      "confirmed_member_keys": [
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5"
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "公式音源の個人歌唱クレジット",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:e9e4f2b52758",
+      "title": "Peek a Boo",
+      "completeness": "all_confirmed",
+      "evidence_level": "A",
+      "confirmed_member_keys": [
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "公式音源の個人歌唱クレジット",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:80e7c245496d",
+      "title": "今じゃなきゃ、君じゃなきゃ",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:0cbb9f26dc1e",
+      "title": "女の愛想は武器じゃない",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7482/",
+        "https://helloproject.com/ochanorma/release/7527/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:90b3c15960af",
+      "title": "学校では教えてくれないこと",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/19142/",
+        "https://helloproject.com/ochanorma/release/7482/",
+        "https://helloproject.com/ochanorma/release/7527/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:31fc65a0ee14",
+      "title": "わかってるっつーの！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7482/",
+        "https://helloproject.com/ochanorma/release/7527/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:22d31ef72bcc",
+      "title": "黙ってついてこい！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7482/",
+        "https://helloproject.com/ochanorma/release/7527/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:73e5988a85f1",
+      "title": "ダントツで愛して",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/20538/",
+        "https://helloproject.com/ochanorma/release/7665/",
+        "https://helloproject.com/ochanorma/release/7682/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:4e125e91b0f9",
+      "title": "また、あなたに恋焦がれているんだ",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/20625/",
+        "https://helloproject.com/ochanorma/release/7665/",
+        "https://helloproject.com/ochanorma/release/7682/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:98824414c19d",
+      "title": "ライアーライナー",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/20453/",
+        "https://helloproject.com/ochanorma/release/7665/",
+        "https://helloproject.com/ochanorma/release/7682/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:ea3c769ee07c",
+      "title": "想定内！",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7665/",
+        "https://helloproject.com/ochanorma/release/7682/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    },
+    {
+      "song_key": "ocha:song:0dcc2a22b102",
+      "title": "学校では教えてくれないこと(アニメサイズ)",
+      "completeness": "unresearched",
+      "evidence_level": "C",
+      "confirmed_member_keys": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/19142/"
+      ],
+      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
+      "next_phase": "Phase 2.3"
+    }
+  ],
+  "affiliations_status": "10 dates unresolved; current profiles do not establish historical periods"
+}

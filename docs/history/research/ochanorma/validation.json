@@ -1,14 +1,65 @@
 {
-  "checked_at": "2026-12-11T12:41:34.158790+00:00",
+  "checked_at": "2026-12-11T12:49:00.597Z",
   "base_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
-  "checkpoint": 1,
-  "json_reload": true,
-  "unique_candidate_ids": 186,
-  "required_candidate_fields": true,
-  "public_suitability": "facts only; no HTML/cache/images/credentials/conversation",
-  "translated_lyrics_candidates": 3,
-  "limitations": [
-    "Additional official research and registration plan not yet performed"
+  "status": "PASS_WITH_LIMITATIONS",
+  "method": "Temporary external Node script using node:assert and repository src/csv.js; not a formal product validator",
+  "commands": [
+    "node /tmp/ocha-validate.mjs",
+    "git diff --check",
+    "git diff origin/main --name-only",
+    "new clone, SHA256 verification and JSON reload"
   ],
-  "collector_exit_code": 0
+  "exit_code": 0,
+  "results": {
+    "json_reload": true,
+    "jsonl_lines": 23,
+    "csv_rows": 37,
+    "csv_json_equal": true,
+    "unique_candidate_ids": 186,
+    "candidate_decisions": 186,
+    "unique_plan_keys": 549,
+    "temporary_references": true,
+    "existing_creator_ids": 22,
+    "canonical_tables_read": 14,
+    "required_fields": "checked for new planned research rows; formal IDs and registration timestamps deferred; held rows explicitly incomplete",
+    "composite_duplicates": 0,
+    "work_song_refs": true,
+    "release_track_refs": true,
+    "creator_roles": true,
+    "member_refs": true,
+    "counts_equal": true,
+    "ocha01_06_consistent": true,
+    "public_suitability": "facts/URLs only; no HTML, images, credentials, conversation, caches or binaries",
+    "sizes": {
+      "README.md": 2555,
+      "SHA256SUMS.json": 1440,
+      "counts.json": 2358,
+      "metadata.json": 3628,
+      "performer-research.csv": 2955,
+      "performer-research.json": 19128,
+      "registration-plan.json": 449568,
+      "research.md": 7250,
+      "song-candidates.json": 350145,
+      "source-manifest.jsonl": 31149,
+      "user-confirmations.md": 1133,
+      "validation.json": 2595
+    }
+  },
+  "checkpoint1": {
+    "commit": "c97160412df0ad3debfed6d18b69edf511897775",
+    "push": true,
+    "remote_head_matched": true,
+    "new_clone": true,
+    "hash_matches": 5,
+    "json_reload": true
+  },
+  "limitations": [
+    "10 member affiliation start dates: hold; historical official evidence still needed",
+    "3 additional digital track positions: hold; no inferred number",
+    "34 songs detailed performers not researched; 3 songs all confirmed via explicit credits",
+    "News history outside FN-002 feed not exhaustively checked",
+    "Artist start and optional new name readings/birth dates blank; do not infer",
+    "This is research plan validation, not validation of canonical CSV registration"
+  ],
+  "final_restore_procedure": "After this commit/push, independently fetch exact SHA, compare remote HEAD and all SHA256SUMS entries, reload JSON/JSONL/CSV; observed outcome is reported with commit SHA outside self-referential artifacts."
 }

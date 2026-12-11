@@ -5,11 +5,11 @@
   "execution_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "final_validation_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "started_at": "2026-12-11T12:40:42.555Z",
-  "checked_at": "2026-12-11T12:41:34.158790+00:00",
+  "checked_at": "2026-12-11T12:46:21.303346+00:00",
   "command": "NODE_USE_ENV_PROXY=1 npm run collect:candidates -- --artist ochanorma",
   "node": "v24.19.0",
   "npm": "11.9.0",
-  "status": "checkpoint1_collection_complete_research_pending",
+  "status": "phase2_rebuilt_with_limitations",
   "specifications": [
     {
       "path": "AGENTS.md",
@@ -39,5 +39,81 @@
       "path": "docs/design/functions/FN-002-楽曲候補収集仕様.md",
       "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
     }
-  ]
+  ],
+  "checkpoint1_commit": "c97160412df0ad3debfed6d18b69edf511897775",
+  "checkpoint1_restore": "new clone, all 5 hashes matched, JSON reread",
+  "canonical_snapshot": {
+    "song_artists": {
+      "rows": 141,
+      "sha256": "c123d0d99bd5251493db9b106b572680cd26d7dc49ae1ebe87c94f9df63330d8"
+    },
+    "video_songs": {
+      "rows": 0,
+      "sha256": "6f1863dbb3bf967762923a2ab346b8815f52aa8bbcdd082879e5919fff7b6a12"
+    },
+    "release_tracks": {
+      "rows": 629,
+      "sha256": "dad24b677e64fe378df4b320b01cbea8362e7eda4624768d83f35f49159433b0"
+    },
+    "song_creators": {
+      "rows": 455,
+      "sha256": "ff9c0e007b0ebc4bdc0adcbc88b7a5df955c741e905139e94f6e27a8d624809d"
+    },
+    "song_performers": {
+      "rows": 194,
+      "sha256": "38f342492f22ebf20485dec1ea1afb9deff24a8ddccfa24dde1009f8e8fd32f3"
+    },
+    "video_song_performers": {
+      "rows": 0,
+      "sha256": "2216390b9c5311e3a3690d29fb701452b16acd261added88f26b1850e00d3251"
+    },
+    "artists": {
+      "rows": 4,
+      "sha256": "023ca51c267064e4912b3bdf8d5686c1c9f58e6631e4c585ef269ab9d179831a"
+    },
+    "creators": {
+      "rows": 96,
+      "sha256": "143d0a69640b1603beb20bd28fbc625f6ded1d193fafae86e5975b60d0d969e8"
+    },
+    "videos": {
+      "rows": 0,
+      "sha256": "5a4d7d55360327d4ab85d119e3aa443d5162f16c2a4adfc920546fd53f72c349"
+    },
+    "members": {
+      "rows": 26,
+      "sha256": "172e2a731404cdfee890aba857bdbdcda08a268a91d334bedc1bef394648ba4d"
+    },
+    "releases": {
+      "rows": 165,
+      "sha256": "70f3c4b6911b61dbfae74cc68013676ed58966efe856c689c0d3f91b5d582a29"
+    },
+    "member_affiliations": {
+      "rows": 9,
+      "sha256": "9293cd8fa302639375cb29a90a115a8a9db4f8bb7ca5a0da29d2239da599dc57"
+    },
+    "songs": {
+      "rows": 138,
+      "sha256": "7f8664172c25d85b451c24b5d745d2f58833e399cfc2a53d7a2233096d28f29a"
+    },
+    "works": {
+      "rows": 109,
+      "sha256": "84ca5dcd930f45d8e7081a24fecf8d356e1d5aceb61aaad30d3e1aceb3bf6ef1"
+    }
+  },
+  "id_ledger_snapshot": {
+    "A": 0,
+    "B": 0,
+    "C": 98,
+    "G": 4,
+    "H": 1,
+    "J": 121,
+    "L": 165,
+    "M": 0,
+    "O": 0,
+    "P": 26,
+    "R": 19,
+    "T": 0,
+    "V": 0,
+    "W": 109
+  }
 }

@@ -1,22 +1,46 @@
 {
   "README.md": {
-    "sha256": "8b4d9c2199dc33ea25112730a36f1d3ad685e0db9d97c34c6bd8076739cf3da7",
-    "bytes": 665
+    "sha256": "6da7a75111bdd7eda29d5bf8c81661413e05c3584fd690d7bf511fead963339b",
+    "bytes": 2555
   },
   "counts.json": {
-    "sha256": "f511d830878537d9a29b86924f28b5bbe279dd8f5afef0bc6876ae49210836ca",
-    "bytes": 1060
+    "sha256": "45a947a17b395a6605a47060fd6580fe861b7a915a2b44d5054002ed28784ff1",
+    "bytes": 2358
   },
   "metadata.json": {
-    "sha256": "0430ffa9da7203e6f08cf0f7d505d7442bf1a2630d415b57cfd021195d8ee90d",
-    "bytes": 1462
+    "sha256": "592f5a0508d303e4e0671c670413c750097d3f9415bcd43fcf810baf9e3b9e2c",
+    "bytes": 3628
+  },
+  "performer-research.csv": {
+    "sha256": "ef5aa52f7de0841f530807de1f6474c0936e1014e562fcaea88be788afc4f069",
+    "bytes": 2955
+  },
+  "performer-research.json": {
+    "sha256": "e538aac9dbf77cf4a66d0ddfd2b0740aca37d35e324a532659d4e724ecbd0f85",
+    "bytes": 19128
+  },
+  "registration-plan.json": {
+    "sha256": "166f7b5f739c71cbde1acdaa67f7ac73be795370f6b515d76a32f60d989094ee",
+    "bytes": 449568
+  },
+  "research.md": {
+    "sha256": "f2318106c07caf42d707a5939175cfadca871c71897aa24f1e2f68fc0540589c",
+    "bytes": 7250
   },
   "song-candidates.json": {
     "sha256": "c1cf45f09496b1db8f14674e23746b2ab2731522b8c76f4bd92a9c80ed7636a4",
     "bytes": 350145
   },
+  "source-manifest.jsonl": {
+    "sha256": "d0603e6072c7f2788fc2a066b6a22656cec02281b8bdef70283f882b45516431",
+    "bytes": 31149
+  },
+  "user-confirmations.md": {
+    "sha256": "9d9e7edb306cd801d27cf2c4d45c7e243348e8e672cfa52842564c58d768aeda",
+    "bytes": 1133
+  },
   "validation.json": {
-    "sha256": "1fdfcf632733dbc9bb759aed476a5308b815408990ae8d24d63521c29037f892",
-    "bytes": 472
+    "sha256": "9adcaa263e8ce34594fcd019d7ea2fc6e4a952b8a471b21767c72aa6b1b06c73",
+    "bytes": 2597
   }
 }

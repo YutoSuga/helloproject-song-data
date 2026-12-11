@@ -38,5 +38,78 @@
   },
   "related_artist_candidates": 0,
   "schema_version": 1,
-  "registration_plan": "not_yet_rebuilt"
+  "registration_plan": {
+    "song_artists": {
+      "new": 37
+    },
+    "video_songs": {},
+    "release_tracks": {
+      "new": 209,
+      "hold": 3
+    },
+    "song_creators": {
+      "new": 119
+    },
+    "song_performers": {
+      "new": 10
+    },
+    "video_song_performers": {},
+    "artists": {
+      "new": 1
+    },
+    "creators": {
+      "new": 10,
+      "reuse": 22
+    },
+    "videos": {},
+    "members": {
+      "new": 10
+    },
+    "releases": {
+      "new": 46
+    },
+    "member_affiliations": {
+      "hold": 10
+    },
+    "songs": {
+      "new": 37
+    },
+    "works": {
+      "new": 35
+    }
+  },
+  "totals": {
+    "song_artists": 37,
+    "video_songs": 0,
+    "release_tracks": 212,
+    "song_creators": 119,
+    "song_performers": 10,
+    "video_song_performers": 0,
+    "artists": 1,
+    "creators": 32,
+    "videos": 0,
+    "members": 10,
+    "releases": 46,
+    "member_affiliations": 10,
+    "songs": 37,
+    "works": 35
+  },
+  "performer_completeness": {
+    "unresearched": 34,
+    "all_confirmed": 3
+  },
+  "previous_reference": {
+    "works": 35,
+    "songs": 37,
+    "creators_new": 10,
+    "creators_reuse": 22,
+    "song_creators": 119,
+    "releases": 46,
+    "release_tracks": 212,
+    "artists": 1,
+    "members": 10,
+    "member_affiliations": 10,
+    "song_artists": 37,
+    "song_performers": 10
+  }
 }
