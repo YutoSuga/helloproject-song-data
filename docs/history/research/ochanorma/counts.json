@@ -1,0 +1,42 @@
+{
+  "collection": {
+    "event": "collection_summary",
+    "mode": "single",
+    "saved": true,
+    "artists": [
+      {
+        "artist": "OCHA NORMA",
+        "artist_slug": "ochanorma",
+        "releases": 14,
+        "detail_success": 14,
+        "detail_failed": 0,
+        "empty_audio_releases": 0,
+        "empty_audio_release_urls": [],
+        "tracks_detected": 278,
+        "instrumental_excluded": 92,
+        "video_excluded": 159,
+        "new_candidates": 186,
+        "rediscovered_candidates": 0,
+        "possible_matches": 0,
+        "errors": 0
+      }
+    ],
+    "total": {
+      "releases": 14,
+      "detail_success": 14,
+      "detail_failed": 0,
+      "empty_audio_releases": 0,
+      "tracks_detected": 278,
+      "instrumental_excluded": 92,
+      "video_excluded": 159,
+      "new_candidates": 186,
+      "rediscovered_candidates": 0,
+      "possible_matches": 0,
+      "errors": 0,
+      "empty_audio_release_urls": []
+    }
+  },
+  "related_artist_candidates": 0,
+  "schema_version": 1,
+  "registration_plan": "not_yet_rebuilt"
+}

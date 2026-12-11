@@ -1,0 +1,43 @@
+{
+  "artist": "OCHA NORMA",
+  "slug": "ochanorma",
+  "start_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "execution_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "final_validation_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "started_at": "2026-12-11T12:40:42.555Z",
+  "checked_at": "2026-12-11T12:41:34.158790+00:00",
+  "command": "NODE_USE_ENV_PROXY=1 npm run collect:candidates -- --artist ochanorma",
+  "node": "v24.19.0",
+  "npm": "11.9.0",
+  "status": "checkpoint1_collection_complete_research_pending",
+  "specifications": [
+    {
+      "path": "AGENTS.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": "docs/design/data/データ仕様.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": "docs/management/CSV直接編集ガイド.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": "docs/management/開発・PR運用ルール.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": ".github/CI.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": "docs/design/functions/FN-002-楽曲候補収集.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    },
+    {
+      "path": "docs/design/functions/FN-002-楽曲候補収集仕様.md",
+      "revision": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-11T12:41:34.158790+00:00",
+  "base_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "checkpoint": 1,
+  "json_reload": true,
+  "unique_candidate_ids": 186,
+  "required_candidate_fields": true,
+  "public_suitability": "facts only; no HTML/cache/images/credentials/conversation",
+  "translated_lyrics_candidates": 3,
+  "limitations": [
+    "Additional official research and registration plan not yet performed"
+  ],
+  "collector_exit_code": 0
+}

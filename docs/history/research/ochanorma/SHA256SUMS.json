@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "sha256": "8b4d9c2199dc33ea25112730a36f1d3ad685e0db9d97c34c6bd8076739cf3da7",
+    "bytes": 665
+  },
+  "counts.json": {
+    "sha256": "f511d830878537d9a29b86924f28b5bbe279dd8f5afef0bc6876ae49210836ca",
+    "bytes": 1060
+  },
+  "metadata.json": {
+    "sha256": "0430ffa9da7203e6f08cf0f7d505d7442bf1a2630d415b57cfd021195d8ee90d",
+    "bytes": 1462
+  },
+  "song-candidates.json": {
+    "sha256": "c1cf45f09496b1db8f14674e23746b2ab2731522b8c76f4bd92a9c80ed7636a4",
+    "bytes": 350145
+  },
+  "validation.json": {
+    "sha256": "1fdfcf632733dbc9bb759aed476a5308b815408990ae8d24d63521c29037f892",
+    "bytes": 472
+  }
+}
