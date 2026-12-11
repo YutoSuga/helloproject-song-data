@@ -1,3 +1,4 @@
+import './analytics.js';
 import { isPublished, legacyDestination, pageUrl, pathOf, readSavedArtist, readState, resolveArtist, safeFrom, saveArtist, single, publishedArtists } from './site-state.js';
 
 export const $ = id => document.getElementById(id);
@@ -188,6 +189,12 @@ export function setupDetail(back, tab) {
 }
 
 if (typeof document !== 'undefined') {
+  const footer = document.querySelector('footer');
+  if (footer && !footer.querySelector('.privacy-link')) {
+    const privacy = link('プライバシーポリシー', '/more/#privacy-policy', 'privacy-link');
+    footer.append(privacy);
+  }
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('pagehide', () => remember(document.activeElement?.dataset.restore ?? history.state?.focus));
   document.addEventListener('click', event => {

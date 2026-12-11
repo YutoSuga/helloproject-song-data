@@ -1048,3 +1048,16 @@ section:has(> .creator-ranks) { overflow-x:auto; max-width:100%; }
 
 .period-slider input { border:0; padding:0; border-radius:0; box-shadow:none; width:calc(100% + 24px); max-width:none; min-height:0; left:-12px; }
 .period-years { display:flex; justify-content:space-between; font-size:11px; color:#666; margin-top:-6px; }
+
+/* Shared policy access: preserve the footer text and use existing link/focus colors. */
+footer .privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: 16px;
+  text-decoration: underline;
+}
+#privacy-policy { scroll-margin-top: 16px; }
+@media (max-width: 700px) {
+  footer .privacy-link { display: flex; width: fit-content; margin-inline-start: 0; }
+}
