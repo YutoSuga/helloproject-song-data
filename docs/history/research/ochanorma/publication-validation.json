@@ -1,0 +1,272 @@
+{
+  "phase": 4,
+  "checked_at": "2026-12-11T17:48:28.008887+00:00",
+  "status": "local_checks_passed_awaiting_target_head_CI",
+  "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "phase3_head": "b4385430f5e7e8649031f7df208d7dbe17350de6",
+  "adopted_research": "6c7407abb9a5c56e8402afb55ecbff493fa05850",
+  "source_restore": {
+    "phase3_payload_hashes": 27,
+    "canonical_ledger_and_rank_song_files_unchanged": 21,
+    "plan_rows": 527,
+    "temporary_key_mappings": 549
+  },
+  "change_scope": [
+    "Add G00005 to existing publishedArtists in existing order",
+    "Enable OCHA option in six existing common selectors",
+    "Replace pending coverage name with G00005 listed and confirmed range2022-01-08..2026-07-08",
+    "Regenerate about artists count37",
+    "Synchronize published artist list in public common specification; no new display/filter mechanism",
+    "Add5 focused publication/regression tests"
+  ],
+  "home_user_confirmed": "Maintain existing fixed cover exclusion:31 works/32 recordings/28 creators. Full totals35/37/32 remain in full-scope ranking/search/details.",
+  "browser": {
+    "browser": "Chromium /usr/bin/chromium via Python Playwright headless",
+    "results": [
+      {
+        "width": 1440,
+        "home": [
+          31,
+          32,
+          28
+        ],
+        "full_counts": [
+          35,
+          37,
+          32
+        ],
+        "ranking_categories": 5,
+        "lyricist_composer_pairs": 30,
+        "without_self_pairs": 21,
+        "all_role_pairs": 53,
+        "screenshots": 11,
+        "checks": "search/details/lyrics/creator switching/zero/pairs/collaboration/dialog/about/URL/storage/legacy/reload/network failure and retry/existing artists/direct JSON",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "home": [
+          31,
+          32,
+          28
+        ],
+        "full_counts": [
+          35,
+          37,
+          32
+        ],
+        "ranking_categories": 5,
+        "lyricist_composer_pairs": 30,
+        "without_self_pairs": 21,
+        "all_role_pairs": 53,
+        "screenshots": 11,
+        "checks": "search/details/lyrics/creator switching/zero/pairs/collaboration/dialog/about/URL/storage/legacy/reload/network failure and retry/existing artists/direct JSON",
+        "overflow": false
+      }
+    ],
+    "page_errors": [],
+    "unexpected_json_http_errors": []
+  },
+  "browser_extra": [
+    {
+      "width": 1440,
+      "search_sort_and_scroll_restored": true,
+      "scroll_before": 1700,
+      "loading_status_seen": true,
+      "network_failure_and_retry_restored": true
+    },
+    {
+      "width": 390,
+      "search_sort_and_scroll_restored": true,
+      "scroll_before": 1580,
+      "loading_status_seen": true,
+      "network_failure_and_retry_restored": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "about-1440.png",
+      "sha256": "17b756c67c14cea433c52cf3eac1705002bf1c0ffd30cd97ee8296c9ccefc172",
+      "bytes": 1140376
+    },
+    {
+      "name": "about-390.png",
+      "sha256": "0fed5fc55893eb073993bc6adc461b1eac80e429b1e13a3fb29a985b3065a033",
+      "bytes": 1095099
+    },
+    {
+      "name": "all-collaborations-1440.png",
+      "sha256": "7cbeb75648065b480b9ac9f241c568134cf1d7cfcc54d8b7cc6e6f8b53914672",
+      "bytes": 338543
+    },
+    {
+      "name": "all-collaborations-390.png",
+      "sha256": "91fe64d5024e62af1585bea461c076787a09909aa8b4f201cfbb78cd5195857c",
+      "bytes": 297782
+    },
+    {
+      "name": "anime-detail-1440.png",
+      "sha256": "b45e7ea3510521f39bab66ad089b6053db07d09ccc941cbf5929d46728095dbc",
+      "bytes": 91388
+    },
+    {
+      "name": "anime-detail-390.png",
+      "sha256": "8d65864813136e2be1f0955ec5a27b6d0ac0d0dd275dcd1c6f3ea0bb4f724908",
+      "bytes": 72789
+    },
+    {
+      "name": "collaboration-detail-1440.png",
+      "sha256": "37293ee611b4e7f09c9e04d50b5f379920fb2d366f0d0e517292683f0d0c3535",
+      "bytes": 96806
+    },
+    {
+      "name": "collaboration-detail-390.png",
+      "sha256": "2e7613ec05137d640db7d485fcf8db98c565713da49b96496080459fee83156e",
+      "bytes": 79962
+    },
+    {
+      "name": "creator-analysis-1440.png",
+      "sha256": "0f2ad516212b329c7ea0357a611e13d9de1b6c2b0d52f1a40d95520d518fc770",
+      "bytes": 118392
+    },
+    {
+      "name": "creator-analysis-390.png",
+      "sha256": "d1298d3cbbfe2ce238c203af1f1625b8f934d5bd7c2c43f0bfeaa3e24ded0b4b",
+      "bytes": 100587
+    },
+    {
+      "name": "creator-detail-1440.png",
+      "sha256": "55c22239c1715df39ed0007e31bd6c2fb891becced37299e328ae6fc9c0061d9",
+      "bytes": 107170
+    },
+    {
+      "name": "creator-detail-390.png",
+      "sha256": "bd178ebe86d2d2cd39cc4f9f099ae23dc0022576b5c7b5a56f4e2aa736bb9d29",
+      "bytes": 82115
+    },
+    {
+      "name": "home-1440.png",
+      "sha256": "360eccbe60c98bb84233dac352e288d661d2b8c20fcaf5a346216d36816e9f0e",
+      "bytes": 139308
+    },
+    {
+      "name": "home-390.png",
+      "sha256": "7053ed93fc56f73fad703dba4ee0ac33f7486beebfa254d5e4d2c3e19a36b661",
+      "bytes": 118027
+    },
+    {
+      "name": "japanese-lyrics-1440.png",
+      "sha256": "344b24521b3b10355fa0e06f11fb71658b19efb16c2e5abe033427a3af61c233",
+      "bytes": 71068
+    },
+    {
+      "name": "japanese-lyrics-390.png",
+      "sha256": "151d8f542dda691eff2857521a6cd5eeddaee79687cce7ae8ce59bd28309dc12",
+      "bytes": 57731
+    },
+    {
+      "name": "lyricist-composer-1440.png",
+      "sha256": "354adb207525ea8f95f6b288aa9b992b0979fd83b1d6ba3503b189e05f4035f0",
+      "bytes": 216196
+    },
+    {
+      "name": "lyricist-composer-390.png",
+      "sha256": "63b74d8dc3d32738f7a0511a115dcbc69a4ab871f17b1e37c854068a473ed056",
+      "bytes": 187929
+    },
+    {
+      "name": "ramen-detail-1440.png",
+      "sha256": "da3d874d0517fc6bcf4168575dfe6303935fd46d3d27c5d1a76550dcd66223d9",
+      "bytes": 85754
+    },
+    {
+      "name": "ramen-detail-390.png",
+      "sha256": "668f26c3236ca85a2197ff7d8e0c38f56e4036708516f6bc69580885a7f11789",
+      "bytes": 68414
+    },
+    {
+      "name": "ranking-1440.png",
+      "sha256": "04079155a9566851076a3f1546d8b659f0865a8dd372b5f3a6e95d198879b35c",
+      "bytes": 158202
+    },
+    {
+      "name": "ranking-390.png",
+      "sha256": "ab4dc55b1774f5d05521efefc3065b071a975960b4222d70e0c083348f6614ec",
+      "bytes": 133230
+    }
+  ],
+  "screenshots_location": "outside repository; supplied as local screenshot links and ZIP in final task report",
+  "commands": [
+    {
+      "command": "npm run canonical:validate",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "tests": 273,
+      "passed": 273
+    },
+    {
+      "command": "npm run site:build",
+      "exit_code": 0,
+      "result": "normal branch, no isolation override"
+    },
+    {
+      "command": "npm run songs:validate",
+      "exit_code": 0,
+      "artists": [
+        "G00001",
+        "G00005",
+        "G00004"
+      ]
+    },
+    {
+      "command": "npm run rankings:validate",
+      "exit_code": 0,
+      "artists": [
+        "G00001",
+        "G00005",
+        "G00004"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run ids:validate -- --base 82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+      "state": "after publication commit"
+    },
+    {
+      "command": "npm run site:check-generated",
+      "state": "after publication commit"
+    }
+  ],
+  "aggregation": {
+    "full_works": 35,
+    "full_songs": 37,
+    "full_creators": 32,
+    "phase3_entire_ranking_and_song_json_byte_identical": true,
+    "lyrics_composition_pairs_with_self": 30,
+    "lyrics_composition_pairs_without_self": 21,
+    "all_role_pairs": 53,
+    "japanese_lyrics": "all/all-role collaboration only; not ordinary lyrics or lyricist/composer pair conditions",
+    "phase3_independent_result": "aggregation-verification.json unchanged"
+  },
+  "unchanged": [
+    "all14 canonical CSVs and ID ledger",
+    "existing artist rankings/song JSON",
+    "GA4",
+    "Actions/Pages/Environment",
+    "research branch",
+    "PR131",
+    "schema/validators/core aggregation/filter behavior"
+  ],
+  "limits": [
+    "Chromium headless tested; desktop1440 and mobile390 viewport emulation, not physical iOS/Safari/Firefox",
+    "Official production site not changed or tested as if deployed",
+    "34 Song personal performers remain unconfirmed; no additional research in Phase4"
+  ],
+  "ci_policy": "Keep PR137 Draft. Only exact target HEAD successful normal CI counts; Pages artifact and Deploy must be skipped. Final run and exact SHA reported externally."
+}

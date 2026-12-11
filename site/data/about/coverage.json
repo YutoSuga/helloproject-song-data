@@ -12,7 +12,14 @@
     },
     { "name": "つばきファクトリー" },
     { "name": "BEYOOOOONDS" },
-    { "name": "OCHA NORMA" },
+    {
+      "artist_id": "G00005",
+      "status": "listed",
+      "covered_from": "2022-01-08",
+      "covered_through": "2026-07-08",
+      "reflected_at": "2026-12-11",
+      "note": "第1〜第6シングル、1stアルバムと確認済みの公式配信音源を収録。正式アニメサイズを含む。Instrumental・映像・関連ユニット名義は今回の収録範囲に含めません。"
+    },
     {
       "artist_id": "G00004",
       "status": "listed",
