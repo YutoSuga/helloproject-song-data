@@ -9,7 +9,7 @@
   "command": "NODE_USE_ENV_PROXY=1 npm run collect:candidates -- --artist ochanorma",
   "node": "v24.19.0",
   "npm": "11.9.0",
-  "status": "phase23_checkpoint1_performers_pending",
+  "status": "phase23_research_complete_with_limits",
   "specifications": [
     {
       "path": "AGENTS.md",
@@ -125,5 +125,9 @@
     "candidate_decisions": 186,
     "from_github_new_clone": true
   },
-  "phase23_fn002_rerun": false
+  "phase23_fn002_rerun": false,
+  "phase23_completed_at": "2026-12-11T14:38:23.720676+00:00",
+  "phase23_checkpoint1_commit": "fd4325d905edf570a9839d4d0d507dece02050bb",
+  "phase23_checkpoint1_restore": "remoteHEAD match; separate clone fetch;14 hashes matched;JSON/JSONL/CSV read",
+  "phase23_scope": "all37 songs product/news investigation; no canonical registration; detailed session sources remain optional followup"
 }

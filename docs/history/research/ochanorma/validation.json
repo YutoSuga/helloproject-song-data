@@ -1,20 +1,86 @@
 {
-  "phase": "23 checkpoint1",
-  "checked_at": "2026-12-11T14:34:39.960709+00:00",
-  "main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
-  "restore": {
-    "hashes": 11,
-    "json_jsonl_csv_reload": true,
-    "unique_keys": 549,
-    "candidate_decisions": 186,
-    "from_github_new_clone": true
-  },
-  "affiliations_resolved": 10,
-  "track_positions_resolved": 3,
-  "news_years": 8,
-  "all_song_performer_research": "pending",
-  "limitations": [
-    "this is an intermediate checkpoint"
+  "phase": "2.3 final",
+  "checked_at": "2026-12-11T14:40:15.074Z",
+  "status": "PASS WITH LIMITATIONS",
+  "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "adopted_source_commit": "25ef2e9fd321a4452e780d24901d219873b868fa",
+  "commands": [
+    "temporary node /tmp/ocha23/validate.mjs using assert and existing src/csv.js strict/readCsv",
+    "read-only existing parseReleaseDetail on 14 explicitly fetched HTML files; not collectCandidates or FN-002 CLI",
+    "git diff --check; git diff origin/main; existing checkout status",
+    "separate clone fetch exact final SHA then hash/format reread"
   ],
-  "json_reload": true
+  "exit_code": 0,
+  "restore_source": {
+    "github_new_clone": true,
+    "hashes": 11,
+    "json_jsonl_csv": true,
+    "keys": 549,
+    "candidate_decisions": 186
+  },
+  "checkpoint1": {
+    "commit": "fd4325d905edf570a9839d4d0d507dece02050bb",
+    "push": true,
+    "remote_head_match": true,
+    "separate_clone_fetch": true,
+    "hashes": 14,
+    "json_jsonl_csv": true
+  },
+  "results": {
+    "json_jsonl_csv_read": true,
+    "unique_keys": 549,
+    "keys_maintained_from_phase2": true,
+    "candidate_json_bytes_unchanged": true,
+    "candidate_decisions": 186,
+    "canonical_tables_strict_read": 14,
+    "canonical_snapshot_hashes_unchanged": true,
+    "existing_creator_refs": 22,
+    "temporary_fk_and_composites": true,
+    "required_research_fields": true,
+    "formal_ids_and_created_updated_at": "deferred until Phase3, research plan is not a CSV import",
+    "creator_roles": true,
+    "affiliations_confirmed": 10,
+    "track_positions_resolved": 3,
+    "performer_songs": 37,
+    "completeness": {
+      "full": 3,
+      "partial": 0,
+      "unknown": 34
+    },
+    "A_relations": 10,
+    "B_relations": 0,
+    "new_relations": 0,
+    "prior_relations_revalidated": 10,
+    "performer_raw_positions_refetched": 186,
+    "individual_credit_audio_positions": 9,
+    "csv_json_agree": true,
+    "count_agree": true,
+    "source_manifest_records": 93,
+    "ocha01_03_preserved": true,
+    "public_suitability": "factual metadata/source URLs and decisions only; no HTML/cache/image/credential/conversation; no diagnosis or unnecessary personal data",
+    "file_sizes": {
+      "README.md": 2804,
+      "SHA256SUMS.json": 1863,
+      "affiliation-research.json": 19196,
+      "counts.json": 3434,
+      "distribution-coverage.json": 11617,
+      "metadata.json": 4358,
+      "performer-research.csv": 12053,
+      "performer-research.json": 196489,
+      "registration-plan.json": 454531,
+      "research.md": 10285,
+      "song-candidates.json": 350145,
+      "source-manifest.jsonl": 53235,
+      "track-position-research.json": 2107,
+      "user-confirmations.md": 1439,
+      "validation.json": 3396
+    }
+  },
+  "limitations": [
+    "34 songs remain C/unknown; no personnel inferred from membership, cards, MV or activity gaps",
+    "No exhaustive session video/interview/blog archive search; dates of recording unknown",
+    "Official yearly feed may omit removed/unindexed notices; cannot prove absolute completeness",
+    "Phase3 requires fresh main comparison, final CSV field mapping/IDs/timestamps/whole-canonical checks"
+  ],
+  "final_restore": "After commit/push, remote HEAD and exact fetched commit are compared; all14 payload hashes and JSON/JSONL/CSV read again. Exact final SHA and observed result reported outside commit to avoid self-reference."
 }

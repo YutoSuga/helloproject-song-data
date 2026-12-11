@@ -1,38 +1,38 @@
-song_key,title,completeness,evidence_level,confirmed_member_keys
-ocha:song:6ef6b7949b52,運命 CHACHACHACHA～N,unresearched,C,
-ocha:song:0f27dd616fe1,ウチらの地元は地球じゃん！,unresearched,C,
-ocha:song:09f11351c912,Go Your Way,unresearched,C,
-ocha:song:eb1792a70ce9,素肌は熱帯夜,unresearched,C,
-ocha:song:2b819bc4bcd6,恋のクラウチングスタート,unresearched,C,
-ocha:song:b16564acdc0f,お祭りデビューだぜ！,unresearched,C,
-ocha:song:5e4b9497ee88,デート前夜狂想曲,unresearched,C,
-ocha:song:beb7a1e77f15,ラーメン大好き小泉さんの唄(Single Ver.),unresearched,C,
-ocha:song:f2300730daa9,ラーメン大好き小泉さんの唄,unresearched,C,
-ocha:song:0abca1833ba0,ちょっと情緒不安定？…夏,unresearched,C,
-ocha:song:b90f5eae1c8b,オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～,unresearched,C,
-ocha:song:adb03fbe13f8,シェケナーレ,unresearched,C,
-ocha:song:82853ae4f28d,ヨリドリ ME DREAM,unresearched,C,
-ocha:song:c463e787014f,ちはやぶる,unresearched,C,
-ocha:song:f4af446a9896,友達天体図,unresearched,C,
-ocha:song:119b213e4047,Super Duper Sugar Power,unresearched,C,
-ocha:song:dcd69663b6e8,ウットーシー！,unresearched,C,
-ocha:song:b50b7530d475,宇宙規模でダイスキ宣言！,unresearched,C,
-ocha:song:3421369e0a87,ラヴィ・ダヴィ,unresearched,C,
-ocha:song:8e1f234dc8a3,Hello! 生まれた意味がきっとある(OCHA NORMA Ver.),unresearched,C,
-ocha:song:3fa901ffee1a,ミステイク(OCHA NORMA Ver.),unresearched,C,
-ocha:song:fa7ea8b42290,cha cha SING(2024 OCHA NORMA Ver.),unresearched,C,
-ocha:song:55628d9a20d4,Good Luckの胸騒ぎ,unresearched,C,
-ocha:song:48a54d521cd4,なんだかんだエヴリデー！,unresearched,C,
-ocha:song:1265413e6c7f,イージーイージー,all_confirmed,A,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f
-ocha:song:d939926f0544,1/2,all_confirmed,A,ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5
-ocha:song:e9e4f2b52758,Peek a Boo,all_confirmed,A,ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
-ocha:song:80e7c245496d,今じゃなきゃ、君じゃなきゃ,unresearched,C,
-ocha:song:0cbb9f26dc1e,女の愛想は武器じゃない,unresearched,C,
-ocha:song:90b3c15960af,学校では教えてくれないこと,unresearched,C,
-ocha:song:31fc65a0ee14,わかってるっつーの！,unresearched,C,
-ocha:song:22d31ef72bcc,黙ってついてこい！,unresearched,C,
-ocha:song:73e5988a85f1,ダントツで愛して,unresearched,C,
-ocha:song:4e125e91b0f9,また、あなたに恋焦がれているんだ,unresearched,C,
-ocha:song:98824414c19d,ライアーライナー,unresearched,C,
-ocha:song:ea3c769ee07c,想定内！,unresearched,C,
-ocha:song:0dcc2a22b102,学校では教えてくれないこと(アニメサイズ),unresearched,C,
+song_key,work_key,title,completeness,evidence_level,confirmed_member_keys,unknown_member_keys
+ocha:song:6ef6b7949b52,ocha:work:6ef6b7949b52,運命 CHACHACHACHA～N,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:0f27dd616fe1,ocha:work:0f27dd616fe1,ウチらの地元は地球じゃん！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:09f11351c912,ocha:work:09f11351c912,Go Your Way,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:eb1792a70ce9,ocha:work:eb1792a70ce9,素肌は熱帯夜,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:2b819bc4bcd6,ocha:work:2b819bc4bcd6,恋のクラウチングスタート,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:b16564acdc0f,ocha:work:b16564acdc0f,お祭りデビューだぜ！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:5e4b9497ee88,ocha:work:5e4b9497ee88,デート前夜狂想曲,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:beb7a1e77f15,ocha:work:f2300730daa9,ラーメン大好き小泉さんの唄(Single Ver.),unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:f2300730daa9,ocha:work:f2300730daa9,ラーメン大好き小泉さんの唄,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:3c68d648f482
+ocha:song:0abca1833ba0,ocha:work:0abca1833ba0,ちょっと情緒不安定？…夏,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:b90f5eae1c8b,ocha:work:b90f5eae1c8b,オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:adb03fbe13f8,ocha:work:adb03fbe13f8,シェケナーレ,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:82853ae4f28d,ocha:work:82853ae4f28d,ヨリドリ ME DREAM,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:c463e787014f,ocha:work:c463e787014f,ちはやぶる,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:f4af446a9896,ocha:work:f4af446a9896,友達天体図,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:119b213e4047,ocha:work:119b213e4047,Super Duper Sugar Power,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:dcd69663b6e8,ocha:work:dcd69663b6e8,ウットーシー！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:b50b7530d475,ocha:work:b50b7530d475,宇宙規模でダイスキ宣言！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:3421369e0a87,ocha:work:3421369e0a87,ラヴィ・ダヴィ,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:8e1f234dc8a3,ocha:work:615b5f5cd39a,Hello! 生まれた意味がきっとある(OCHA NORMA Ver.),unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:3fa901ffee1a,ocha:work:3c63f94287c6,ミステイク(OCHA NORMA Ver.),unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:fa7ea8b42290,ocha:work:b6a1477d65c0,cha cha SING(2024 OCHA NORMA Ver.),unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:55628d9a20d4,ocha:work:55628d9a20d4,Good Luckの胸騒ぎ,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:48a54d521cd4,ocha:work:48a54d521cd4,なんだかんだエヴリデー！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:1265413e6c7f,ocha:work:1265413e6c7f,イージーイージー,full,A,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f,
+ocha:song:d939926f0544,ocha:work:d939926f0544,1/2,full,A,ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5,
+ocha:song:e9e4f2b52758,ocha:work:e9e4f2b52758,Peek a Boo,full,A,ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea,
+ocha:song:80e7c245496d,ocha:work:80e7c245496d,今じゃなきゃ、君じゃなきゃ,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:0cbb9f26dc1e,ocha:work:0cbb9f26dc1e,女の愛想は武器じゃない,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:90b3c15960af,ocha:work:90b3c15960af,学校では教えてくれないこと,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:31fc65a0ee14,ocha:work:31fc65a0ee14,わかってるっつーの！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:22d31ef72bcc,ocha:work:22d31ef72bcc,黙ってついてこい！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:73e5988a85f1,ocha:work:73e5988a85f1,ダントツで愛して,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:4e125e91b0f9,ocha:work:4e125e91b0f9,また、あなたに恋焦がれているんだ,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:98824414c19d,ocha:work:98824414c19d,ライアーライナー,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:ea3c769ee07c,ocha:work:ea3c769ee07c,想定内！,unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea
+ocha:song:0dcc2a22b102,ocha:work:90b3c15960af,学校では教えてくれないこと(アニメサイズ),unknown,C,,ocha:member:d3aa5575a9c6|ocha:member:3af82600c228|ocha:member:08d3382e2d6f|ocha:member:f12fbccb758a|ocha:member:0a81f78ec3e9|ocha:member:0656eb81a5c5|ocha:member:d31e4c24547c|ocha:member:7d7932cbba7e|ocha:member:3c68d648f482|ocha:member:7b3623f169ea

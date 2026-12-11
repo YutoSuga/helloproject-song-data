@@ -1,6 +1,6 @@
 {
   "format": "research registration plan, not canonical / FN-003 / FN-004 input",
-  "status": "phase23_checkpoint1_performers_pending",
+  "status": "phase23_research_complete_with_limits",
   "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "tables": {
     "song_artists": [
@@ -7474,7 +7474,7 @@
         "state": "new",
         "fields": {
           "performer_order": 1,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:1265413e6c7f",
@@ -7483,7 +7483,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7491,7 +7491,7 @@
         "state": "new",
         "fields": {
           "performer_order": 2,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:1265413e6c7f",
@@ -7500,7 +7500,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7508,7 +7508,7 @@
         "state": "new",
         "fields": {
           "performer_order": 3,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:1265413e6c7f",
@@ -7517,7 +7517,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7525,7 +7525,7 @@
         "state": "new",
         "fields": {
           "performer_order": 1,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:d939926f0544",
@@ -7534,7 +7534,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7542,7 +7542,7 @@
         "state": "new",
         "fields": {
           "performer_order": 2,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:d939926f0544",
@@ -7551,7 +7551,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7559,7 +7559,7 @@
         "state": "new",
         "fields": {
           "performer_order": 3,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:d939926f0544",
@@ -7568,7 +7568,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7576,7 +7576,7 @@
         "state": "new",
         "fields": {
           "performer_order": 1,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:e9e4f2b52758",
@@ -7585,7 +7585,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7593,7 +7593,7 @@
         "state": "new",
         "fields": {
           "performer_order": 2,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:e9e4f2b52758",
@@ -7602,7 +7602,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7610,7 +7610,7 @@
         "state": "new",
         "fields": {
           "performer_order": 3,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:e9e4f2b52758",
@@ -7619,7 +7619,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       },
       {
@@ -7627,7 +7627,7 @@
         "state": "new",
         "fields": {
           "performer_order": 4,
-          "notes": "evidence A; completeness all_confirmed"
+          "notes": "公式商品音声トラックの歌唱クレジット。研究側にA/fullを保持。"
         },
         "references": {
           "song": "ocha:song:e9e4f2b52758",
@@ -7636,7 +7636,7 @@
         "source_urls": [
           "https://helloproject.com/ochanorma/release/7113/"
         ],
-        "reason": "対象アルバムCD音源の歌クレジットに明記。3盤同一音源、M-07適用。",
+        "reason": "Phase2.3で対象CD音声位置・全3盤の個人名列記と対応を再検証。performer_orderは公式掲載順。",
         "candidate_ids": []
       }
     ],

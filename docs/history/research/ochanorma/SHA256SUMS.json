@@ -1,58 +1,58 @@
 {
   "README.md": {
-    "sha256": "d8643c5922b46fc742cc095079d9ed3e6bbf2ec05447fdc0d9b961ed715b70e2",
-    "bytes": 2869
+    "sha256": "ae3592d6464ee0e2cdad1a4f86a4f062bcd4d24cc0a73d188359bb5ae54b4247",
+    "bytes": 2804
   },
   "affiliation-research.json": {
-    "sha256": "97184e6a2f1ca5b606ba13b7b9d5fba54bfb2f98be1a81c28741326849633979",
-    "bytes": 17651
+    "sha256": "80e3dc5364572803e9fdbb6ce27029f60d2f6a9b21ce249c41321dcae52039d5",
+    "bytes": 19196
   },
   "counts.json": {
-    "sha256": "dbb1121629ab687e96a5b65b0ccd0754015de544d9c5331d11c73d07cc0a85ec",
-    "bytes": 2968
+    "sha256": "6372cc9e1fe6b94cdfad9394096138125cb664e6ed8cb50f9fab4249e42b2c04",
+    "bytes": 3434
   },
   "distribution-coverage.json": {
     "sha256": "4057c41ddebeb91e3925e0876172588ac6e89568bee3bac029ba6d217fde350f",
     "bytes": 11617
   },
   "metadata.json": {
-    "sha256": "3c8dd0786a7335352a755e4ed116d2a63a6875470dff8fce6709c44f6236611a",
-    "bytes": 3969
+    "sha256": "86c1a1673eca893ce98356b3f2f28e7cf16b5c08aebb90d218368a31a02950d4",
+    "bytes": 4358
   },
   "performer-research.csv": {
-    "sha256": "ef5aa52f7de0841f530807de1f6474c0936e1014e562fcaea88be788afc4f069",
-    "bytes": 2955
+    "sha256": "ec899496998e20aaa6f6976df29b4f3b003f6fdddee8052ad33f4ee03ecd8b33",
+    "bytes": 12053
   },
   "performer-research.json": {
-    "sha256": "e538aac9dbf77cf4a66d0ddfd2b0740aca37d35e324a532659d4e724ecbd0f85",
-    "bytes": 19128
+    "sha256": "b5a9e4b9ed60bc82ecfe4e89cc714034f2775ad7d8f994a701f8ee6463b090e4",
+    "bytes": 196489
   },
   "registration-plan.json": {
-    "sha256": "5df397b88ff68dbbf735058012f913b661fffad92c266e9df1f1bf49b2fffded",
-    "bytes": 453762
+    "sha256": "09774192849aaf95c81ee487f6710e7f134db6167a2b7bb05e7c4538d6a241f4",
+    "bytes": 454531
   },
   "research.md": {
-    "sha256": "cf98fefd366b90153226d31ff09a881b955c98db093179205d4c04a0d54b27ff",
-    "bytes": 8047
+    "sha256": "1497b0c9178de85df95d9be2040d07ec89c8df8f8d767fd4a21db841d9382339",
+    "bytes": 10285
   },
   "song-candidates.json": {
     "sha256": "c1cf45f09496b1db8f14674e23746b2ab2731522b8c76f4bd92a9c80ed7636a4",
     "bytes": 350145
   },
   "source-manifest.jsonl": {
-    "sha256": "32530bd662048f97e2bd2058e25a0291717db23fe00be4b39f12c3b573dac9a2",
-    "bytes": 47695
+    "sha256": "ad579e70a86b4e82dde9ff389ddf4825cfdcd2b26b9620d887fc0b4cac79a3ae",
+    "bytes": 53235
   },
   "track-position-research.json": {
     "sha256": "bd27c619df01c58d6d747ba11ff0ec5dcd011243f296127090abb66dac83671f",
     "bytes": 2107
   },
   "user-confirmations.md": {
-    "sha256": "9d9e7edb306cd801d27cf2c4d45c7e243348e8e672cfa52842564c58d768aeda",
-    "bytes": 1133
+    "sha256": "07c343506d4bc8aabe33845e492d09e33a6805d7df8aee11a7cea62ddb6d44ce",
+    "bytes": 1439
   },
   "validation.json": {
-    "sha256": "a04b5d77cb739158e5217e9aa9e6810ec772799fd2eaa8114ba0e81155b2e19b",
-    "bytes": 520
+    "sha256": "661a81d4eeb710dbde8d19841d6e11e638afc9b22b41902cb5c0a8c4bc023bba",
+    "bytes": 3397
   }
 }

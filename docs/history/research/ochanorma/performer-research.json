@@ -1,503 +1,4714 @@
 {
-  "status": "initial_official_credit_check_only",
+  "status": "all_songs_investigated_in_declared_scope",
+  "checked_at": "2026-12-11T14:38:23.720676+00:00",
   "songs": [
     {
       "song_key": "ocha:song:6ef6b7949b52",
+      "work_key": "ocha:work:6ef6b7949b52",
       "title": "運命 CHACHACHACHA～N",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-11-30",
+      "first_release_keys": [
+        "ocha:release:06d96520e051",
+        "ocha:release:900d785d7a2e",
+        "ocha:release:bd9407b1fa26",
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:06d96520e051",
+        "ocha:release:900d785d7a2e",
+        "ocha:release:bd9407b1fa26",
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_71764f00a9839cdf08a21611",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_adcb34f7cc51aac58c519f39",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_5c6ab4577220f0cf9a1dd6f5",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_e42e64ec4770e7b15bfb3971",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_0d169d61809bf5953a3d3909",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_9cd1fb9d1b1c2e8cc5c45ad5",
+          "source_url": "https://helloproject.com/ochanorma/release/6889/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_78b36985413d6e70ca51a253",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 5
+        },
+        {
+          "candidate_id": "sc_cbad75bf8e4bed33ab71295e",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 5
+        },
+        {
+          "candidate_id": "sc_a2fe06a634f113487ecfe2e8",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 5
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6842/",
         "https://helloproject.com/ochanorma/release/6889/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/15404/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:0f27dd616fe1",
+      "work_key": "ocha:work:0f27dd616fe1",
       "title": "ウチらの地元は地球じゃん！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-11-30",
+      "first_release_keys": [
+        "ocha:release:06d96520e051",
+        "ocha:release:900d785d7a2e",
+        "ocha:release:bd9407b1fa26",
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:06d96520e051",
+        "ocha:release:900d785d7a2e",
+        "ocha:release:bd9407b1fa26",
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_a5333fb5d9504ee141538c98",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_9191cc7761696c5d9a57fc39",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_870f2e66437ccc0c3adec3c4",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_5a6005ef38f0ca5f20b63ea3",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_ca4ef02bb7163661196ff7e6",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_64c89422c8b3271a295b224a",
+          "source_url": "https://helloproject.com/ochanorma/release/6889/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_a6c69c4bd11ac7ce75710a04",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 6
+        },
+        {
+          "candidate_id": "sc_0857de9b40ead3fd4e096bf5",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 6
+        },
+        {
+          "candidate_id": "sc_5e875f8b1c679f42fffa49c5",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 6
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6842/",
         "https://helloproject.com/ochanorma/release/6889/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/15404/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:09f11351c912",
+      "work_key": "ocha:work:09f11351c912",
       "title": "Go Your Way",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-11-30",
+      "first_release_keys": [
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:45b76bb061f7"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:bc030b7fe5e0",
+        "ocha:release:45b76bb061f7",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_6805e8691758edc9af5e3631",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_fcc7baf0a307211019777173",
+          "source_url": "https://helloproject.com/ochanorma/release/6889/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_ac38e4f7dd110017c2b4c075",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 7
+        },
+        {
+          "candidate_id": "sc_5bb0c33b695e6d2a899ffaea",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 7
+        },
+        {
+          "candidate_id": "sc_e9bf86313b204032bdb336ae",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 7
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6842/",
         "https://helloproject.com/ochanorma/release/6889/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/15404/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:eb1792a70ce9",
+      "work_key": "ocha:work:eb1792a70ce9",
       "title": "素肌は熱帯夜",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-11-30",
+      "first_release_keys": [
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:3718786145fd",
+        "ocha:release:45b76bb061f7",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_3b5ef3402d832a313b9d342a",
+          "source_url": "https://helloproject.com/ochanorma/release/6842/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_84a8871f8704b73782f32cf2",
+          "source_url": "https://helloproject.com/ochanorma/release/6889/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_2b32829dc184d72230a276a2",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 8
+        },
+        {
+          "candidate_id": "sc_150ed35fff182c5e45be5b08",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 8
+        },
+        {
+          "candidate_id": "sc_df946506ecae4ebce8134d84",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 8
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6842/",
         "https://helloproject.com/ochanorma/release/6889/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/15404/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:2b819bc4bcd6",
+      "work_key": "ocha:work:2b819bc4bcd6",
       "title": "恋のクラウチングスタート",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-07-13",
+      "first_release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:78c88cfdb795",
+        "ocha:release:06a7ff2149d4",
+        "ocha:release:725220132b07",
+        "ocha:release:fb38e876851a",
+        "ocha:release:3271f154c86d"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:78c88cfdb795",
+        "ocha:release:06a7ff2149d4",
+        "ocha:release:725220132b07",
+        "ocha:release:fb38e876851a",
+        "ocha:release:3271f154c86d",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_df0a76d31cfad6579179f2a0",
+          "source_url": "https://helloproject.com/ochanorma/release/6783/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_db8c3d86c1ce54e0d997bcbd",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_a384cc8b8f0a3110a6998fe3",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_c9e2f19bba387c9e5209c7f3",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_6e2ccaf9b605d62cb057ccc5",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_e7413098bb7c940d1bb00635",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_7c52ed6a4505c49b68c66d61",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_060d60454e96ecc234db6521",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_e6125ede0cffb9b65bb04b09",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 1
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6720/",
         "https://helloproject.com/ochanorma/release/6783/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/14834/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:b16564acdc0f",
+      "work_key": "ocha:work:b16564acdc0f",
       "title": "お祭りデビューだぜ！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-07-13",
+      "first_release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:78c88cfdb795",
+        "ocha:release:06a7ff2149d4",
+        "ocha:release:725220132b07",
+        "ocha:release:fb38e876851a",
+        "ocha:release:3271f154c86d"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:78c88cfdb795",
+        "ocha:release:06a7ff2149d4",
+        "ocha:release:725220132b07",
+        "ocha:release:fb38e876851a",
+        "ocha:release:3271f154c86d",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_69b30562900414eaccb84712",
+          "source_url": "https://helloproject.com/ochanorma/release/6783/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_bbd0b7813a0c080bbd7573c7",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_1a221ab24e52b06e5542596d",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_d6d621038fb6c1d1bef50a01",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_4315a5079e72447214749f1e",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_84b974b6c4cf18822782fee1",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_ba5f535c70970f266e0020db",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_751c3870f4729bf838fe3f0c",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_2a25932df79adbd0d59e36d2",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 2
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6720/",
         "https://helloproject.com/ochanorma/release/6783/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/14834/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:5e4b9497ee88",
+      "work_key": "ocha:work:5e4b9497ee88",
       "title": "デート前夜狂想曲",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2022-07-13",
+      "first_release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:fb38e876851a"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:fb38e876851a",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_9613f71484fdd33d424b05a2",
+          "source_url": "https://helloproject.com/ochanorma/release/6783/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_d6e543b47d4bd08faf876267",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_5352760ba749ac0d7a1a8851",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_592d1901267adcaaba9d5027",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_c02f445af3023fed18244867",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6720/",
         "https://helloproject.com/ochanorma/release/6783/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/14834/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:beb7a1e77f15",
+      "work_key": "ocha:work:f2300730daa9",
       "title": "ラーメン大好き小泉さんの唄(Single Ver.)",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "Single Ver.",
+      "version_type": "cover",
+      "first_audio_date": "2022-07-13",
+      "first_release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:3271f154c86d"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:4f2af22eb383",
+        "ocha:release:3271f154c86d",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_706a5b7f6fd49db49529983e",
+          "source_url": "https://helloproject.com/ochanorma/release/6783/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_eb65e6b70cb2d624f3d4f36f",
+          "source_url": "https://helloproject.com/ochanorma/release/6720/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_fc2e6c373637449d10f00d77",
+          "source_url": "https://helloproject.com/ochanorma/release/6668/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_78115a0244fc5e3c0eebeaed",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_851af527e1d94a9da6f9ccca",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_41df156b6744a0a5f09ce911",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 4
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/6720/",
         "https://helloproject.com/ochanorma/release/6783/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/14834/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:f2300730daa9",
+      "work_key": "ocha:work:f2300730daa9",
       "title": "ラーメン大好き小泉さんの唄",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/6668/"
+      "version": "",
+      "version_type": "cover",
+      "first_audio_date": "2022-01-08",
+      "first_release_keys": [
+        "ocha:release:11774282b6fc"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:11774282b6fc"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482"
+      ],
+      "candidate_basis": "旧8音源は2021-07-06公式の8人編成を調査候補に限定、参加確定ではない。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_fc2e6c373637449d10f00d77",
+          "source_url": "https://helloproject.com/ochanorma/release/6668/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/6668/",
+        "https://helloproject.com/news/14042/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。 ユーザー確認は旧8人体制と音源同一性のみ。8人の個人参加は公式資料から未確定。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:0abca1833ba0",
+      "work_key": "ocha:work:0abca1833ba0",
       "title": "ちょっと情緒不安定？…夏",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2023-07-26",
+      "first_release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_06e65e228e9b1c24cca5f949",
+          "source_url": "https://helloproject.com/ochanorma/release/7030/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_6679065ef1654a39e272770c",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_9d7a7164c784f5bec00a10bf",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_c67435330e844125bef68e2f",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤C】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_e7c6b11a053a2bed58dad312",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤D】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_f6c5b21db6d9a292d2dbb627",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_4eddf822fe8eb8012e2c89c7",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_2502b60434c4fdc6e21989c4",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤C】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_9a932296b2faf08255f4aea3",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤D】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_967a7d00f0bab21db7db23e8",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 9
+        },
+        {
+          "candidate_id": "sc_3f8e0411f6f5b91b1efac377",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 9
+        },
+        {
+          "candidate_id": "sc_342bbfb91202225deb6218d1",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 9
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7004/",
         "https://helloproject.com/ochanorma/release/7030/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16053/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:b90f5eae1c8b",
+      "work_key": "ocha:work:b90f5eae1c8b",
       "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2023-07-26",
+      "first_release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_fed0a48a1075d30b7709f02c",
+          "source_url": "https://helloproject.com/ochanorma/release/7030/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_63082914e56e327f5dd40f5b",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_1c4bdd819386c40480d5a56c",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_99e0e8469ca6221af797d8cd",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤C】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_21021f9a3f23cba3d7b8d5d1",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤D】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_de4d297b524816da47b3862d",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_baeb741e3bcfe62ca32dbb36",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_4807574ed936e5e9e91f4818",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤C】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_a2b16d5f59aa641a4e6a0550",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤D】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_cef961646a64edc16036a4f6",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 10
+        },
+        {
+          "candidate_id": "sc_04b02fd441aac4a554092e6d",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 10
+        },
+        {
+          "candidate_id": "sc_fe8800415bc9517e0f980595",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 10
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7004/",
         "https://helloproject.com/ochanorma/release/7030/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16053/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:adb03fbe13f8",
+      "work_key": "ocha:work:adb03fbe13f8",
       "title": "シェケナーレ",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2023-07-26",
+      "first_release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_60a2d95942061689464d7983",
+          "source_url": "https://helloproject.com/ochanorma/release/7030/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_036d504aad55fadb7594bef6",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_854d01dd47832b2ec3b5f038",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_e0d374c9daca680930e02091",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤C】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_a4d7837d3d899eb71dd733ee",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤D】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_c98cb1556397d7231bed8595",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_d30bf7c687c8fb044ae5a717",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_9aa4b46d0bfbb75c7775e091",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤C】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_4211c66beadb795c2c22cb2a",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤D】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_cf2699d598dc6efc17177de1",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 11
+        },
+        {
+          "candidate_id": "sc_a36f4d0ba333d2853f2a9fd1",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 11
+        },
+        {
+          "candidate_id": "sc_3b553fce8af61448612f5764",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 11
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7004/",
         "https://helloproject.com/ochanorma/release/7030/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16053/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:82853ae4f28d",
+      "work_key": "ocha:work:82853ae4f28d",
       "title": "ヨリドリ ME DREAM",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2023-07-26",
+      "first_release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2cf5e1c39c76",
+        "ocha:release:50a2647bc421",
+        "ocha:release:2b3933817fac",
+        "ocha:release:061878c86e7e",
+        "ocha:release:a0a3a4e07742",
+        "ocha:release:051531579b0c",
+        "ocha:release:5ea053f5a867",
+        "ocha:release:9c7839608200",
+        "ocha:release:73e2d8c8fed1",
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_cc49395d2ed571506660e374",
+          "source_url": "https://helloproject.com/ochanorma/release/7030/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_7c6cf59858ac455732b8fe05",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_7622cebc03744eac7bf6f8ca",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_0aa3fb99b79ed55d6b82d73e",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤C】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_accb4ac56535cf0dc4adc28e",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤D】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_cd5e9e84c25d022872f10220",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_1067a6c06b4a57f88a7c5fd5",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_4b15289e396351cbd21deb47",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤C】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_1533384329d5e3bbd7aed30b",
+          "source_url": "https://helloproject.com/ochanorma/release/7004/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤D】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_d9f1ed31dbd82d36178ba0a7",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 12
+        },
+        {
+          "candidate_id": "sc_14288d2649b103ee89d62f32",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 12
+        },
+        {
+          "candidate_id": "sc_dec96f1e9d40020d24396aa3",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 0,
+          "track_number": 12
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7004/",
         "https://helloproject.com/ochanorma/release/7030/",
-        "https://helloproject.com/ochanorma/release/7113/"
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16053/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:c463e787014f",
+      "work_key": "ocha:work:c463e787014f",
       "title": "ちはやぶる",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-09-11",
+      "first_release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:956d4917dc73",
+        "ocha:release:a4b5c3816dc5",
+        "ocha:release:547f3896edbf",
+        "ocha:release:018ed29bf213",
+        "ocha:release:90cff0da8294"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:956d4917dc73",
+        "ocha:release:a4b5c3816dc5",
+        "ocha:release:547f3896edbf",
+        "ocha:release:018ed29bf213",
+        "ocha:release:90cff0da8294"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_af34e32b4c7150a7d7b37450",
+          "source_url": "https://helloproject.com/ochanorma/release/7322/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_2fc9afb0301a7999acb30d7d",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_0ffe5d007fd679c82ac941ac",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_05b931a5668c60ce68f7a687",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_1fd75729277ee8e2d797dc59",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_afd56dfd1bc87e25a6c57eec",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7284/",
-        "https://helloproject.com/ochanorma/release/7322/"
+        "https://helloproject.com/ochanorma/release/7322/",
+        "https://helloproject.com/news/17647/",
+        "https://helloproject.com/news/17838/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:f4af446a9896",
+      "work_key": "ocha:work:f4af446a9896",
       "title": "友達天体図",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-09-11",
+      "first_release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:956d4917dc73",
+        "ocha:release:a4b5c3816dc5",
+        "ocha:release:547f3896edbf",
+        "ocha:release:018ed29bf213",
+        "ocha:release:90cff0da8294"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:956d4917dc73",
+        "ocha:release:a4b5c3816dc5",
+        "ocha:release:547f3896edbf",
+        "ocha:release:018ed29bf213",
+        "ocha:release:90cff0da8294"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_31737c695cdbb8916406ce31",
+          "source_url": "https://helloproject.com/ochanorma/release/7322/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_0016a0bfe117101828fd7dc7",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_bf8d27b36b919a25f606bfe4",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_16bae5638184c5814d62fe21",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_8611fa182c99bd4cc1464660",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_edc6c59f2ad66eb8cf3e8482",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7284/",
-        "https://helloproject.com/ochanorma/release/7322/"
+        "https://helloproject.com/ochanorma/release/7322/",
+        "https://helloproject.com/news/17647/",
+        "https://helloproject.com/news/17838/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:119b213e4047",
+      "work_key": "ocha:work:119b213e4047",
       "title": "Super Duper Sugar Power",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-09-11",
+      "first_release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:018ed29bf213"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:018ed29bf213"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_55f3c29be18c65c01493d678",
+          "source_url": "https://helloproject.com/ochanorma/release/7322/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_ce835675b5dc2d308b18ecd9",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7284/",
-        "https://helloproject.com/ochanorma/release/7322/"
+        "https://helloproject.com/ochanorma/release/7322/",
+        "https://helloproject.com/news/17647/",
+        "https://helloproject.com/news/17838/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:dcd69663b6e8",
+      "work_key": "ocha:work:dcd69663b6e8",
       "title": "ウットーシー！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-09-11",
+      "first_release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:90cff0da8294"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:90bcff777bf8",
+        "ocha:release:90cff0da8294"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_81687a717a6c01b99cddeaba",
+          "source_url": "https://helloproject.com/ochanorma/release/7322/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_8af96ca6b342f5c68c41dd66",
+          "source_url": "https://helloproject.com/ochanorma/release/7284/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7284/",
-        "https://helloproject.com/ochanorma/release/7322/"
+        "https://helloproject.com/ochanorma/release/7322/",
+        "https://helloproject.com/news/17647/",
+        "https://helloproject.com/news/17838/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:b50b7530d475",
+      "work_key": "ocha:work:b50b7530d475",
       "title": "宇宙規模でダイスキ宣言！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_ff0eb5961395721933a6cbdb",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_b5f0c37088daab7b10725889",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_55674a940d8b46d09179a697",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 1
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:3421369e0a87",
+      "work_key": "ocha:work:3421369e0a87",
       "title": "ラヴィ・ダヴィ",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_e44654fb135bf40a09a9318c",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_ae11af1bcdfd73f93009ba0b",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_15b773f8602143d8e4b13f92",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 2
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:8e1f234dc8a3",
+      "work_key": "ocha:work:615b5f5cd39a",
       "title": "Hello! 生まれた意味がきっとある(OCHA NORMA Ver.)",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "cover",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_4f5fe752674f62b9e0e1a9f1",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_c3e1b8d0495d90cbbc695bda",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_20d0e85197b883ea668f9be7",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 3
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:3fa901ffee1a",
+      "work_key": "ocha:work:3c63f94287c6",
       "title": "ミステイク(OCHA NORMA Ver.)",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "cover",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_ac5c7af71863800f05861890",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_e52cec2e70d4228a31c64954",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_6bc6cb7e50379ca683317648",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 4
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:fa7ea8b42290",
+      "work_key": "ocha:work:b6a1477d65c0",
       "title": "cha cha SING(2024 OCHA NORMA Ver.)",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "cover",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_8ac4a4218c8b8710c76db641",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 5
+        },
+        {
+          "candidate_id": "sc_a268c94b755088efb30f95e5",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 5
+        },
+        {
+          "candidate_id": "sc_29dd5c667cd81c15d798184f",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 5
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:55628d9a20d4",
+      "work_key": "ocha:work:55628d9a20d4",
       "title": "Good Luckの胸騒ぎ",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_8a4ad85a394a9f3511c341af",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 6
+        },
+        {
+          "candidate_id": "sc_d6398baaf7e7968c67539a1b",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 6
+        },
+        {
+          "candidate_id": "sc_188d9c5dd25ddf160e38a0f8",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 6
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:48a54d521cd4",
+      "work_key": "ocha:work:48a54d521cd4",
       "title": "なんだかんだエヴリデー！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_98a8c0495b837baa297afa83",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 7
+        },
+        {
+          "candidate_id": "sc_baba332ed371605b506c2a0d",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 7
+        },
+        {
+          "candidate_id": "sc_ebe2cce2d1a58e18a65cb60c",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 7
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:1265413e6c7f",
+      "work_key": "ocha:work:1265413e6c7f",
       "title": "イージーイージー",
-      "completeness": "all_confirmed",
-      "evidence_level": "A",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [
         "ocha:member:d3aa5575a9c6",
         "ocha:member:3af82600c228",
         "ocha:member:08d3382e2d6f"
       ],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [],
+      "completeness": "full",
+      "evidence_level": "A",
+      "individual_evidence": [
+        {
+          "member_key": "ocha:member:d3aa5575a9c6",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 1
+        },
+        {
+          "member_key": "ocha:member:3af82600c228",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 2
+        },
+        {
+          "member_key": "ocha:member:08d3382e2d6f",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 3
+        }
       ],
-      "reason": "公式音源の個人歌唱クレジット",
-      "next_phase": "Phase 2.3"
+      "credit_observations": [
+        {
+          "candidate_id": "sc_33b43be840fbf992d12fcbbc",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：斉藤円香・広本瑠璃・窪田七海",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 8
+        },
+        {
+          "candidate_id": "sc_53454452add54a961494a4de",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：斉藤円香・広本瑠璃・窪田七海",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 8
+        },
+        {
+          "candidate_id": "sc_71aeafef2f1bb4b80a081476",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：斉藤円香・広本瑠璃・窪田七海",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 8
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "公式CD音声トラックの歌欄に個人名全員を列記。3盤9位置を今回再取得し同じ個人クレジットを確認。MV出演・所属からの推定ではない。",
+      "remaining_questions": [],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:d939926f0544",
+      "work_key": "ocha:work:d939926f0544",
       "title": "1/2",
-      "completeness": "all_confirmed",
-      "evidence_level": "A",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [
         "ocha:member:f12fbccb758a",
         "ocha:member:0a81f78ec3e9",
         "ocha:member:0656eb81a5c5"
       ],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [],
+      "completeness": "full",
+      "evidence_level": "A",
+      "individual_evidence": [
+        {
+          "member_key": "ocha:member:f12fbccb758a",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 1
+        },
+        {
+          "member_key": "ocha:member:0a81f78ec3e9",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 2
+        },
+        {
+          "member_key": "ocha:member:0656eb81a5c5",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 3
+        }
       ],
-      "reason": "公式音源の個人歌唱クレジット",
-      "next_phase": "Phase 2.3"
+      "credit_observations": [
+        {
+          "candidate_id": "sc_06092eb301ac78765c9ea11e",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：石栗奏美・中山夏月姫・西﨑美空",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 9
+        },
+        {
+          "candidate_id": "sc_8c78421068b633e090085196",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：石栗奏美・中山夏月姫・西﨑美空",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 9
+        },
+        {
+          "candidate_id": "sc_7b95e1102d79b9e41e8d5183",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：石栗奏美・中山夏月姫・西﨑美空",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 9
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "公式CD音声トラックの歌欄に個人名全員を列記。3盤9位置を今回再取得し同じ個人クレジットを確認。MV出演・所属からの推定ではない。",
+      "remaining_questions": [],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:e9e4f2b52758",
+      "work_key": "ocha:work:e9e4f2b52758",
       "title": "Peek a Boo",
-      "completeness": "all_confirmed",
-      "evidence_level": "A",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [
         "ocha:member:d31e4c24547c",
         "ocha:member:7d7932cbba7e",
         "ocha:member:3c68d648f482",
         "ocha:member:7b3623f169ea"
       ],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [],
+      "completeness": "full",
+      "evidence_level": "A",
+      "individual_evidence": [
+        {
+          "member_key": "ocha:member:d31e4c24547c",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 1
+        },
+        {
+          "member_key": "ocha:member:7d7932cbba7e",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 2
+        },
+        {
+          "member_key": "ocha:member:3c68d648f482",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 3
+        },
+        {
+          "member_key": "ocha:member:7b3623f169ea",
+          "level": "A",
+          "type": "official_specific_audio_credit",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "audio_match": "CHAnnel #1 CD disc2 tracks8/9/10、3商品同一Songを確認",
+          "performer_order": 4
+        }
       ],
-      "reason": "公式音源の個人歌唱クレジット",
-      "next_phase": "Phase 2.3"
+      "credit_observations": [
+        {
+          "candidate_id": "sc_e977a45df7537593e7da752b",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：米村姫良々・田代すみれ・北原もも・筒井澪心",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 10
+        },
+        {
+          "candidate_id": "sc_48b6ee356e15b0bb084be988",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：米村姫良々・田代すみれ・北原もも・筒井澪心",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 10
+        },
+        {
+          "candidate_id": "sc_42981d00b4c27315d9e0fc5a",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：米村姫良々・田代すみれ・北原もも・筒井澪心",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 10
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "公式CD音声トラックの歌欄に個人名全員を列記。3盤9位置を今回再取得し同じ個人クレジットを確認。MV出演・所属からの推定ではない。",
+      "remaining_questions": [],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:80e7c245496d",
+      "work_key": "ocha:work:80e7c245496d",
       "title": "今じゃなきゃ、君じゃなきゃ",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/release/7113/"
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2024-01-10",
+      "first_release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:8856a8aae6ca",
+        "ocha:release:e86007abb3d3",
+        "ocha:release:85e7a7c556d1",
+        "ocha:release:9389368af1d0"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_a90a9b0d18258f0a756916e5",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 1,
+          "track_number": 11
+        },
+        {
+          "candidate_id": "sc_b785e1b319b3c4e9a8f7c38a",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 1,
+          "track_number": 11
+        },
+        {
+          "candidate_id": "sc_01ee3ffaa8d57d8c7040bf43",
+          "source_url": "https://helloproject.com/ochanorma/release/7113/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤】",
+          "disc_index": 1,
+          "track_number": 11
+        }
+      ],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/release/7113/",
+        "https://helloproject.com/news/16666/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:0cbb9f26dc1e",
+      "work_key": "ocha:work:0cbb9f26dc1e",
       "title": "女の愛想は武器じゃない",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2025-08-27",
+      "first_release_keys": [
+        "ocha:release:dcb3ba17c51b",
+        "ocha:release:327feee3ba48",
+        "ocha:release:ec2d41d750c4",
+        "ocha:release:334d0d52ba23",
+        "ocha:release:1a0b9b351547",
+        "ocha:release:8b239dc49c78"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:dcb3ba17c51b",
+        "ocha:release:327feee3ba48",
+        "ocha:release:ec2d41d750c4",
+        "ocha:release:334d0d52ba23",
+        "ocha:release:1a0b9b351547",
+        "ocha:release:8b239dc49c78"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_3e859f2c2f33b71356861d91",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_b4f717d38ef3058ea91ae394",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_f7dd4f7ebe007dc20f5b0013",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_b93d6721afea4661e166a349",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_afa3200224c990c71f947217",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_eaa194aff9857fe6b35882c5",
+          "source_url": "https://helloproject.com/ochanorma/release/7527/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7482/",
-        "https://helloproject.com/ochanorma/release/7527/"
+        "https://helloproject.com/ochanorma/release/7527/",
+        "https://helloproject.com/news/19021/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:90b3c15960af",
+      "work_key": "ocha:work:90b3c15960af",
       "title": "学校では教えてくれないこと",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2025-07-12",
+      "first_release_keys": [
+        "ocha:release:cca18a6f703f"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:dcb3ba17c51b",
+        "ocha:release:327feee3ba48",
+        "ocha:release:ec2d41d750c4",
+        "ocha:release:334d0d52ba23",
+        "ocha:release:1a0b9b351547",
+        "ocha:release:8b239dc49c78",
+        "ocha:release:cca18a6f703f"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_2543bf2191318ad1189c8e97",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_07465fd6e835233686b41e2b",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_59d95e051cab87915035914a",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_2c30906e5abd4d38ebbf5625",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_1cb5edec24cc3784225aa5b6",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_91da38770257208919dc8a0e",
+          "source_url": "https://helloproject.com/ochanorma/release/7527/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/news/19142/",
         "https://helloproject.com/ochanorma/release/7482/",
-        "https://helloproject.com/ochanorma/release/7527/"
+        "https://helloproject.com/ochanorma/release/7527/",
+        "https://helloproject.com/news/19021/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:31fc65a0ee14",
+      "work_key": "ocha:work:31fc65a0ee14",
       "title": "わかってるっつーの！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2025-08-27",
+      "first_release_keys": [
+        "ocha:release:334d0d52ba23",
+        "ocha:release:8b239dc49c78"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:334d0d52ba23",
+        "ocha:release:8b239dc49c78"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_359e575608091df496df169d",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_ce0a13ff8f3d98b0e9d7678d",
+          "source_url": "https://helloproject.com/ochanorma/release/7527/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7482/",
-        "https://helloproject.com/ochanorma/release/7527/"
+        "https://helloproject.com/ochanorma/release/7527/",
+        "https://helloproject.com/news/19021/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:22d31ef72bcc",
+      "work_key": "ocha:work:22d31ef72bcc",
       "title": "黙ってついてこい！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2025-08-27",
+      "first_release_keys": [
+        "ocha:release:1a0b9b351547",
+        "ocha:release:8b239dc49c78"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:1a0b9b351547",
+        "ocha:release:8b239dc49c78"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_46365c47c25488263c92c15e",
+          "source_url": "https://helloproject.com/ochanorma/release/7482/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_f99e8363d3a851a85b074bae",
+          "source_url": "https://helloproject.com/ochanorma/release/7527/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7482/",
-        "https://helloproject.com/ochanorma/release/7527/"
+        "https://helloproject.com/ochanorma/release/7527/",
+        "https://helloproject.com/news/19021/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:73e5988a85f1",
+      "work_key": "ocha:work:73e5988a85f1",
       "title": "ダントツで愛して",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2026-06-04",
+      "first_release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:f3c0c6103ef3",
+        "ocha:release:d357cac2ad5c",
+        "ocha:release:a30ad0dc09c1",
+        "ocha:release:32b8e5e6c315",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:f3c0c6103ef3",
+        "ocha:release:d357cac2ad5c",
+        "ocha:release:a30ad0dc09c1",
+        "ocha:release:32b8e5e6c315",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_3e5d258666f22e64763a3ce1",
+          "source_url": "https://helloproject.com/ochanorma/release/7682/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_2e862717ef46034df1ff5596",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_a4a362d49ee00cb7bf07b53b",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_115c487311b97b37343e3b18",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_0467fa97236e89976322d05f",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 1
+        },
+        {
+          "candidate_id": "sc_89973a638e873a20e5e9cbaa",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 1
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/news/20538/",
         "https://helloproject.com/ochanorma/release/7665/",
-        "https://helloproject.com/ochanorma/release/7682/"
+        "https://helloproject.com/ochanorma/release/7682/",
+        "https://helloproject.com/news/20318/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:4e125e91b0f9",
+      "work_key": "ocha:work:4e125e91b0f9",
       "title": "また、あなたに恋焦がれているんだ",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2026-06-26",
+      "first_release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:f3c0c6103ef3",
+        "ocha:release:d357cac2ad5c",
+        "ocha:release:a30ad0dc09c1",
+        "ocha:release:32b8e5e6c315",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:f3c0c6103ef3",
+        "ocha:release:d357cac2ad5c",
+        "ocha:release:a30ad0dc09c1",
+        "ocha:release:32b8e5e6c315",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_bb626db56fa87c3de118069e",
+          "source_url": "https://helloproject.com/ochanorma/release/7682/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_33471c7efe98b325001c156d",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_7edd0f744ea553177463bff5",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_fe71c6e37aa822d5181a093a",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【初回生産限定盤SP】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_ddd6584a5cb68774d09ce5f9",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 2
+        },
+        {
+          "candidate_id": "sc_9ea2e26571e650f692a208ca",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 2
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/news/20625/",
         "https://helloproject.com/ochanorma/release/7665/",
-        "https://helloproject.com/ochanorma/release/7682/"
+        "https://helloproject.com/ochanorma/release/7682/",
+        "https://helloproject.com/news/20318/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:98824414c19d",
+      "work_key": "ocha:work:98824414c19d",
       "title": "ライアーライナー",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2026-05-16",
+      "first_release_keys": [
+        "ocha:release:343d3819dd1d"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:32b8e5e6c315",
+        "ocha:release:343d3819dd1d"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_1639113b541e74c0702d3986",
+          "source_url": "https://helloproject.com/ochanorma/release/7682/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 3
+        },
+        {
+          "candidate_id": "sc_44b354ed49bfb886265246f1",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤A】",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/news/20453/",
         "https://helloproject.com/ochanorma/release/7665/",
-        "https://helloproject.com/ochanorma/release/7682/"
+        "https://helloproject.com/ochanorma/release/7682/",
+        "https://helloproject.com/news/20318/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:ea3c769ee07c",
+      "work_key": "ocha:work:ea3c769ee07c",
       "title": "想定内！",
-      "completeness": "unresearched",
-      "evidence_level": "C",
+      "version": "",
+      "version_type": "original",
+      "first_audio_date": "2026-07-08",
+      "first_release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:2f01cb9e9b01",
+        "ocha:release:bcaaeb10d733"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
       "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [
+        {
+          "candidate_id": "sc_47a6313ebff727b9d7be46fe",
+          "source_url": "https://helloproject.com/ochanorma/release/7682/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "edition-0",
+          "disc_index": 0,
+          "track_number": 4
+        },
+        {
+          "candidate_id": "sc_45889c716aa6a1a3f1399df0",
+          "source_url": "https://helloproject.com/ochanorma/release/7665/",
+          "raw": "歌：OCHA NORMA",
+          "edition": "【通常盤B】",
+          "disc_index": 0,
+          "track_number": 3
+        }
+      ],
       "source_urls": [
         "https://helloproject.com/ochanorma/release/7665/",
-        "https://helloproject.com/ochanorma/release/7682/"
+        "https://helloproject.com/ochanorma/release/7682/",
+        "https://helloproject.com/news/20318/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     },
     {
       "song_key": "ocha:song:0dcc2a22b102",
+      "work_key": "ocha:work:90b3c15960af",
       "title": "学校では教えてくれないこと(アニメサイズ)",
-      "completeness": "unresearched",
-      "evidence_level": "C",
-      "confirmed_member_keys": [],
-      "source_urls": [
-        "https://helloproject.com/ochanorma/news/19142/"
+      "version": "アニメサイズ",
+      "version_type": "other",
+      "first_audio_date": "2025-07-12",
+      "first_release_keys": [
+        "ocha:release:cca18a6f703f"
       ],
-      "reason": "グループ名義のみ。所属から全員参加を推定しない。詳細はPhase 2.3",
-      "next_phase": "Phase 2.3"
+      "first_release_note": "先行配信のavailability_dateを含む。商品発売日が音源初出日より後になる場合あり。",
+      "release_keys": [
+        "ocha:release:cca18a6f703f"
+      ],
+      "recording_time": {
+        "confirmed_date": null,
+        "status": "not_established",
+        "note": "発売日から録音日を逆算しない。旧8人等の音源判断と個人歌唱確認を分離。"
+      },
+      "membership_at_first_audio": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "candidate_basis": "元10名を歴史的候補として保持。発売時所属8名と、休止/卒業前収録の可能性を分離。",
+      "confirmed_member_keys": [],
+      "explicit_nonparticipant_keys": [],
+      "unknown_member_keys": [
+        "ocha:member:d3aa5575a9c6",
+        "ocha:member:3af82600c228",
+        "ocha:member:08d3382e2d6f",
+        "ocha:member:f12fbccb758a",
+        "ocha:member:0a81f78ec3e9",
+        "ocha:member:0656eb81a5c5",
+        "ocha:member:d31e4c24547c",
+        "ocha:member:7d7932cbba7e",
+        "ocha:member:3c68d648f482",
+        "ocha:member:7b3623f169ea"
+      ],
+      "completeness": "unknown",
+      "evidence_level": "C",
+      "individual_evidence": [],
+      "credit_observations": [],
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/19142/",
+        "https://helloproject.com/news/19021/",
+        "https://helloproject.com/news/18596/",
+        "https://helloproject.com/news/18643/",
+        "https://helloproject.com/news/19142/"
+      ],
+      "checked_at": "2026-12-11T14:38:23.720676+00:00",
+      "research_status": "investigated_in_declared_scope",
+      "reason": "今回確認した商品詳細の歌欄はグループ名義。対応する公式商品/配信告知・所属履歴にも対象録音の個人歌唱者一覧なし。人数、衣装カード、MV、ライブ、休止・卒業日だけでは個人参加を確定しない。 正式短縮音源だが同じ歌唱素材との明記未確認。フル版から参加者をコピーしない。",
+      "remaining_questions": [
+        "録音セッションまたは具体的音源に結び付く個人参加の肯定的根拠",
+        "録音時期。必要に応じ追加公式インタビュー/レコーディング映像を確認"
+      ],
+      "search_scope": "14 official release detail pages refetched and performer observations compared at all186 audio positions; 2019-2026 news title search and relevant release/distribution/lineup notices; not exhaustive recording video or blog archive investigation"
     }
   ],
-  "affiliations_status": "10 dates unresolved; current profiles do not establish historical periods"
+  "evidence_summary": {
+    "A_relations": 10,
+    "B_relations": 0,
+    "new_relations_since_phase2": 0,
+    "revalidated_prior_relations": 10
+  },
+  "limitations": [
+    "34 songs remain unknown despite product/news investigation; studio videos and all interviews/blog history are not exhausted",
+    "Current membership is never used as affirmative audio participation evidence",
+    "Absence from individual credits is not used as explicit nonparticipation; explicit_nonparticipant_keys empty"
+  ],
+  "affiliations_status": "10 historical periods recorded separately in affiliation-research.json"
 }

@@ -1,27 +1,18 @@
-# OCHA NORMA Phase 2 再構築
+# OCHA NORMA Phase 2.3 調査成果物
 
-状態: **再収集・登録予定データ再構築済み、制限付き。Phase 2.3の詳細調査前。** 正本登録は未実施。
+状態: **追加調査・登録予定更新済み、PASS WITH LIMITATIONS**。正本登録・Phase3は未実施。
 
-完了: 最新main・PR134〜136・CI/Deploy・公開応答・本番公開条件確認、隔離FN-002（186候補）、第1チェックポイント保存復元、公式14商品詳細と指定5告知確認、35 Work/37 Songと14表の登録予定整理、既存正本照合、個人歌唱クレジット10関係の確認。
-未完了: 全10名の所属開始日の歴史的根拠、追加配信3収録位置、ニュース全履歴とfeed外音源の網羅性、34 Songの個人参加者詳細。これらを確認済みと表示しない。
+完了: GitHub採用commit25ef2e9fd321a4452e780d24901d219873b868faを新規cloneで復元、11ハッシュと全形式/549キー/186判断を検証。所属10期間・配信3位置を確認。2019〜2026公式ニュース8年度を検索。全37Songを商品/関連ニュースの範囲で調査し、3Songの10歌唱関係を再検証。34Songは調査後もunknown。
 
-使用可能な成果物:
-* song-candidates.json: FN-002 schema1の公式観測（未変更）。候補確定ではない。
-* registration-plan.json: ocha:暫定キー、new/reuse/hold、candidate_decisions、別工程4件、除外内訳。正本CSV・FN-003/004への入力ではない。fieldsは調査用、referencesは暫定キー、existing_idのみ既存正式ID。正式IDと登録時刻はPhase 3で設定。
-* performer-research.json: 個人参加証拠A/B/Cと完全性。CSVはJSONの閲覧用派生物。
-* research.md / user-confirmations.md: 判断・出典・制限・引継ぎ確認。
-* metadata.json / counts.json / validation.json / source-manifest.jsonl / SHA256SUMS.json: 基準、実測、出典、再読込・整合性・復元用ハッシュ。
+使用可能な成果物: 元FN-002観測song-candidates.jsonはバイト不変。registration-plan.jsonは調査用ocha:暫定キーと参照、新規/reuse/hold等の状態、既存ID参照を保持。正式CSVでもFN-003/004入力でもない。performer-research.jsonが個人根拠・full/partial/unknownの正、CSVは派生表示。affiliation-research.json、track-position-research.json、distribution-coverage.jsonに追加調査詳細。research.mdは工程順の履歴、末尾Phase2.3節が現在の判断。source-manifest.jsonl、metadata、counts、validation、SHA256SUMSを併用。
 
-標準12ファイルを保存。HTML全文・画像・取得キャッシュ・会話全文・一時検証scriptは保存しない。
+未確認: 34Songの肯定的な個人歌唱参加証拠、録音時期、全セッション映像・インタビュー・ブログ履歴、公式フィードから削除/未索引された音源。これらを未調査のまま全員参加へ変換しない。歌唱未確認だけでWork/Song登録を止めない。
 
-## 別Codexタスクからの再開
+## 次工程・別Codexタスクからの再開
 
-1. YutoSuga/helloproject-song-data の research/ochanorma を新規cloneまたはfetch。最終報告の完全commit SHAをcheckoutする（commit自身への自己参照はここへ埋めない）。
-2. docs/history/research/ochanorma/SHA256SUMS.jsonを読み、同ディレクトリ相対pathの全対象のSHA256とbytesを確認。JSON/JSONLを再読込し、CSVを既存parserで読んでJSONの対応列と照合する。
-3. metadataの開始main・実行SHA・最終検証mainと最新mainを比較。正式仕様と既存ID再利用を再確認し、共有researchはforce pushせず履歴を保持して同期。
-4. research.mdの残件をPhase 2.3で調査。参加者未確認だけを理由に楽曲登録を止めない。所属と参加を混同しない。
-5. 今回はここで終了。work作成・正式ID採番・CSV反映・FN-003/004・main向けPR・公開は実施しない。
+1. YutoSuga/helloproject-song-dataのresearch/ochanormaをfetchし、最終報告の完全SHAをcheckout。SHA256SUMS.jsonの相対path全対象のSHA256/bytesを検証しJSON/JSONL/CSVを再読込。
+2. metadataの基準main82e06137a2c77a6755fd94ff6f862b47d56d0cbdと最新mainを比較。正式仕様・全14表・ID台帳・既存ID再利用を再照合。共有researchをforce pushしない。
+3. Phase3は別の明示的指示で開始。最新mainからworkを作る前に採用範囲を確認。正式ID・created_at/updated_atは今回未設定であり、予定データを正本へそのままコピーしない。元12ファイル+追加調査3JSONを保存し、HTML/画像/取得キャッシュ/一時scriptは保存しない。
+4. 登録可能範囲: 35Work、37Song、creator新規10/再利用22、119credit、46Release、212収録、artist1、member10、所属10、song_artists37、証拠Aの歌唱10関係。歌唱unknown34Songの未確認関係は追加しない。
 
-## Phase 2.3途中更新
-
-第1チェックポイント: 復元・所属10件・収録位置3件・2019〜2026ニュースフィード追加調査済み。上記Phase2の残件記載は前工程の状態。所属・位置の保留は解消。37Songの詳細参加者調査は次に行う。追加3JSONを参照。
+第1チェックポイント: fd4325d905edf570a9839d4d0d507dece02050bb（push/別clone fetch/全14ハッシュ一致済み）。最終commit自身のSHAは自己参照を避け最終報告から取得する。FN-002再実行、FN-003/004、正式ID採番、work作成、main向けPR、公開は今回実施しない。

@@ -94,8 +94,8 @@
     "works": 35
   },
   "performer_completeness": {
-    "unresearched": 34,
-    "all_confirmed": 3
+    "unknown": 34,
+    "full": 3
   },
   "previous_reference": {
     "works": 35,
@@ -150,5 +150,22 @@
     "works": {
       "new": 35
     }
-  }
+  },
+  "phase23_performer": {
+    "target_songs": 37,
+    "investigated_songs": 37,
+    "full": 3,
+    "partial": 0,
+    "unknown": 34,
+    "A_relations": 10,
+    "B_relations": 0,
+    "new_relations": 0,
+    "prior_revalidated": 10
+  },
+  "changes_from_phase2": [
+    "member_affiliations: hold10 -> new10",
+    "release_tracks: new209/hold3 -> new212",
+    "artist.start_date established 2021-12-12",
+    "all37 songs investigated; relation counts unchanged; unknown remains34"
+  ]
 }
