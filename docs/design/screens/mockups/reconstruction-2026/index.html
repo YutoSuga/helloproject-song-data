@@ -1,1 +1,201 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>再構築モック｜ハロプロ作家研究所</title><link rel="stylesheet" href="mock.css"><body><nav><button id="menu" aria-label="メニュー開閉">☰</button><h1>ハロプロ<br>作家研究所</h1><small>Hello! Project Creator Lab</small><div id="nav"></div></nav><aside id="filters"></aside><main><header><small>操作可能な設計モック・幅と配置は仮案</small><h2 id="title"></h2><div id="tabs"></div><div id="selection"></div></header><div id="list" tabindex="-1"></div></main><div id="divider" role="separator" aria-label="詳細の幅" aria-orientation="vertical" tabindex="0"></div><article id="detail"><header id="detailhead"></header><div id="body"></div></article><script type="module" src="mock.js"></script></body></html>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>公開サイト再構築モック | ハロプロ作家研究所</title>
+    <link rel="icon" href="../../../../../site/assets/favicon.png" />
+    <link rel="stylesheet" href="../../../../../site/styles.css" />
+    <link rel="stylesheet" href="mock.css" />
+  </head>
+  <body class="creator-lab">
+    <a class="skip" href="#main">本文へ</a>
+    <aside class="sidebar">
+      <a class="brand" data-home href="https://hellosongdb.com/"
+        >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
+      >
+      <nav class="desktop" aria-label="メインナビゲーション">
+        <a data-nav href="https://hellosongdb.com/"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7" /></svg
+          ><span>ホーム</span></a
+        >
+        <a data-action="nav:ranking" href="?view=ranking" aria-current="page"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
+          ><span>ランキング</span></a
+        >
+        <a data-action="nav:search" href="?view=search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" /></svg
+          ><span>検索</span></a
+        >
+        <a data-action="nav:analysis" href="?view=analysis"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
+          ><span>分析</span></a
+        >
+        <a data-nav href="https://hellosongdb.com/more/"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16 M4 12h16 M4 18h16" /></svg
+          ><span>その他</span></a
+        >
+      </nav>
+      <button
+        id="menu"
+        type="button"
+        aria-label="メニューを折りたたむ"
+        aria-expanded="true"
+      >
+        ‹
+      </button>
+    </aside>
+    <div class="content">
+      <a class="sp-brand" href="https://hellosongdb.com/"
+        >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
+      >
+      <div class="workspace">
+        <div id="source">
+          <aside id="filters" aria-label="表示条件">
+            <label class="field"
+              >アーティスト<select id="artist">
+                <option disabled>モーニング娘。’26（Coming Soon）</option>
+                <option disabled>アンジュルム（Coming Soon）</option>
+                <option value="G00001" selected>Juice=Juice</option>
+                <option disabled>つばきファクトリー（Coming Soon）</option>
+                <option disabled>BEYOOOOONDS（Coming Soon）</option>
+                <option disabled>OCHA NORMA（Coming Soon）</option>
+                <option value="G00004">ロージークロニクル</option>
+                <option disabled>ハロプロ研修生（Coming Soon）</option>
+              </select></label
+            >
+            <div id="listconditions"></div>
+            <div id="searchconditions" hidden>
+              <label class="field"
+                ><span id="query-label"></span><input id="query" type="search"
+              /></label>
+            </div>
+            <div id="analysisconditions" hidden>
+              <div class="category-tabs" id="analysisMode"></div>
+              <div class="creator-combobox">
+                <label class="field"
+                  ><span id="picker-label"></span>
+                  <input
+                    type="text"
+                    id="pair-creator"
+                    role="combobox"
+                    aria-label="作家名または読み仮名で検索"
+                    aria-autocomplete="list"
+                    aria-controls="pair-creator-options"
+                    aria-expanded="false"
+                    autocomplete="off"
+                  />
+                </label>
+                <ul
+                  role="listbox"
+                  aria-labelledby="picker-label"
+                  id="pair-creator-options"
+                  hidden
+                ></ul>
+                <span
+                  id="combo-live"
+                  class="visually-hidden"
+                  role="status"
+                ></span>
+              </div>
+              <div id="pair-filters" class="lab-controls">
+                <label><input id="pair-lyrics" type="checkbox" /> 作詞</label>
+                <label
+                  ><input id="pair-composition" type="checkbox" /> 作曲</label
+                >
+                <label
+                  ><input id="include-self" type="checkbox" />
+                  <span>同一作家の組み合わせを含む</span></label
+                >
+              </div>
+              <button data-action="clear-picker" type="button">クリア</button>
+            </div>
+          </aside>
+          <main id="main" tabindex="-1">
+            <h1 id="title">ランキング</h1>
+            <dl id="aggregate-counts" class="lab-summary" hidden></dl>
+            <div
+              id="tabs"
+              class="lab-tabs"
+              role="group"
+              aria-label="表示切り替え"
+            ></div>
+            <div id="selection"></div>
+            <p id="condition" hidden></p>
+            <div class="search-result-tools">
+              <p id="summary" role="status"></p>
+              <div
+                id="sort"
+                class="category-tabs"
+                role="group"
+                aria-label="並び替え"
+                hidden
+              ></div>
+            </div>
+            <ol id="list" class="lab-list"></ol>
+          </main>
+        </div>
+        <div
+          id="divider"
+          role="separator"
+          aria-orientation="vertical"
+          aria-controls="detail"
+          aria-label="詳細ペインの幅"
+          tabindex="0"
+          hidden
+        ></div>
+        <section id="detail" aria-labelledby="detail-title" hidden>
+          <header id="detailhead">
+            <button type="button" data-action="back">← 戻る</button>
+            <button type="button" data-action="close">閉じる</button>
+            <h1 id="detail-title" tabindex="-1"></h1>
+          </header>
+          <div id="body"></div>
+        </section>
+      </div>
+    </div>
+    <nav class="mobile" aria-label="下部ナビゲーション">
+      <a data-nav href="https://hellosongdb.com/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7" /></svg
+        ><span>ホーム</span></a
+      >
+      <a data-action="nav:ranking" href="?view=ranking" aria-current="page"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
+        ><span>ランキング</span></a
+      >
+      <a data-action="nav:search" href="?view=search"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" /></svg
+        ><span>検索</span></a
+      >
+      <a data-action="nav:analysis" href="?view=analysis"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
+        ><span>分析</span></a
+      >
+      <a data-nav href="https://hellosongdb.com/more/"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16 M4 12h16 M4 18h16" /></svg
+        ><span>その他</span></a
+      >
+    </nav>
+    <dialog id="breakdown-dialog" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title" tabindex="-1" autofocus>共同制作の内訳</h2>
+      <p>
+        同じ音源で担当した役割の組み合わせごとに、作品単位で集計します。複数の組み合わせに該当する作品があるため、内訳の合計が共同制作曲数を超える場合があります。
+      </p>
+      <form method="dialog"><button>閉じる</button></form>
+    </dialog>
+    <script type="module" src="mock.js"></script>
+  </body>
+</html>

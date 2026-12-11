@@ -1,0 +1,480 @@
+{
+  "chromium": "151.0.7922.173",
+  "comparisonCases": 12,
+  "viewports": [
+    {
+      "width": 320,
+      "initial": {
+        "pageWidth": 320,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 320,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 288,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 320,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 288,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 320,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 288,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 320,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 288,
+        "sourceVisible": false,
+        "expected": true
+      }
+    },
+    {
+      "width": 390,
+      "initial": {
+        "pageWidth": 390,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 390,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 358,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 390,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 358,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 390,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 358,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 390,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 358,
+        "sourceVisible": false,
+        "expected": true
+      }
+    },
+    {
+      "width": 430,
+      "initial": {
+        "pageWidth": 430,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 430,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 398,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 430,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 398,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 430,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 398,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 430,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 398,
+        "sourceVisible": false,
+        "expected": true
+      }
+    },
+    {
+      "width": 640,
+      "initial": {
+        "pageWidth": 640,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 640,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 608,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 640,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 608,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 640,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 608,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 640,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 608,
+        "sourceVisible": false,
+        "expected": true
+      }
+    },
+    {
+      "width": 641,
+      "initial": {
+        "pageWidth": 641,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 641,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 594,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 641,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 594,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 641,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 594,
+        "sourceVisible": false,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 641,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 594,
+        "sourceVisible": false,
+        "expected": true
+      }
+    },
+    {
+      "width": 1024,
+      "initial": {
+        "pageWidth": 1024,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1024,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 340,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1024,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 340,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1024,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 340,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1024,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 340,
+        "sourceVisible": true,
+        "expected": true
+      }
+    },
+    {
+      "width": 1199,
+      "initial": {
+        "pageWidth": 1199,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1199,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 391,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1199,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 391,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1199,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 391,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1199,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 391,
+        "sourceVisible": true,
+        "expected": true
+      }
+    },
+    {
+      "width": 1200,
+      "initial": {
+        "pageWidth": 1200,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1200,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 342,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1200,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 342,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1200,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 342,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1200,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 342,
+        "sourceVisible": true,
+        "expected": true
+      }
+    },
+    {
+      "width": 1280,
+      "initial": {
+        "pageWidth": 1280,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1280,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 381,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1280,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 381,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1280,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 381,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1280,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 381,
+        "sourceVisible": true,
+        "expected": true
+      }
+    },
+    {
+      "width": 1440,
+      "initial": {
+        "pageWidth": 1440,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1440,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 457,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1440,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 457,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1440,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 457,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1440,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 457,
+        "sourceVisible": true,
+        "expected": true
+      }
+    },
+    {
+      "width": 1920,
+      "initial": {
+        "pageWidth": 1920,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 0,
+        "sourceVisible": true,
+        "expected": false
+      },
+      "comparison": {
+        "pageWidth": 1920,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 688,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "creator": {
+        "pageWidth": 1920,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 688,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "collaboration": {
+        "pageWidth": 1920,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 688,
+        "sourceVisible": true,
+        "expected": true
+      },
+      "song": {
+        "pageWidth": 1920,
+        "overflow": 0,
+        "workspaceOverflow": 0,
+        "detailWidth": 688,
+        "sourceVisible": true,
+        "expected": true
+      }
+    }
+  ],
+  "pageErrors": []
+}

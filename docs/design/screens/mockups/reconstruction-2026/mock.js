@@ -1,47 +1,1213 @@
-import {periodRankings,periodIndex,periodEntries} from '../../../../../site/period-filter.js';
-import {rankingsWithoutCovers,withoutCoverWorks} from '../../../../../site/cover-filter.js';
-import {analyzeCollaborators,allCollaborations} from '../../../../../site/collaborators.js';
-const $=s=>document.querySelector(s), cats=['all','lyrics','composition','lyrics_composition','arrangement'],labels=['すべて','作詞','作曲','作詞＆作曲','編曲'];
-let artist='G00001',raw,works,ranking,page='ranking',tab=0,role=0,selected=[],choosing=false,stack=[],current=null,sourceScroll=0,query='',compareState={},yearRole=0,table=false,includeSelf=false,analysisMode='lyrics',targetCreator=null,pairRows=[],sourceDocumentScroll=0;
-const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-const btn=(text,action,cls='')=>`<button class="${cls}" data-action="${action}">${esc(text)}</button>`;
-const name=id=>raw.categories.all.entries.find(r=>r.creator_id===id)?.creator_name??id;
-function conditions(prefix=''){return `<label>開始年 <input id="${prefix}from" type="number" min="1998" max="2026" placeholder="全期間"></label><label>終了年 <input id="${prefix}to" type="number" min="1998" max="2026" placeholder="全期間"></label><label>期間スライダー <input id="${prefix}range" type="range" min="1998" max="2026" value="2026" aria-label="終了年"></label>${btn('期間クリア',prefix+'clear')}<label><input id="${prefix}cover" type="checkbox" checked> カバーを含む</label>`}
-async function load(){[raw,{works}]=await Promise.all(['rankings','songs'].map(t=>fetch(`../../../../../site/data/${t}/${artist}.json`).then(r=>r.json())));ranking=raw;targetCreator=null;current=null;stack=[];selected=[];choosing=false;document.body.classList.remove('open');filters();render()}
-function filters(){$('#filters').innerHTML=`<h2>条件</h2><label>アーティスト<select id="artist"><option value="G00001">Juice=Juice</option><option value="G00004">ロージークロニクル</option></select></label><div class="hist">${Array.from({length:14},(_,i)=>`<i style="height:${15+(i*17)%30}px"></i>`).join('')}</div><small>ヒストグラム形状のみ仮データ</small><div id="listconditions">${conditions()}</div><p id="sampleconditions" hidden>表示条件：全期間・カバー含む（期間・カバー条件は未接続）</p><label>検索<input id="query" type="search" placeholder="作家名・楽曲名"></label><p>詳細は全期間・カバーを含む。比較条件は独立。</p>`;$('#artist').value=artist}
-function state(p=''){return {year_from:$('#'+p+'from').value,year_to:$('#'+p+'to').value}}
-function filtered(p=''){const st=state(p);if(st.year_from&&st.year_to&&st.year_from>st.year_to)return null;return periodRankings($('#'+p+'cover').checked?raw:rankingsWithoutCovers(raw),works,st)}
-function tabs(items){return items.map((s,i)=>btn(s,'tab:'+i,i===tab?'primary':'')).join('')}
-function render(){document.body.classList.toggle('open',!!current);$('#title').textContent={ranking:'作家ランキング',analysis:'分析',search:'検索'}[page];$('#tabs').innerHTML=page==='ranking'?labels.map((s,i)=>btn(s,'role:'+i,role===i?'primary':'')).join(''):tabs(page==='analysis'?['組み合わせ分析（作詞×作曲）','作家指定分析','作家比較']:['楽曲検索','作家検索']);$('#selection').innerHTML=(page==='ranking'||page==='search'&&tab===1||page==='analysis'&&tab===2)?choosing?`<strong>比較対象 ${selected.length}/2：${selected.map(name).map(esc).join(' / ')}</strong>${btn('比較開始','start','primary')}${btn('キャンセル','cancel')}`:btn('比較する','choose'):'';const start=$('[data-action=start]');if(start)start.disabled=selected.length!==2;
-const unsupported=page==='analysis'&&tab!==2||page==='search';for(const id of ['from','to','range','cover'])$('#'+id).disabled=unsupported;$('[data-action=clear]').disabled=unsupported;$('#listconditions').hidden=unsupported;$('#sampleconditions').hidden=!unsupported;
-const notice=unsupported?'<p>全期間・カバー含むの表示見本。期間・カバー条件は未接続です。検索は表記の部分一致のみ（読み・別名・並び順は未接続）。</p>':'';let rows='';const list=page==='search'?raw.categories.all.entries:ranking.categories[cats[role]].entries;
-if(page==='search'&&tab===0){rows=works.filter(w=>w.title.includes(query)).map(w=>btn(w.title,'song:'+w.work_id,'row')).join('')}
-else if(page==='analysis'&&tab!==2){
-let pairs=allCollaborations(works);let scope='全担当・同一Song共同制作';
-if(tab===0){rows=`<label><input type="checkbox" id="self" ${includeSelf?'checked':''}> 同一作家を含む</label><label>集計<select id="analysisMode"><option value="lyrics">作詞×作曲</option><option value="all" ${analysisMode==='all'?'selected':''}>全担当</option></select></label>`;
-if(analysisMode==='lyrics'){scope='作詞×作曲（左：作詞／右：作曲）の方向付き';pairs=raw.lyrics_composition_pairs.entries.filter(p=>includeSelf||p.lyricist_creator_id!==p.composer_creator_id).map(p=>({...p,first:p.lyricist_creator_id,second:p.composer_creator_id,first_name:name(p.lyricist_creator_id),second_name:name(p.composer_creator_id)}))}}
-else{targetCreator??=raw.categories.all.entries[0]?.creator_id;rows=`<label>対象作家<select id="target">${raw.categories.all.entries.map(r=>`<option value="${r.creator_id}" ${r.creator_id===targetCreator?'selected':''}>${esc(r.creator_name)}</option>`).join('')}</select></label>`;pairs=pairs.filter(p=>p.first===targetCreator||p.second===targetCreator)}
-pairRows=pairs.map(p=>({...p,scope}));rows+=pairRows.map((p,i)=>btn(`${p.rank}　${p.first_name} × ${p.second_name}　${p.work_count}曲`,'pair:'+i,'row')).join('')}
+import { mountPeriod } from './period-controls.js';
+import {
+  periodRankings,
+  periodIndex,
+  periodEntries,
+} from '../../../../../site/period-filter.js';
+import {
+  pairsWithoutCovers,
+  rankingsWithoutCovers,
+  withoutCoverWorks,
+} from '../../../../../site/cover-filter.js';
+import {
+  analyzeCollaborators,
+  allCollaborations,
+  collaborationIndex,
+  pairKey,
+  selfCollaboration,
+} from '../../../../../site/collaborators.js';
+import { mountCreatorPicker } from '../../../../../site/creator-picker.js';
+import { rankVisiblePairs } from '../../../../../site/pair-analysis.js';
+import {
+  selectWorks,
+  selectSongs,
+  compareWorkDates,
+} from '../../../../../site/song-catalog-model.js';
+import {
+  searchCreators,
+  creatorName,
+  creatorReadings,
+} from '../../../../../site/creator-name.js';
+import {
+  filterCreatorWorks,
+  getCreatorDetail,
+} from '../../../../../site/creator-catalog-model.js';
+import { ALL_ROLE_LABELS } from '../../../../../site/creator-roles.js';
+import {
+  collaborationRecordings,
+  roleBreakdown,
+  groupRecordings,
+  creditName,
+  creditsInRole,
+} from '../../../../../site/collaboration-credits.js';
+import { renderYearly } from '../../../../../site/detail-yearly.js';
+import { topThree } from '../../../../../site/ranking-view.js';
 
-else{if(page==='analysis')rows='<p>2人を選択すると共通の比較結果を表示します。</p>';rows+=list.filter(r=>r.creator_name.includes(query)).map(r=>`<button class="row" style="--bar:${r.work_count/(list[0]?.work_count||1)*100}%" data-action="creator:${r.creator_id}"><span>${choosing?(selected.includes(r.creator_id)?'☑':'☐'):r.rank}　${esc(r.creator_name)}</span><b>${r.work_count}曲</b></button>`).join('')}
-$('#list').innerHTML=notice+rows||'<p>該当なし</p>';if(current)drawDetail()}
-function open(type,id,root=false){if(root){sourceScroll=$('main').scrollTop;sourceDocumentScroll=window.scrollY;stack=[]}else if(current)stack.push({...current,scroll:$('#detail').scrollTop,documentScroll:window.scrollY});current={type,id,pair:type==='pair'?pairRows[+id]:null};history.pushState({detail:current},'', '#'+type+'='+id);render();$('#detail').scrollTop=0;if(innerWidth<=640)window.scrollTo(0,0)}
-function close(){if(!document.body.classList.contains('single'))sourceScroll=$('main').scrollTop;current=null;stack=[];render();$('main').scrollTop=sourceScroll;history.replaceState({},'',location.pathname);if(innerWidth<=640)window.scrollTo(0,sourceDocumentScroll)}
-function back(){if(!stack.length)return close();current=stack.pop();render();$('#detail').scrollTop=current.scroll||0;if(innerWidth<=640)window.scrollTo(0,current.documentScroll||0)}
-function metric(data,ids){return cats.map((c,i)=>{const rs=ids.map(id=>data.categories[c].entries.find(r=>r.creator_id===id));const max=Math.max(1,...rs.map(r=>r?.work_count||0));return `<div class="metric"><b>${labels[i]}</b><div class="ab">${rs.map((r,j)=>`<div class="${j?'b':'a'}">${esc(name(ids[j]))}　${r?`${r.rank}位・${r.work_count}曲`:'圏外・0曲'}<div class="bar ${j?'blue':''}" style="width:${(r?.work_count||0)/max*100}%"></div></div>`).join('')}</div></div>`}).join('')}
-function yearly(data,ids){const dates=periodIndex(works),series=ids.map(id=>{const r=data.categories[cats[yearRole]].entries.find(r=>r.creator_id===id);const m={};for(const w of r?.works||[]){const y=Math.min(...w.song_ids.map(s=>dates.get(s)));m[y]=(m[y]||0)+1}return m});const ys=Array.from({length:14},(_,i)=>2013+i),max=Math.max(1,...series.flatMap(s=>Object.values(s)));return `${btn(table?'グラフ':'表','table')}<select id="yearrole">${labels.map((l,i)=>`<option value="${i}" ${i===yearRole?'selected':''}>${l}</option>`).join('')}</select>${table?`<table><tr><th>年</th>${ids.map(id=>`<th>${esc(name(id))}</th>`).join('')}</tr>${ys.map(y=>`<tr><th>${y}</th>${series.map(s=>`<td>${s[y]||0}</td>`).join('')}</tr>`).join('')}</table>`:`<div class="chart">${ys.map(y=>`<div class="col"><div class="bars">${series.map(s=>`<i title="${y}年 ${s[y]||0}曲" style="height:${(s[y]||0)/max*100}%"></i>`).join('')}</div>${y}</div>`).join('')}</div>${ys.map(y=>series.map((s,j)=>`<div class="year"><span>${y} ${j?'B':'A'}</span><div class="bar ${j?'blue':''}" style="width:${(s[y]||0)/max*100}%"></div><span>${s[y]||0}</span></div>`).join('')).join('')}`}`}
-function songsHtml(ws){return ws.map(w=>btn(w.title,'song:'+w.work_id)).join('')||'<p>該当なし</p>'}
-function drawDetail(){const {type,id}=current,ids=id.split(',');let title='',html='';if(type==='creator'){title=name(id);const row=raw.categories.all.entries.find(r=>r.creator_id===id);html=`<p>全期間・カバーを含む</p>${btn('他の作家と比較する','from:'+id)}<section><h3>1. 順位と提供曲数</h3>${metric(raw,[id])}</section><section><h3>2. 年別提供楽曲数</h3>${yearly(raw,[id])}</section><section><h3>3. 共同制作作家 TOP3</h3>${analyzeCollaborators(works,id).entries.slice(0,3).map(r=>btn(`${r.creator_name} ${r.work_count}曲`,'creator:'+r.creator_id)).join('')}</section><section><h3>4. 提供楽曲一覧</h3>${songsHtml(row?.works||[])}</section>`}
-if(type==='song'){const w=works.find(w=>w.work_id===id);title=w?.title||'表示できません';html=w?`<h3>Work ${id}</h3><p>初回発売 ${w.first_release_date}</p>${w.songs.map(s=>`<section><h3>音源 ${s.song_id}</h3><p>${s.release_date}</p>${s.credits.map(c=>btn(c.creator_name+' / '+c.role,'creator:'+c.creator_id)).join('')}<h4>収録商品</h4><pre style="white-space:pre-wrap">商品一覧は未接続の表示見本です。商品なしを意味しません。</pre></section>`).join('')}`:''}
-if(type==='pair'){const p=current.pair;title=p?name(p.first)+' × '+name(p.second):'共同制作';html=`<h3>${esc(p?.scope)}</h3><p>全期間・カバー含むの表示見本。期間・カバー条件は未接続。一覧と同じWork集合：${p?.work_count??0} Work</p>${songsHtml(p?.works||[])}`}
+const $ = (selector) => document.querySelector(selector);
+const cats = [
+  'all',
+  'lyrics',
+  'composition',
+  'lyrics_composition',
+  'arrangement',
+];
+const labels = ['すべて', '作詞', '作曲', '作詞 & 作曲', '編曲'];
+const desktop = matchMedia('(min-width: 1024px)');
+const mobileGraph = matchMedia('(max-width: 640px)');
+const initialPage = new URLSearchParams(location.search).get('view');
+let page = ['ranking', 'search', 'analysis'].includes(initialPage)
+  ? initialPage
+  : 'ranking';
+let tab = 0,
+  role = 0,
+  artist = 'G00001',
+  raw,
+  works,
+  dates,
+  creators,
+  workIndex,
+  covered;
+let current = null,
+  stack = [],
+  selected = [],
+  picking = false;
+let listScroll = 0,
+  documentScroll = 0,
+  request = 0;
+let query = ['', ''],
+  sort = 'new';
+let target,
+  directed = true,
+  includeSelf = false,
+  lyricist = false,
+  composer = false,
+  pairRows = [];
+const listConditions = { ranking: {}, analysis: {} };
+const defaultComparison = () => ({ include_cover: true });
+const esc = (value) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('"', '&quot;');
+const name = (id) => creators.get(id)?.creator_name ?? '作家';
+const btn = (label, action, pressed, cls = '') =>
+  `<button type="button" data-action="${action}" class="${cls}" ${pressed == null ? '' : `aria-pressed="${pressed}"`}>${esc(label)}</button>`;
+const link = (label, action) =>
+  `<a href="#${action}" data-action="${action}">${esc(label)}</a>`;
+const creditLink = (id, label = name(id)) => link(label, 'creator:' + id);
+const workLink = (work) => link(work.title, 'song:' + work.work_id);
+const sourceHasChecks = () =>
+  desktop.matches && (page === 'ranking' || (page === 'search' && tab === 1));
+const inComparisonPicker = () => page === 'analysis' && tab === 2;
+const listState = () => listConditions[page];
+const check = (id, label) =>
+  `<label class="lab-cover"><input id="${id}" type="checkbox"> ${label}</label>`;
+const tabs = (values, action, active) =>
+  values
+    .map((label, index) =>
+      btn(label, action + ':' + index, index === active, 'tab'),
+    )
+    .join('');
 
-if(type==='compare'){title='A '+name(ids[0])+' ／ B '+name(ids[1]);html=`<p>比較条件（一覧とは独立）</p><div id="comparefilters">${conditions('c')}</div><div id="comparison"></div>`}
-$('#detailhead').innerHTML=btn('← 戻る','back')+' '+btn('閉じる','close')+`<h2>${esc(title)}</h2>`;$('#body').innerHTML=html;if(type==='compare'){for(const k of ['from','to','cover'])if(compareState[k]!==undefined)$('#c'+k)[k==='cover'?'checked':'value']=compareState[k];drawComparison(ids)}}
-function drawComparison(ids){const data=filtered('c');if(!data){$('#comparison').textContent='開始年と終了年を確認してください';return}const sets=ids.map(id=>data.categories.all.entries.find(r=>r.creator_id===id)?.works||[]),has=(i,w)=>sets[i].some(x=>x.work_id===w.work_id),groups=[sets[0].filter(w=>!has(1,w)),sets[0].filter(w=>has(1,w)),sets[1].filter(w=>!has(0,w))];const cw=$('#ccover').checked?works:withoutCoverWorks(works,raw.cover_scope),coll=ids.map(id=>analyzeCollaborators(cw,id).entries);$('#comparison').innerHTML=`<p class="a">A ${esc(name(ids[0]))}</p><p class="b">B ${esc(name(ids[1]))}</p><section><h3>1. 順位と提供曲数</h3>${metric(data,ids)}</section><section><h3>2. 年別提供楽曲数</h3><small>共通年軸2013–2026は仮案。無実績年は0。</small>${yearly(data,ids)}</section><section><h3>3. 共同制作作家</h3><small>ここは全期間見本（期間条件の接続は後続PR）。カバー条件は反映。</small><div class="ab">${coll.map((rs,i)=>`<div><b>${i?'B':'A'} TOP3</b>${rs.slice(0,3).map(r=>`<p>${esc(r.creator_name)} ${r.work_count}曲</p>`).join('')}</div>`).join('')}</div><h4>共通の第三者（全候補から抽出）</h4>${coll[0].filter(r=>!ids.includes(r.creator_id)&&coll[1].some(s=>s.creator_id===r.creator_id)).map(r=>`<p>${esc(r.creator_name)}</p>`).join('')||'なし'}<p>両者自身の共同制作：${allCollaborations(cw).find(p=>[p.first,p.second].sort().join()===ids.slice().sort().join())?.work_count||0}曲（同一Song）</p></section><section><h3>4. 提供楽曲の比較</h3><small>すべての担当を対象とした比較（年別グラフの担当選択とは独立）。Work集合。面積は件数比例ではありません。共通Workは同一Songの共同制作を意味しません。</small><div class="venn">${groups.map((g,i)=>btn(['Aのみ','共通','Bのみ'][i]+' '+g.length+'曲','group:'+i)).join('')}</div>${[1,0,2].map(i=>`<details id="g${i}" open><summary>${['Aのみ','両者が提供','Bのみ'][i]} ${groups[i].length}曲</summary>${songsHtml(groups[i])}</details>`).join('')}</section>`}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-action]')?.dataset.action;if(!a)return;const [cmd,arg]=a.split(':');if(cmd==='nav'){page=arg;tab=0;current=null;choosing=false;render()}if(cmd==='tab'){tab=+arg;current=null;if(page==='analysis'&&tab===2)choosing=true;render()}if(cmd==='role'){role=+arg;render()}if(cmd==='choose'){choosing=true;selected=[];render()}if(cmd==='cancel'){choosing=false;selected=[];render()}if(cmd==='creator'){if(choosing){selected=selected.includes(arg)?selected.filter(x=>x!==arg):selected.length<2?[...selected,arg]:selected;render()}else open('creator',arg,e.target.closest('#list'))}if(cmd==='song'||cmd==='pair')open(cmd,arg,!!e.target.closest('#list'));if(cmd==='start'&&selected.length===2){compareState={};choosing=false;open('compare',selected.join(','),true)}if(cmd==='from'){selected=[arg];choosing=true;close();render()}if(cmd==='close')close();if(cmd==='back')back();if(cmd==='table'){table=!table;drawDetail()}if(cmd==='group'){$('#g'+arg).open=true;$('#g'+arg).scrollIntoView({block:'start',behavior:'smooth'})}if(cmd==='clear'||cmd==='cclear'){const p=cmd==='cclear'?'c':'';$('#'+p+'from').value='';$('#'+p+'to').value='';update(p)} });
-function update(p){if(p==='c'){compareState={from:$('#cfrom').value,to:$('#cto').value,cover:$('#ccover').checked};drawComparison(current.id.split(','))}else{const f=filtered();if(f)ranking=f;render()}}
-document.addEventListener('change',e=>{const id=e.target.id;if(id==='self'){includeSelf=e.target.checked;render()}else if(id==='analysisMode'){analysisMode=e.target.value;render()}else if(id==='artist'){artist=e.target.value;load()}else if(id==='yearrole'){yearRole=+e.target.value;if(current.type==='compare')drawComparison(current.id.split(','));else drawDetail()}else if(id==='target'){targetCreator=e.target.value;render()}else if(['from','to','cover','range','cfrom','cto','ccover','crange'].includes(id)){const p=id.startsWith('c')&&id!=='cover'?'c':'';if(id.endsWith('range'))$('#'+p+'to').value=e.target.value;update(p)}});
-$('#query')?.addEventListener('input',()=>{});document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;render()}});$('#menu').onclick=()=>{document.body.classList.toggle('collapsed');constrain()};$('#nav').innerHTML=[['ranking','▤','ランキング'],['analysis','◫','分析'],['search','⌕','検索']].map(([p,i,l])=>`<button title="${l}" data-action="nav:${p}">${i}<span class="navlabel"> ${l}</span></button>`).join('');
-let dragging=false;$('#divider').onpointerdown=e=>{dragging=true;e.target.setPointerCapture(e.pointerId)};$('#divider').onpointermove=e=>{if(dragging){const available=innerWidth-$('nav').offsetWidth-$('#filters').offsetWidth;const w=Math.max(340,Math.min(available-288,innerWidth-e.clientX));document.body.style.setProperty('--detail',w+'px')}};$('#divider').onpointerup=()=>dragging=false;$('#divider').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();let w=$('#detail').offsetWidth+(e.key==='ArrowLeft'?20:-20);const max=innerWidth-$('nav').offsetWidth-$('#filters').offsetWidth-288;document.body.style.setProperty('--detail',Math.max(340,Math.min(max,w))+'px')}};window.onpopstate=()=>back();window.addEventListener('resize',constrain);await load();constrain();
+$('#listconditions').innerHTML =
+  '<div id="list-period" class="period-field" aria-label="集計期間"></div>' +
+  check('cover', 'カバー曲を含める');
+const syncPeriod = mountPeriod($('#list-period'), {
+  state: listState,
+  update: (patch) => Object.assign(listState(), patch),
+  render: () => conditionsChanged(),
+});
+const syncPicker = mountCreatorPicker((id) => {
+  target = id;
+  if (!id) lyricist = composer = false;
+  renderSource({ syncControls: true });
+});
 
-function constrain(){const available=innerWidth-$('nav').offsetWidth-$('#filters').offsetWidth;document.body.classList.toggle('single',innerWidth<=640||available<700);if(!document.body.classList.contains('single')){const value=parseFloat(document.body.style.getPropertyValue('--detail'))||available*.48;document.body.style.setProperty('--detail',Math.max(340,Math.min(available-288,value))+'px')}}
+async function load(nextArtist) {
+  const token = ++request;
+  $('#artist').value = nextArtist;
+  try {
+    const [ranking, catalog] = await Promise.all(
+      ['rankings', 'songs'].map(async (kind) => {
+        const response = await fetch(
+          `../../../../../site/data/${kind}/${nextArtist}.json`,
+        );
+        if (!response.ok) throw new Error(response.statusText);
+        return response.json();
+      }),
+    );
+    if (token !== request) return;
+    artist = nextArtist;
+    raw = ranking;
+    works = catalog.works;
+    workIndex = new Map(works.map((work) => [work.work_id, work]));
+    dates = periodIndex(works);
+    covered = new Set(raw.cover_scope.work_ids);
+    const readings = creatorReadings(raw);
+    creators = new Map(
+      [...collaborationIndex(works).creators].map(([id, label]) => [
+        id,
+        creatorName(id, label, readings),
+      ]),
+    );
+    for (const row of raw.categories.all.entries)
+      creators.set(row.creator_id, row);
+    listConditions.ranking = {};
+    listConditions.analysis = {};
+    target = undefined;
+    lyricist = composer = includeSelf = picking = false;
+    selected = [];
+    listScroll = documentScroll = 0;
+    closeDetail();
+    $('#main').scrollTop = 0;
+    return true;
+  } catch (error) {
+    if (token !== request) return;
+    $('#artist').value = artist;
+    $('#summary').textContent = 'データを読み込めませんでした。';
+    console.error(error);
+    return false;
+  }
+}
+
+function renderControls() {
+  const searching = page === 'search';
+  const analyzing = page === 'analysis' && tab !== 2;
+  $('#listconditions').hidden = searching || inComparisonPicker();
+  $('#searchconditions').hidden = !searching;
+  $('#analysisconditions').hidden = !analyzing;
+  $('#query-label').textContent = tab ? '作家名・読み仮名' : '曲名・作家名';
+  $('#query').value = query[tab] ?? '';
+  if (!$('#listconditions').hidden) {
+    $('#cover').checked = Boolean(listState().include_cover);
+    syncPeriod(works, raw.cover_scope);
+  }
+  if (!analyzing) return;
+  $('#analysisMode').hidden = tab !== 0;
+  $('#analysisMode').innerHTML =
+    btn('すべて', 'mode:all', !directed, 'tab') +
+    btn('作詞 × 作曲', 'mode:directed', directed, 'tab');
+  $('#picker-label').textContent =
+    tab === 0 ? '対象作家（任意）' : '分析対象作家';
+  $('#pair-filters').hidden = tab !== 0 || !directed;
+  $('#pair-lyrics').disabled = $('#pair-composition').disabled = !target;
+  $('#pair-lyrics').checked = lyricist;
+  $('#pair-composition').checked = composer;
+  $('#include-self').checked = includeSelf;
+  const options =
+    tab === 0 && directed
+      ? new Map(
+          raw.lyrics_composition_pairs.entries
+            .flatMap((row) => [
+              row.lyricist_creator_id,
+              row.composer_creator_id,
+            ])
+            .map((id) => [id, creators.get(id)]),
+        )
+      : creators;
+  if (target && !options.has(target)) {
+    target = undefined;
+    lyricist = composer = false;
+    $('#pair-lyrics').disabled = $('#pair-composition').disabled = true;
+    $('#pair-lyrics').checked = $('#pair-composition').checked = false;
+  }
+  syncPicker(options, target);
+}
+
+function creatorRow(
+  row,
+  { ranked = false, max = 1, checks = false, picker = false } = {},
+) {
+  const id = row.creator_id;
+  const checked = (picker ? pending : selected).includes(id);
+  const control =
+    checks || picker
+      ? `<label class="pick"><input type="checkbox" aria-label="${esc(name(id))}を選択" data-${picker ? 'pending' : 'pick'}="${id}" ${checked ? 'checked' : ''}></label>`
+      : '';
+  return `<li data-creator="${id}"><div class="selectable-row ${ranked ? 'ranked' : ''} ${checks || picker ? 'has-pick' : ''}">${control}
+    ${ranked ? `<span class="lab-rank-number">${row.rank}位</span>` : ''}
+    ${creditLink(id)}
+    ${ranked ? `<span class="lab-count">${row.work_count}曲</span><span class="lab-bar" aria-hidden="true" style="--bar:${(row.work_count / max) * 100}%"></span>` : ''}
+  </div></li>`;
+}
+
+function renderAnalysis() {
+  const state = listState();
+  const direction = tab === 0 && directed;
+  const scopedWorks = state.include_cover
+    ? works
+    : withoutCoverWorks(works, raw.cover_scope);
+  let condition, rows, total;
+  if (direction) {
+    const published = raw.lyrics_composition_pairs.entries;
+    const entries = state.include_cover
+      ? published
+      : pairsWithoutCovers(published, raw.cover_scope);
+    rows = rankVisiblePairs(periodEntries(entries, dates, state), {
+      include_self: includeSelf ? '1' : null,
+      creator_id: target,
+      lyrics: lyricist ? '1' : null,
+      composition: composer ? '1' : null,
+    }).map((row) => ({
+      ...row,
+      first: row.lyricist_creator_id,
+      second: row.composer_creator_id,
+    }));
+    const roles =
+      lyricist && composer
+        ? '作詞・作曲の両方'
+        : lyricist
+          ? '作詞'
+          : composer
+            ? '作曲'
+            : '作詞または作曲';
+    condition = target
+      ? `${name(target)}が${roles}を担当した組み合わせ`
+      : includeSelf
+        ? 'すべての作詞・作曲ペアを表示しています。'
+        : '異なる作家の組み合わせを表示しています。';
+  } else {
+    condition =
+      '同じ音源にクレジットされた別の作家を、作品単位で集計します。共通クレジットに基づく指標です。';
+    if (tab === 0) {
+      rows = periodEntries(allCollaborations(scopedWorks), dates, state).filter(
+        (row) => !target || [row.first, row.second].includes(target),
+      );
+    } else {
+      rows = target
+        ? periodEntries(
+            analyzeCollaborators(scopedWorks, target).entries,
+            dates,
+            state,
+          ).map((row) => ({ ...row, first: target, second: row.creator_id }))
+        : [];
+      const evidence = raw.categories.all.entries
+        .filter((row) => row.creator_id === target)
+        .map((row) => ({
+          ...row,
+          works: row.works.filter(
+            (work) => state.include_cover || !covered.has(work.work_id),
+          ),
+        }));
+      const assigned =
+        periodEntries(evidence, dates, state)[0]?.work_count ?? 0;
+      total = target
+        ? `担当作品数：${assigned}作品 · 共同制作作家数：${rows.length}作家`
+        : '分析する作家を選択してください。';
+    }
+  }
+  pairRows = rows.map((row) => ({
+    ...row,
+    direction,
+    includeCover: Boolean(state.include_cover),
+    fromList: true,
+  }));
+  total ??= `${rows.length}組 / 延べ${rows.reduce((sum, row) => sum + row.work_count, 0)}曲`;
+  return {
+    condition,
+    total,
+    rows: pairRows
+      .map(
+        (row, index) => `<li><div class="pair-row">
+    <span class="lab-rank-number">${row.rank}位</span>
+    <span>${tab === 1 ? creditLink(row.second) : creditLink(row.first) + ' × ' + creditLink(row.second)}</span>
+    <span class="lab-count">${link(row.work_count + '曲', 'pair:' + index)}</span>
+  </div></li>`,
+      )
+      .join(''),
+  };
+}
+
+let pending = [];
+function renderSource({ syncControls = false, keepFocus } = {}) {
+  const main = $('#main');
+  const scroll = main.scrollTop;
+  const ranking = page === 'ranking';
+  const search = page === 'search';
+  const songs = search && tab === 0;
+  const analysis = page === 'analysis';
+  const picker = inComparisonPicker() || picking;
+  $('#title').textContent = {
+    ranking: 'ランキング',
+    search: '検索',
+    analysis: '分析',
+  }[page];
+  const tabMarkup = ranking
+    ? tabs(labels, 'role', role)
+    : search
+      ? tabs(['楽曲検索', '作家検索'], 'tab', tab)
+      : tabs(
+          ['組み合わせ分析（作詞×作曲）', '作家指定分析', '作家比較'],
+          'tab',
+          tab,
+        );
+  if ($('#tabs').dataset.markup !== tabMarkup) {
+    $('#tabs').innerHTML = tabMarkup;
+    $('#tabs').dataset.markup = tabMarkup;
+  }
+  document.querySelectorAll('nav [data-action]').forEach((item) => {
+    if (item.dataset.action === 'nav:' + page)
+      item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  if (syncControls) renderControls();
+  $('#selection').innerHTML = picker
+    ? `<strong>比較対象 ${pending.length}/2 ${pending.map((id) => esc(name(id))).join(' × ')}</strong>
+       ${btn('比較開始', 'start')}${picking ? btn('キャンセル', 'cancel') : ''}`
+    : !desktop.matches && (ranking || (search && tab === 1))
+      ? btn('比較する', 'choose')
+      : '';
+  if ($('[data-action="start"]'))
+    $('[data-action="start"]').disabled = pending.length !== 2;
+  $('#sort').hidden = !songs;
+  if (songs)
+    $('#sort').innerHTML =
+      '<span>発売日</span>' +
+      Object.entries({ new: '新しい順', old: '古い順', title: '曲名順' })
+        .map(([key, label]) => btn(label, 'sort:' + key, sort === key, 'tab'))
+        .join('');
+  let rows, total, condition;
+  let counts;
+  if (picker) {
+    const entries = searchCreators(
+      raw.categories.all.entries,
+      search ? query[1] : '',
+    );
+    rows = entries.map((row) => creatorRow(row, { picker: true })).join('');
+    total = `${entries.length}作家`;
+  } else if (ranking) {
+    const state = listState();
+    const data = periodRankings(
+      state.include_cover ? raw : rankingsWithoutCovers(raw),
+      state.include_cover ? works : withoutCoverWorks(works, raw.cover_scope),
+      state,
+    );
+    counts = [
+      ['作品数', data.summary.target_work_count],
+      ['音源数', data.summary.primary_song_count],
+      ['作家数', data.categories.all.entries.length],
+    ];
+    const entries = data.categories[cats[role]].entries;
+    rows = entries
+      .map((row) =>
+        creatorRow(row, {
+          ranked: true,
+          max: entries[0].work_count,
+          checks: sourceHasChecks(),
+        }),
+      )
+      .join('');
+    total = `${entries.length}作家 / 延べ${entries.reduce((sum, row) => sum + row.work_count, 0)}曲（作家ごとの曲数の合計）`;
+  } else if (analysis) {
+    ({ rows, total, condition } = renderAnalysis());
+  } else if (songs) {
+    const entries = selectWorks(works, query[0], sort);
+    rows = entries
+      .map(
+        (work) =>
+          `<li>${workLink(work)}<small>音源初出日：${esc(work.first_release_date ?? '確認中')}</small></li>`,
+      )
+      .join('');
+    total = `${entries.length}作品`;
+  } else {
+    const entries = searchCreators(raw.categories.all.entries, query[1]);
+    rows = entries
+      .map((row) => creatorRow(row, { checks: sourceHasChecks() }))
+      .join('');
+    total = `${entries.length}作家`;
+  }
+  const countsHost = $('#aggregate-counts');
+  countsHost.hidden = !counts;
+  countsHost.innerHTML =
+    counts
+      ?.map(
+        ([label, count]) =>
+          `<div><dt>${label}</dt><dd>${count.toLocaleString('ja-JP')}</dd></div>`,
+      )
+      .join('') ?? '';
+  $('#tabs').classList.toggle('analysis-tabs', analysis);
+  $('#condition').hidden = !condition;
+  $('#condition').textContent = condition ?? '';
+  $('#summary').textContent = total;
+  $('#list').innerHTML = rows || '<li>該当する結果がありません。</li>';
+  if (!main.hidden) main.scrollTop = scroll;
+  if (keepFocus) $(keepFocus)?.focus({ preventScroll: true });
+}
+
+function roleBadges(roles) {
+  return `<span class="role-badges">${Object.entries(ALL_ROLE_LABELS)
+    .filter(([role]) => roles.includes(role))
+    .map(
+      ([role, label]) =>
+        `<span class="role-badge" data-role="${role}">${label}</span>`,
+    )
+    .join('')}</span>`;
+}
+
+function metadata(date, isCover, badges = '') {
+  return `${isCover ? '<span class="role-badge detail-cover">カバー</span>' : ''}
+    <div class="work-meta">${date ? `<time class="detail-release-date" datetime="${esc(date)}">${esc(date.replaceAll('-', '/'))}</time>` : ''}${badges}</div>`;
+}
+
+function workList(rows, id = '') {
+  return rows.length
+    ? `<ul class="lab-list" ${id ? `id="${id}"` : ''}>${rows
+        .map((work) => {
+          const published = workIndex.get(work.work_id);
+          const date = work.first_release_date ?? published?.first_release_date;
+          return `<li data-work="${work.work_id}">${workLink(work)}${metadata(date, covered.has(work.work_id), roleBadges(work.roles ?? []))}</li>`;
+        })
+        .join('')}</ul>`
+    : '<p>該当する楽曲はありません。</p>';
+}
+
+function drawCreator(id) {
+  const creator = getCreatorDetail(
+    raw,
+    { works },
+    id,
+    new Map([[id, name(id)]]),
+  );
+  const listRoles = { all: 'すべて', ...ALL_ROLE_LABELS, other: 'その他' };
+  const section = (title, body) =>
+    `<section><h2>${title}</h2>${body}</section>`;
+  const collaborators = analyzeCollaborators(works, id).entries;
+  const rows = topThree(collaborators)
+    .map(
+      (row) => `<li class="pair-row">
+    ${creditLink(row.creator_id)}<span class="lab-count">${link(row.work_count + '曲', 'collaborator:' + row.creator_id)}</span></li>`,
+    )
+    .join('');
+  $('#body').innerHTML =
+    `<p>提供楽曲 ${creator.total}曲</p>${btn('他の作家と比較する', 'from:' + id)}
+    ${section('順位と提供曲数', `<table class="creator-ranks"><tbody>${creator.rows.map((row) => `<tr><th scope="row">${esc(row.label)}</th><td>${row.rank == null ? '―' : row.rank + '位'}</td><td>${row.workCount}曲</td></tr>`).join('')}</tbody></table>`)}
+    ${section('共同制作作家 TOP3', rows ? `<ol class="lab-list">${rows}</ol>` : '<p>共同制作実績はありません。</p>')}
+    ${section(
+      '提供楽曲一覧',
+      `<div class="category-tabs creator-work-filters" aria-label="担当区分">${Object.entries(
+        listRoles,
+      )
+        .map(([key, label]) =>
+          btn(
+            label,
+            'work-role:' + key,
+            key === (current.workRole ?? 'all'),
+            'tab',
+          ),
+        )
+        .join('')}</div><div id="provided"></div>`,
+    )}`;
+  const drawWorks = () => {
+    const rows = filterCreatorWorks(creator.works, current.workRole ?? 'all');
+    $('#provided').innerHTML =
+      `<p>${rows.length}曲</p>${workList(rows, 'creator-work-list')}`;
+  };
+  drawWorks();
+  renderYearly(creator);
+  if (mobileGraph.matches) {
+    // Keep the current public site's collapsible sections on narrow screens.
+    $('#body')
+      .querySelectorAll('section')
+      .forEach((section, index) => {
+        const heading = section.querySelector('h2');
+        const disclosure = document.createElement('details');
+        disclosure.open = current.sections?.[index] ?? true;
+        const summary = document.createElement('summary');
+        summary.append(heading);
+        section.firstElementChild?.before(disclosure);
+        disclosure.append(summary);
+        const source =
+          section.id === 'detail-yearly' ? section.lastElementChild : section;
+        for (const node of [...source.childNodes])
+          if (node !== disclosure) disclosure.append(node);
+        disclosure.ontoggle = () => {
+          if (!section.isConnected) return;
+          (current.sections ??= {})[index] = disclosure.open;
+        };
+      });
+  }
+  const yearly = $('#detail-yearly');
+  if (!yearly) return;
+  const modes = [...yearly.querySelectorAll('.yearly-controls button')];
+  if (current.yearMode) modes[current.yearMode === 'graph' ? 1 : 0]?.click();
+  const roles = [...yearly.querySelectorAll('.yearly-role-tabs button')];
+  if (current.yearRole != null) roles[current.yearRole]?.click();
+  modes.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      current.yearMode = index ? 'graph' : 'table';
+    }),
+  );
+  roles.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      current.yearRole = index;
+    }),
+  );
+}
+
+function drawSong(id) {
+  const work = workIndex.get(id);
+  if (!work) {
+    $('#body').textContent = '指定された楽曲が見つかりません。';
+    return;
+  }
+  const versions = {
+    original: 'オリジナル',
+    new_vocal: '新歌唱',
+    re_recording: '再録',
+    cover: 'カバー',
+    other: 'その他',
+  };
+  $('#body').innerHTML = `<p>${esc(raw.artist.name)}</p>
+    <p>音源初出日：${esc(work.first_release_date ?? '確認中')}${work.date_incomplete && work.first_release_date ? '（一部音源の日付は未確認）' : ''}
+    · ${work.songs.length}音源 · ${new Set(work.songs.flatMap((song) => song.credits.map((credit) => credit.creator_id))).size}作家</p>
+    <h2>音源・バージョン</h2>
+    ${selectSongs(work.songs)
+      .map(
+        (song) => `<section class="recording"><h3>${esc(song.title)}</h3>
+      <p>${[song.version_name, versions[song.version_type]].filter(Boolean).map(esc).join(' · ')} · 発売日：${esc(song.release_date ?? '確認中')}</p>
+      <dl class="credit-list">${Object.entries(ALL_ROLE_LABELS)
+        .map(([role, label]) => {
+          const credits = creditsInRole(song.credits, role);
+          if (
+            !credits.length &&
+            !['lyrics', 'composition', 'arrangement'].includes(role)
+          )
+            return '';
+          return `<dt>${label}</dt><dd>${credits.map((credit) => creditLink(credit.creator_id, creditName(credit))).join('') || '未確認'}</dd>`;
+        })
+        .join('')}</dl></section>`,
+      )
+      .join('')}
+    <section><h2>収録商品</h2><p>モックでは収録商品情報は未接続です。</p></section>`;
+}
+
+function drawPair(pair) {
+  const data = current.pairData ?? { works, raw, artist };
+  const coverIds = new Set(data.raw.cover_scope.work_ids);
+  const [first, second] = [pair.first, pair.second];
+  const authorIds = [...new Set([first, second])];
+  const artistControl = $('#artist').cloneNode(true);
+  artistControl.id = 'pair-artist';
+  const recordings = collaborationRecordings(data.works, pair.works)
+    .map((work) => ({
+      ...work,
+      first_release_date: work.songs[0]?.release_date ?? null,
+    }))
+    .sort(compareWorkDates);
+  const patterns = roleBreakdown(recordings, authorIds);
+  const title = pair.direction
+    ? '共同制作曲数（作詞 × 作曲）'
+    : first === second
+      ? '同じ音源で作詞・作曲を両方担当した作品'
+      : '共同制作曲数（全担当区分）';
+  const authorLink = (id) =>
+    data.artist === artist
+      ? creditLink(id)
+      : `<a href="https://hellosongdb.com/creators/detail/?artist_id=${data.artist}&amp;creator_id=${id}">${esc(name(id))}</a>`;
+  $('#body').innerHTML = `<p>${authorIds.map(authorLink).join(' × ')}</p>
+    <label class="field">アーティスト${artistControl.outerHTML}</label>
+    <p>${title}：<strong id="pair-total">${recordings.length}曲</strong></p>
+    ${pair.fromList ? '<p>分析一覧で集計した楽曲を表示しています。</p>' : ''}
+    <section><div class="breakdown-header"><h2>共同制作の内訳</h2>${btn('ⓘ', 'help')}</div>
+      <ul class="lab-list" id="collaboration-breakdown">${
+        patterns
+          .map(
+            (pattern) => `<li class="pair-row"><span>${pattern.credits
+              .map(
+                (credit) =>
+                  `<span class="collaboration-credit-part">${ALL_ROLE_LABELS[credit.role]}：${esc(name(credit.creator_id))}</span>`,
+              )
+              .join(' × ')}</span>
+        <span class="lab-count">${pattern.count}曲</span></li>`,
+          )
+          .join('') || '<li>共同制作実績はありません。</li>'
+      }</ul>
+    </section>
+    <section><h2>共同制作楽曲一覧</h2><ul class="lab-list" id="collaboration-works">${
+      recordings
+        .map(
+          (work) => `<li data-work="${work.work_id}">
+      ${data.artist === artist ? workLink(work) : `<a href="https://hellosongdb.com/songs/detail/?artist_id=${data.artist}&amp;work_id=${work.work_id}">${esc(work.title)}</a>`}
+      ${metadata(work.first_release_date, coverIds.has(work.work_id))}
+      ${work.totalSongs > 1 ? `<small>${work.songs.length === work.totalSongs ? work.totalSongs + '音源' : '該当' + work.songs.length + '音源／全' + work.totalSongs + '音源'}</small>` : ''}
+      <div class="collaboration-role-lines">${groupRecordings(work.songs)
+        .map(
+          (group) => `<div class="collaboration-song-group">
+        ${work.totalSongs > 1 ? `<ul class="collaboration-song-names">${group.songs.map((song) => `<li>${esc(song.version_name && !song.title.includes(song.version_name) ? song.title + '（' + song.version_name + '）' : song.title)}</li>`).join('')}</ul>` : ''}
+        <p class="collaboration-credits">${Object.entries(ALL_ROLE_LABELS)
+          .map(([role, label]) => {
+            const credits = creditsInRole(group.credits, role);
+            return credits.length
+              ? `<span class="role-badge" data-role="${role}">${label}：${credits.map((credit) => esc(creditName(credit))).join('、')}</span>`
+              : '';
+          })
+          .join('')}</p></div>`,
+        )
+        .join('')}</div></li>`,
+        )
+        .join('') || '<li>共同制作実績はありません。</li>'
+    }</ul></section>`;
+  $('#pair-artist').value = data.artist;
+  const help = $('[data-action="help"]');
+  help.setAttribute('aria-label', '共同制作の内訳について');
+  help.setAttribute('aria-haspopup', 'dialog');
+  help.setAttribute('aria-controls', 'breakdown-dialog');
+}
+
+async function changePairArtist(next) {
+  const detail = current;
+  if (next === artist) {
+    delete detail.pairData;
+    drawPair(detail.pair);
+    return;
+  }
+  const control = $('#pair-artist');
+  control.disabled = true;
+  try {
+    const [ranking, catalog] = await Promise.all(
+      ['rankings', 'songs'].map(async (kind) => {
+        const response = await fetch(
+          `../../../../../site/data/${kind}/${next}.json`,
+        );
+        if (!response.ok) throw new Error(response.statusText);
+        return response.json();
+      }),
+    );
+    if (detail !== current || control !== $('#pair-artist')) return;
+    const { first, second } = detail.pair;
+    const entries = ranking.lyrics_composition_pairs.entries;
+    const evidence =
+      first === second
+        ? selfCollaboration(entries, catalog.works, first)
+        : (collaborationIndex(catalog.works).pairs.get(pairKey(first, second))
+            ?.works ?? []);
+    detail.pairData = {
+      raw: ranking,
+      works: catalog.works,
+      artist: next,
+      pair: { first, second, works: evidence },
+    };
+    drawPair(detail.pairData.pair);
+  } catch (error) {
+    if (detail !== current || control !== $('#pair-artist')) return;
+    control.disabled = false;
+    control.value = detail.pairData?.artist ?? artist;
+    console.error(error);
+  }
+}
+
+function comparisonYearly(data, ids) {
+  const series = ids.map((id) => {
+    const row = data.categories[cats[current.yearRole ?? 0]].entries.find(
+      (entry) => entry.creator_id === id,
+    );
+    const counts = new Map();
+    for (const work of row?.works ?? []) {
+      const year = Math.min(...work.song_ids.map((id) => dates.get(id)));
+      counts.set(year, (counts.get(year) ?? 0) + 1);
+    }
+    return counts;
+  });
+  const first = Math.min(...dates.values()),
+    last = Math.max(...dates.values());
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const max = Math.max(1, ...series.flatMap((counts) => [...counts.values()]));
+  const table =
+    (current.yearMode ?? (mobileGraph.matches ? 'graph' : 'table')) === 'table';
+  return `<div class="yearly-controls">${btn('表', 'year-mode:table', table)}${btn('グラフ', 'year-mode:graph', !table)}</div>
+    <div class="category-tabs yearly-role-tabs" aria-label="担当区分">${tabs(labels, 'year-role', current.yearRole ?? 0)}</div>
+    ${
+      table
+        ? `<div class="table-scroll"><table><thead><tr><th>年</th>${ids.map((id) => `<th>${esc(name(id))}</th>`).join('')}</tr></thead><tbody>
+      ${years.map((year) => `<tr><th scope="row">${year}年</th>${series.map((counts) => `<td>${counts.get(year) ?? 0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+        : `<div class="comparison-legend">${ids.map((id, i) => `<span class="${i ? 'second' : ''}">${esc(name(id))}</span>`).join('')}</div>
+      <div class="comparison-chart" style="--year-count:${years.length}">
+        ${years
+          .map(
+            (year) => `<div class="comparison-year"><span>${year}年</span>
+          <div class="comparison-bars">${series
+            .map((counts, i) => {
+              const count = counts.get(year) ?? 0;
+              const label = name(ids[i]) + ' ' + year + '年 ' + count + '曲';
+              return `<div class="comparison-bar ${i ? 'second' : ''}" style="--value:${count / max}" title="${esc(label)}" aria-label="${esc(label)}"><span>${count}</span></div>`;
+            })
+            .join('')}</div></div>`,
+          )
+          .join('')}
+      </div>`
+    }`;
+}
+
+let syncComparison;
+function drawComparison() {
+  const { ids, conditions } = current;
+  const data = periodRankings(
+    conditions.include_cover ? raw : rankingsWithoutCovers(raw),
+    works,
+    conditions,
+  );
+  const sets = ids.map(
+    (id) =>
+      data.categories.all.entries.find((row) => row.creator_id === id)?.works ??
+      [],
+  );
+  const has = (index, work) =>
+    sets[index].some((row) => row.work_id === work.work_id);
+  const groups = [
+    sets[0].filter((work) => !has(1, work)),
+    sets[0].filter((work) => has(1, work)),
+    sets[1].filter((work) => !has(0, work)),
+  ];
+  const groupNames = [name(ids[0]) + 'のみ', '共通', name(ids[1]) + 'のみ'];
+  const scope = conditions.include_cover
+    ? works
+    : withoutCoverWorks(works, raw.cover_scope);
+  const collaborators = ids.map(
+    (id) => analyzeCollaborators(scope, id).entries,
+  );
+  const common = collaborators[0].filter(
+    (row) =>
+      !ids.includes(row.creator_id) &&
+      collaborators[1].some((other) => other.creator_id === row.creator_id),
+  );
+  const together =
+    allCollaborations(scope).find(
+      (row) => ids.includes(row.first) && ids.includes(row.second),
+    )?.work_count ?? 0;
+  const details = [...$('#comparison').querySelectorAll('details')];
+  $('#comparison').innerHTML = `<section><h2>順位と提供曲数</h2>
+    <div class="table-scroll"><table><thead><tr><th>担当区分</th>${ids.map((id) => `<th>${creditLink(id)}</th>`).join('')}</tr></thead>
+    <tbody>${cats
+      .map(
+        (category, i) =>
+          `<tr><th scope="row">${labels[i]}</th>${ids
+            .map((id) => {
+              const row = data.categories[category].entries.find(
+                (entry) => entry.creator_id === id,
+              );
+              return `<td>${row ? row.rank + '位・' + row.work_count + '曲' : '―・0曲'}</td>`;
+            })
+            .join('')}</tr>`,
+      )
+      .join('')}</tbody></table></div></section>
+    <section><h2>年別提供楽曲数</h2>${comparisonYearly(data, ids)}</section>
+    <section><h2>共同制作作家の比較</h2><p>全期間の集計です。カバー条件を反映しています。</p>
+      ${collaborators
+        .map(
+          (rows, i) =>
+            `<h3>${esc(name(ids[i]))} TOP3</h3><ul class="lab-list">${
+              rows
+                .slice(0, 3)
+                .map(
+                  (row) =>
+                    `<li class="pair-row">${creditLink(row.creator_id)}<span class="lab-count">${row.work_count}曲</span></li>`,
+                )
+                .join('') || '<li>該当なし</li>'
+            }</ul>`,
+        )
+        .join('')}
+      <h3>共通の共同制作作家</h3><p>${common.map((row) => creditLink(row.creator_id)).join('、') || 'なし'}</p>
+      <p>${esc(name(ids[0]))} × ${esc(name(ids[1]))}の共同制作：${together}曲（同一音源）</p></section>
+    <section><h2>提供楽曲の比較</h2>
+      <p>すべての担当を対象に作品単位で集計。共通には、2作家が別々の音源を担当した作品も含みます。図の面積は件数に比例しません。</p>
+      <div class="venn">${groups.map((rows, i) => btn(groupNames[i] + ' ' + rows.length + '曲', 'group:' + i)).join('')}</div>
+      ${[1, 0, 2]
+        .map(
+          (
+            i,
+            index,
+          ) => `<details id="g${i}" ${details[index]?.open === false ? '' : 'open'}><summary>${esc(groupNames[i])} ${groups[i].length}曲</summary>
+        ${workList(groups[i])}</details>`,
+        )
+        .join('')}</section>`;
+}
+
+function detailTitle(detail) {
+  if (detail.type === 'compare') return detail.ids.map(name).join(' × ');
+  if (detail.type === 'pair')
+    return [...new Set([detail.pair.first, detail.pair.second])]
+      .map(name)
+      .join(' × ');
+  if (detail.type === 'song')
+    return workIndex.get(detail.id)?.title ?? '楽曲詳細';
+  return name(detail.id);
+}
+
+function drawDetail() {
+  $('#detail-title').textContent = detailTitle(current);
+  $('[data-action="back"]').hidden =
+    !stack.length && !document.body.classList.contains('single');
+  if (current.type === 'creator') drawCreator(current.id);
+  if (current.type === 'song') drawSong(current.id);
+  if (current.type === 'pair') drawPair(current.pairData?.pair ?? current.pair);
+  if (current.type === 'compare') {
+    $('#body').innerHTML = `<div id="comparefilters">
+      <div id="compare-period" class="period-field" aria-label="比較の集計期間"></div>
+      ${check('ccover', 'カバー曲を含める')}</div><div id="comparison"></div>`;
+    $('#ccover').checked = current.conditions.include_cover;
+    syncComparison = mountPeriod($('#compare-period'), {
+      state: () => current.conditions,
+      update: (patch) => Object.assign(current.conditions, patch),
+      render: () => {
+        syncComparison(works, raw.cover_scope);
+        drawComparison();
+      },
+    });
+    syncComparison(works, raw.cover_scope);
+    drawComparison();
+  }
+}
+
+function updateLayout() {
+  const body = document.body;
+  const available =
+    $('.workspace').clientWidth -
+    (desktop.matches
+      ? $('#filters').getBoundingClientRect().width ||
+        parseFloat(getComputedStyle(body).getPropertyValue('--mock-filters'))
+      : 0);
+  const single = !desktop.matches || available < 638;
+  body.classList.toggle('single', single);
+  body.classList.toggle('open', Boolean(current));
+  $('#detail').hidden = !current;
+  $('#divider').hidden = !current || single;
+  if (!single)
+    resizeDetail(
+      parseFloat(body.style.getPropertyValue('--detail')) || available * 0.48,
+    );
+  $('[data-action="back"]').hidden = !stack.length && !single;
+}
+
+function resizeDetail(width) {
+  const available =
+    $('.workspace').clientWidth -
+    $('#filters').getBoundingClientRect().width -
+    8;
+  const min = 340,
+    max = available - 290;
+  if (max < min) return;
+  const value = Math.max(min, Math.min(width, max));
+  document.body.style.setProperty('--detail', value + 'px');
+  const divider = $('#divider');
+  divider.setAttribute('aria-valuemin', min);
+  divider.setAttribute('aria-valuemax', max);
+  divider.setAttribute('aria-valuenow', Math.round(value));
+}
+
+function openDetail(detail, { nested = false, focus = true } = {}) {
+  if (nested && current) {
+    stack.push({
+      detail: current,
+      scroll: $('#detail').scrollTop,
+      windowScroll: window.scrollY,
+      focus: document.activeElement?.dataset.action,
+    });
+  } else {
+    if (!current || !document.body.classList.contains('single')) {
+      listScroll = $('#main').scrollTop;
+      documentScroll = window.scrollY;
+    }
+    stack = [];
+  }
+  current = detail;
+  updateLayout();
+  drawDetail();
+  $('#detail').scrollTop = 0;
+  if (document.body.classList.contains('single')) window.scrollTo(0, 0);
+  if (focus) $('#detail-title').focus({ preventScroll: true });
+}
+
+function closeDetail({ focus = false } = {}) {
+  if (current && !document.body.classList.contains('single'))
+    listScroll = $('#main').scrollTop;
+  current = null;
+  stack = [];
+  selected = [];
+  updateLayout();
+  if (raw) renderSource({ syncControls: true });
+  $('#main').scrollTop = listScroll;
+  if (!desktop.matches) window.scrollTo(0, documentScroll);
+  if (focus) $('#main').focus({ preventScroll: true });
+}
+
+function back() {
+  const previous = stack.pop();
+  if (!previous) return closeDetail({ focus: true });
+  current = previous.detail;
+  updateLayout();
+  drawDetail();
+  $('#detail').scrollTop = previous.scroll;
+  if (!desktop.matches) window.scrollTo(0, previous.windowScroll);
+  const trigger =
+    previous.focus &&
+    $('#detail').querySelector(`[data-action="${CSS.escape(previous.focus)}"]`);
+  (trigger || $('#detail-title')).focus({ preventScroll: true });
+}
+
+function syncChecks() {
+  document.querySelectorAll('[data-pick]').forEach((input) => {
+    input.checked = selected.includes(input.dataset.pick);
+  });
+}
+
+function selectCreator(id, checked) {
+  const comparison =
+    current?.type === 'compare'
+      ? current
+      : stack.find((entry) => entry.detail.type === 'compare')?.detail;
+  const conditions = comparison?.conditions ?? defaultComparison();
+  if (!checked) selected = selected.filter((item) => item !== id);
+  else selected = selected.length === 2 ? [selected[0], id] : [...selected, id];
+  if (!selected.length) {
+    if (current && !document.body.classList.contains('single'))
+      listScroll = $('#main').scrollTop;
+    current = null;
+    stack = [];
+    updateLayout();
+    $('#main').scrollTop = listScroll;
+  } else {
+    const detail =
+      selected.length === 1
+        ? { type: 'creator', id: selected[0] }
+        : { type: 'compare', ids: [...selected], conditions };
+    openDetail(detail, { focus: document.body.classList.contains('single') });
+  }
+  syncChecks();
+}
+
+function conditionsChanged() {
+  renderSource({ syncControls: true });
+  if (
+    current?.type !== 'pair' ||
+    !current.pair.fromList ||
+    page !== 'analysis' ||
+    tab === 2
+  )
+    return;
+  const { first, second } = current.pair;
+  const next = pairRows.find(
+    (row) => row.first === first && row.second === second,
+  );
+  if (!next) closeDetail();
+  else {
+    current.pair = next;
+    delete current.pairData;
+    drawDetail();
+  }
+}
+
+function navigate(nextPage, nextTab) {
+  page = nextPage;
+  tab = nextTab;
+  pending = [];
+  picking = false;
+  closeDetail();
+  listScroll = documentScroll = 0;
+  $('#main').scrollTop = 0;
+  if (!desktop.matches) window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', (event) => {
+  const element = event.target.closest('[data-action]');
+  if (
+    !element ||
+    !raw ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  event.preventDefault();
+  const [command, value] = element.dataset.action.split(':');
+  const nested = Boolean(element.closest('#detail'));
+  switch (command) {
+    case 'nav':
+      navigate(value, 0);
+      break;
+    case 'tab':
+      navigate(page, Number(value));
+      break;
+    case 'role':
+      role = Number(value);
+      renderSource({ keepFocus: `[data-action="role:${value}"]` });
+      break;
+    case 'sort':
+      sort = value;
+      renderSource({ keepFocus: `[data-action="sort:${value}"]` });
+      break;
+    case 'mode':
+      directed = value === 'directed';
+      conditionsChanged();
+      break;
+    case 'clear-picker':
+      target = undefined;
+      lyricist = composer = false;
+      conditionsChanged();
+      break;
+    case 'choose':
+    case 'from':
+      if (value && desktop.matches) {
+        navigate('analysis', 2);
+        pending = [value];
+        renderSource();
+        break;
+      }
+      pending = value ? [value] : [];
+      picking = !inComparisonPicker();
+      closeDetail();
+      break;
+    case 'cancel':
+      pending = [];
+      picking = false;
+      renderSource();
+      break;
+    case 'start': {
+      if (pending.length !== 2) break;
+      const ids = [...pending];
+      pending = [];
+      picking = false;
+      if (sourceHasChecks()) selected = ids;
+      renderSource();
+      openDetail({ type: 'compare', ids, conditions: defaultComparison() });
+      break;
+    }
+    case 'creator':
+    case 'song':
+    case 'pair': {
+      if (!nested) {
+        selected = [];
+        syncChecks();
+      }
+      openDetail(
+        {
+          type: command,
+          id: value,
+          pair: command === 'pair' ? pairRows[Number(value)] : null,
+        },
+        { nested },
+      );
+      break;
+    }
+    case 'collaborator': {
+      const first = current.id;
+      const row = analyzeCollaborators(works, first).entries.find(
+        (row) => row.creator_id === value,
+      );
+      openDetail(
+        { type: 'pair', pair: { ...row, first, second: value } },
+        { nested: true },
+      );
+      break;
+    }
+    case 'work-role':
+      current.workRole = value;
+      drawCreator(current.id);
+      $(`[data-action="work-role:${value}"]`).focus({ preventScroll: true });
+      break;
+    case 'year-mode':
+    case 'year-role':
+      if (command === 'year-mode') current.yearMode = value;
+      else current.yearRole = Number(value);
+      drawComparison();
+      $(`[data-action="${element.dataset.action}"]`)?.focus({
+        preventScroll: true,
+      });
+      break;
+    case 'group': {
+      const group = $('#g' + value);
+      group.open = true;
+      group.scrollIntoView({ block: 'start' });
+      group.querySelector('summary').focus({ preventScroll: true });
+      break;
+    }
+    case 'help':
+      $('#breakdown-dialog').showModal();
+      break;
+    case 'close':
+      closeDetail({ focus: true });
+      break;
+    case 'back':
+      back();
+      break;
+  }
+});
+
+document.addEventListener('change', (event) => {
+  const input = event.target;
+  if (input.dataset.pick) selectCreator(input.dataset.pick, input.checked);
+  if (input.dataset.pending) {
+    const id = input.dataset.pending;
+    if (!input.checked) pending = pending.filter((item) => item !== id);
+    else if (pending.length < 2) pending.push(id);
+    renderSource({ keepFocus: `[data-pending="${id}"]` });
+  }
+  if (input.id === 'artist') load(input.value);
+  if (input.id === 'pair-artist') changePairArtist(input.value);
+  if (input.id === 'cover') {
+    listState().include_cover = input.checked;
+    conditionsChanged();
+  }
+  if (input.id === 'ccover') {
+    current.conditions.include_cover = input.checked;
+    syncComparison(works, raw.cover_scope);
+    drawComparison();
+  }
+  if (input.id === 'include-self') {
+    includeSelf = input.checked;
+    conditionsChanged();
+  }
+  if (input.id === 'pair-lyrics') {
+    lyricist = input.checked;
+    conditionsChanged();
+  }
+  if (input.id === 'pair-composition') {
+    composer = input.checked;
+    conditionsChanged();
+  }
+});
+
+$('#query').addEventListener('input', (event) => {
+  query[tab] = event.target.value;
+  renderSource();
+});
+
+$('#menu').onclick = () => {
+  const collapsed = document.body.classList.toggle('collapsed');
+  $('#menu').setAttribute('aria-expanded', String(!collapsed));
+  $('#menu').setAttribute(
+    'aria-label',
+    collapsed ? 'メニューを展開する' : 'メニューを折りたたむ',
+  );
+  $('#menu').textContent = collapsed ? '›' : '‹';
+  updateLayout();
+};
+document
+  .querySelectorAll('.desktop a')
+  .forEach((anchor) =>
+    anchor.setAttribute('aria-label', anchor.textContent.trim()),
+  );
+const divider = $('#divider');
+divider.onpointerdown = (event) => divider.setPointerCapture(event.pointerId);
+divider.onpointermove = (event) => {
+  if (divider.hasPointerCapture(event.pointerId))
+    resizeDetail(innerWidth - event.clientX - 4);
+};
+divider.onkeydown = (event) => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const width = $('#detail').clientWidth;
+  resizeDetail(
+    event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? Infinity
+        : width + (event.key === 'ArrowLeft' ? 20 : -20),
+  );
+};
+window.addEventListener('resize', updateLayout);
+desktop.addEventListener('change', () => {
+  updateLayout();
+  if (raw) renderSource();
+});
+await load(artist);
