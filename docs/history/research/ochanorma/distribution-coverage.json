@@ -1,0 +1,294 @@
+{
+  "checked_at": "2026-12-11T14:34:39.960709+00:00",
+  "period": "2019-01-01 to 2026-12-11",
+  "method": "official News component public versioned yearly feeds; inspect all titles across all groups plus artist634 and name/formation filters; relevant notices checked in detail; baseline14 official release details reused, FN-002 not rerun",
+  "feeds": [
+    {
+      "year": 2019,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2019_news_list.json",
+      "all_items": 450,
+      "artist_or_formation_items": 0
+    },
+    {
+      "year": 2020,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2020_news_list.json",
+      "all_items": 421,
+      "artist_or_formation_items": 0
+    },
+    {
+      "year": 2021,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2021_news_list.json",
+      "all_items": 526,
+      "artist_or_formation_items": 18
+    },
+    {
+      "year": 2022,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2022_news_list.json",
+      "all_items": 654,
+      "artist_or_formation_items": 232
+    },
+    {
+      "year": 2023,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2023_news_list.json",
+      "all_items": 497,
+      "artist_or_formation_items": 167
+    },
+    {
+      "year": 2024,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2024_news_list.json",
+      "all_items": 426,
+      "artist_or_formation_items": 89
+    },
+    {
+      "year": 2025,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2025_news_list.json",
+      "all_items": 429,
+      "artist_or_formation_items": 83
+    },
+    {
+      "year": 2026,
+      "url": "https://helloproject.com/json/2612112320-aB70ML0chTi4E4jS/2026_news_list.json",
+      "all_items": 675,
+      "artist_or_formation_items": 135
+    }
+  ],
+  "reviewed_notices": [
+    {
+      "id": 13360,
+      "date": "2021-07-06",
+      "title": "ハロー！プロジェクト 新グループ加入メンバー決定のお知らせ",
+      "url": "https://helloproject.com/news/13360/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 13351,
+      "date": "2021-06-30",
+      "title": "​Juice=Juice、つばきファクトリー新メンバー、ハロー！プロジェクト新グループ加入メンバー発表に関するお知らせ",
+      "url": "https://helloproject.com/news/13351/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 12923,
+      "date": "2021-03-07",
+      "title": "ハロー！プロジェクト 新グループ結成のお知らせ",
+      "url": "https://helloproject.com/news/12923/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 15404,
+      "date": "2022-11-30",
+      "title": "11/30 OCHA NORMA「運命 CHACHACHACHA～N/ウチらの地元は地球じゃん！」配信スタート！",
+      "url": "https://helloproject.com/news/15404/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 15368,
+      "date": "2022-11-25",
+      "title": "OCHA NORMA 2ndシングル音楽配信特典 「mora限定\"オチャノーラル\"ボイス2」のお知らせ",
+      "url": "https://helloproject.com/news/15368/",
+      "disposition": "non_song_bonus_voice"
+    },
+    {
+      "id": 14834,
+      "date": "2022-07-13",
+      "title": "7/13OCHA NORMA「恋のクラウチングスタート/お祭りデビューだぜ！(Special Edition)」配信スタート！",
+      "url": "https://helloproject.com/news/14834/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 14815,
+      "date": "2022-07-08",
+      "title": "OCHA NORMA『恋のクラウチングスタート/お祭りデビューだぜ！』音楽配信サイト・ドワンゴジェイピー購入特典のお知らせ\r\n",
+      "url": "https://helloproject.com/news/14815/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 14814,
+      "date": "2022-07-08",
+      "title": "OCHA NORMA メジャーデビューシングル音楽配信特典「mora限定\"オチャノーラル\"ボイス」のお知らせ",
+      "url": "https://helloproject.com/news/14814/",
+      "disposition": "non_song_bonus_voice"
+    },
+    {
+      "id": 14702,
+      "date": "2022-06-12",
+      "title": "HELLO KITTY「Hello! 生まれた意味がきっとある/ザ☆ピ～ス！」6/12(日)配信スタート！",
+      "url": "https://helloproject.com/news/14702/",
+      "disposition": "separate_process"
+    },
+    {
+      "id": 14617,
+      "date": "2022-05-30",
+      "title": "【更新】「Juice=Juice CONCERT TOUR 〜terzo〜 FINAL 稲場愛香卒業スペシャル」入場時間のご案内",
+      "url": "https://helloproject.com/news/14617/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 14532,
+      "date": "2022-05-13",
+      "title": "「Juice=Juice CONCERT TOUR 〜terzo〜 FINAL 稲場愛香卒業スペシャル」オープニングアクトのお知らせ",
+      "url": "https://helloproject.com/news/14532/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 14042,
+      "date": "2022-01-07",
+      "title": "OCHA NORMA「ラーメン大好き小泉さんの唄」1/8(土)配信スタート！",
+      "url": "https://helloproject.com/news/14042/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 16249,
+      "date": "2023-07-26",
+      "title": "7/26OCHA NORMA「ちょっと情緒不安定？…夏/オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～/シェケナーレ/ヨリドリ ME DREAM(Special Edition)」配信スタート！",
+      "url": "https://helloproject.com/news/16249/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 18280,
+      "date": "2024-12-19",
+      "title": "OCHA NORMA石栗奏美 活動制限のお知らせ",
+      "url": "https://helloproject.com/news/18280/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 18217,
+      "date": "2024-12-04",
+      "title": "OCHA NORMA田代すみれ 活動休止に関するお知らせ",
+      "url": "https://helloproject.com/news/18217/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 17974,
+      "date": "2024-09-30",
+      "title": "OCHA NORMA田代すみれ 活動休止のお知らせ",
+      "url": "https://helloproject.com/news/17974/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 17876,
+      "date": "2024-09-11",
+      "title": "9/11 OCHA NORMA｢ちはやぶる/友達天体図(Special Edition)｣配信スタート！",
+      "url": "https://helloproject.com/news/17876/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 17838,
+      "date": "2024-09-05",
+      "title": "OCHA NORMA田代すみれ 活動休止のお知らせ",
+      "url": "https://helloproject.com/news/17838/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 17553,
+      "date": "2024-06-16",
+      "title": "​ハロー！プロジェクト 新グループ 加入メンバーおよびグループ名決定のお知らせ",
+      "url": "https://helloproject.com/news/17553/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 16880,
+      "date": "2024-01-10",
+      "title": "1/10 OCHA NORMA「CHAnnel #1」配信スタート！",
+      "url": "https://helloproject.com/news/16880/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 19352,
+      "date": "2025-08-27",
+      "title": "OCHA NORMA「女の愛想は武器じゃない/学校では教えてくれないこと(Special Edition)」配信スタート！",
+      "url": "https://helloproject.com/news/19352/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 19296,
+      "date": "2025-08-18",
+      "title": "1970年8月23日に大阪万博会場で発表された楽曲「戦争を知らない子供たち」を西日本出身のハロー！プロジェクトメンバーがカバー！！楽曲配信も決定！",
+      "url": "https://helloproject.com/news/19296/",
+      "disposition": "separate_process"
+    },
+    {
+      "id": 19142,
+      "date": "2025-07-11",
+      "title": "TVアニメ\"学校では教えてくれない大切なこと\"OCHA NORMA歌唱の主題歌がサブスク配信決定！ ",
+      "url": "https://helloproject.com/news/19142/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 18643,
+      "date": "2025-03-21",
+      "title": "OCHA NORMA石栗奏美 卒業に関するお知らせ",
+      "url": "https://helloproject.com/news/18643/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 18596,
+      "date": "2025-03-11",
+      "title": "OCHA NORMA田代すみれの卒業に関するお知らせ",
+      "url": "https://helloproject.com/news/18596/",
+      "disposition": "affiliation_context"
+    },
+    {
+      "id": 18451,
+      "date": "2025-02-06",
+      "title": "GOODM!X PREMIUM「ワタシ・プレミアム」2月14日配信リリース決定！",
+      "url": "https://helloproject.com/news/18451/",
+      "disposition": "separate_process"
+    },
+    {
+      "id": 18415,
+      "date": "2025-01-30",
+      "title": "オデッセー出版から既刊のハロー！プロジェクト写真集、フォトブックを電子書籍サイトにて配信決定！",
+      "url": "https://helloproject.com/news/18415/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 20625,
+      "date": "2026-06-20",
+      "title": "OCHA NORMA 6thシングル『ダントツで愛して/また、あなたに恋焦がれているんだ』より「また、あなたに恋焦がれているんだ」の楽曲先行配信が決定！",
+      "url": "https://helloproject.com/news/20625/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 20538,
+      "date": "2026-06-03",
+      "title": "OCHA NORMA 6thシングル『ダントツで愛して/また、あなたに恋焦がれているんだ』より「ダントツで愛して」の楽曲先行配信が決定！",
+      "url": "https://helloproject.com/news/20538/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 20453,
+      "date": "2026-05-15",
+      "title": "OCHA NORMA「ライアーライナー」5/16 (土)より楽曲配信スタート！",
+      "url": "https://helloproject.com/news/20453/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 20218,
+      "date": "2026-03-18",
+      "title": "YouTubeオリジナル番組「ハロ！ステ」「M-line Music」配信日変更のお知らせ",
+      "url": "https://helloproject.com/news/20218/",
+      "disposition": "existing_plan"
+    },
+    {
+      "id": 20163,
+      "date": "2026-03-10",
+      "title": "​DECA！BEAT「ワッチャ☆フューチャー」3月11日配信リリース決定！",
+      "url": "https://helloproject.com/news/20163/",
+      "disposition": "separate_process"
+    },
+    {
+      "id": 20055,
+      "date": "2026-02-09",
+      "title": "ハロー！プロジェクト サブスク超解禁！ 2月13日より全楽曲配信開始！",
+      "url": "https://helloproject.com/news/20055/",
+      "disposition": "redistribution_existing_catalog"
+    }
+  ],
+  "new_song_candidates": 0,
+  "limitations": [
+    "official feed may omit deleted/unindexed news; 2021-12-12 naming notice not present in current feed; historical profile and contemporary official blogs used",
+    "audio material outside official news/release metadata and complete official recording-session videos not exhaustively searched",
+    "bonus spoken voice and video streams are not new song candidates"
+  ]
+}

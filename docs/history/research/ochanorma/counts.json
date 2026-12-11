@@ -44,8 +44,7 @@
     },
     "video_songs": {},
     "release_tracks": {
-      "new": 209,
-      "hold": 3
+      "new": 212
     },
     "song_creators": {
       "new": 119
@@ -69,7 +68,7 @@
       "new": 46
     },
     "member_affiliations": {
-      "hold": 10
+      "new": 10
     },
     "songs": {
       "new": 37
@@ -111,5 +110,45 @@
     "member_affiliations": 10,
     "song_artists": 37,
     "song_performers": 10
+  },
+  "phase2_baseline_registration": {
+    "song_artists": {
+      "new": 37
+    },
+    "video_songs": {},
+    "release_tracks": {
+      "new": 209,
+      "hold": 3
+    },
+    "song_creators": {
+      "new": 119
+    },
+    "song_performers": {
+      "new": 10
+    },
+    "video_song_performers": {},
+    "artists": {
+      "new": 1
+    },
+    "creators": {
+      "new": 10,
+      "reuse": 22
+    },
+    "videos": {},
+    "members": {
+      "new": 10
+    },
+    "releases": {
+      "new": 46
+    },
+    "member_affiliations": {
+      "hold": 10
+    },
+    "songs": {
+      "new": 37
+    },
+    "works": {
+      "new": 35
+    }
   }
 }

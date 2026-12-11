@@ -1,0 +1,380 @@
+{
+  "checked_at": "2026-12-11T14:34:39.960709+00:00",
+  "rows": [
+    {
+      "member_key": "ocha:member:d3aa5575a9c6",
+      "name": "斉藤円香",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/madoka_saito/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/madoka_saito/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:3af82600c228",
+      "name": "広本瑠璃",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/ruli_hiromoto/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/ruli_hiromoto/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:08d3382e2d6f",
+      "name": "窪田七海",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/nanami_kubota/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/nanami_kubota/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:f12fbccb758a",
+      "name": "石栗奏美",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/roko_tsutsui/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        },
+        {
+          "date": "2025-03-21",
+          "event": "卒業・退社告知、将来の効力日指定なし",
+          "url": "https://helloproject.com/news/18643/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "2025-03-21",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当時の公式ブログで同じ結成時メンバーを確認、卒業告知で当日終了を確認。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/roko_tsutsui/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/",
+        "https://helloproject.com/news/18643/",
+        "https://ameblo.jp/ocha-norma/entry-12718079369.html"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:0a81f78ec3e9",
+      "name": "中山夏月姫",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/natsume_nakayama/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/natsume_nakayama/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:0656eb81a5c5",
+      "name": "西﨑美空",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/miku_nishizaki/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/miku_nishizaki/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:d31e4c24547c",
+      "name": "米村姫良々",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/kirara_yonemura/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/kirara_yonemura/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:7d7932cbba7e",
+      "name": "田代すみれ",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/roko_tsutsui/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        },
+        {
+          "date": "2025-03-11",
+          "event": "卒業・退社告知、将来の効力日指定なし",
+          "url": "https://helloproject.com/news/18596/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "2025-03-11",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当時の公式ブログで同じ結成時メンバーを確認、卒業告知で当日終了を確認。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/roko_tsutsui/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/",
+        "https://helloproject.com/news/18596/",
+        "https://ameblo.jp/ocha-norma/entry-12718081670.html"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:3c68d648f482",
+      "name": "北原もも",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/momo_kitahara/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/momo_kitahara/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    },
+    {
+      "member_key": "ocha:member:7b3623f169ea",
+      "name": "筒井澪心",
+      "events": [
+        {
+          "date": "2021-03-07",
+          "event": "将来の新グループへの参加発表、結成は年内予定",
+          "url": "https://helloproject.com/news/12923/"
+        },
+        {
+          "date": "2021-07-06",
+          "event": "新グループ増員発表・当面8人、研修生ユニットとして活動",
+          "url": "https://helloproject.com/news/13360/"
+        },
+        {
+          "date": "2021-12-12",
+          "event": "OCHA NORMA結成・同名グループ所属開始",
+          "url": "https://helloproject.com/ochanorma/roko_tsutsui/"
+        },
+        {
+          "date": "2022-07-13",
+          "event": "メジャーデビュー、所属開始には採用しない",
+          "url": "https://helloproject.com/ochanorma/release/6720/"
+        }
+      ],
+      "adopted_start": "2021-12-12",
+      "adopted_end": "",
+      "status": "confirmed",
+      "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/roko_tsutsui/",
+        "https://helloproject.com/news/12923/",
+        "https://helloproject.com/news/13360/"
+      ],
+      "remaining_questions": "初期の研修生ユニット期間はOCHA NORMA所属として遡及しない。録音時期・歌唱参加の確定とは別。"
+    }
+  ],
+  "policy": "explicit historical profile dates + contemporary official announcements/blog; no membership inference from current presence"
+}

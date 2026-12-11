@@ -1,6 +1,6 @@
 {
   "format": "research registration plan, not canonical / FN-003 / FN-004 input",
-  "status": "rebuilt_with_limitations",
+  "status": "phase23_checkpoint1_performers_pending",
   "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "tables": {
     "song_artists": [
@@ -4908,10 +4908,10 @@
       },
       {
         "key": "ocha:track:6c542bbb2160",
-        "state": "hold",
+        "state": "new",
         "fields": {
           "disc_number": 1,
-          "track_number": null,
+          "track_number": 1,
           "track_title": "学校では教えてくれないこと"
         },
         "references": {
@@ -4919,17 +4919,19 @@
           "song": "ocha:song:90b3c15960af"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/news/19142/"
+          "https://helloproject.com/ochanorma/news/19142/",
+          "https://music.apple.com/jp/album/1824389206",
+          "https://nex-tone.link/A00197548"
         ],
-        "reason": "配信事実・音源関係は確定。公式告知に商品内番号なし、推測で付番しない。",
+        "reason": "公式配信告知→NexTone→Apple Musicの商品を同定。ストア公開トラック番号を確認。Song同一性・初出日は公式告知を維持。ストアの日付差だけで別音源としない。",
         "candidate_ids": []
       },
       {
         "key": "ocha:track:c5335b5311ba",
-        "state": "hold",
+        "state": "new",
         "fields": {
           "disc_number": 1,
-          "track_number": null,
+          "track_number": 2,
           "track_title": "学校では教えてくれないこと(アニメサイズ)"
         },
         "references": {
@@ -4937,17 +4939,19 @@
           "song": "ocha:song:0dcc2a22b102"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/news/19142/"
+          "https://helloproject.com/ochanorma/news/19142/",
+          "https://music.apple.com/jp/album/1824389206",
+          "https://nex-tone.link/A00197548"
         ],
-        "reason": "配信事実・音源関係は確定。公式告知に商品内番号なし、推測で付番しない。",
+        "reason": "公式配信告知→NexTone→Apple Musicの商品を同定。ストア公開トラック番号を確認。Song同一性・初出日は公式告知を維持。ストアの日付差だけで別音源としない。",
         "candidate_ids": []
       },
       {
         "key": "ocha:track:4aee975144c2",
-        "state": "hold",
+        "state": "new",
         "fields": {
           "disc_number": 1,
-          "track_number": null,
+          "track_number": 1,
           "track_title": "ライアーライナー"
         },
         "references": {
@@ -4955,9 +4959,11 @@
           "song": "ocha:song:98824414c19d"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/news/20453/"
+          "https://helloproject.com/ochanorma/news/20453/",
+          "https://music.apple.com/jp/album/1896413500",
+          "https://nex-tone.link/A00218550"
         ],
-        "reason": "配信事実・音源関係は確定。公式告知に商品内番号なし、推測で付番しない。",
+        "reason": "公式配信告知→NexTone→Apple Musicの商品を同定。ストア公開トラック番号を確認。Song同一性・初出日は公式告知を維持。ストアの日付差だけで別音源としない。",
         "candidate_ids": []
       }
     ],
@@ -7642,14 +7648,15 @@
         "fields": {
           "name": "OCHA NORMA",
           "type": "group",
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "開始日は歴史的根拠確認待ち"
+          "notes": "公式プロフィールにOCHA NORMA結成日を明示。前身研修生ユニットとは区別。"
         },
         "references": {},
         "source_urls": [
           "https://helloproject.com/ochanorma/profile/",
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/release/7113/",
+          "https://helloproject.com/ochanorma/roko_tsutsui/"
         ],
         "reason": "公式名義。既存4artistに同主体なし。",
         "candidate_ids": []
@@ -9360,182 +9367,206 @@
     "member_affiliations": [
       {
         "key": "ocha:affiliation:c828ca72d00a",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:d3aa5575a9c6",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/madoka_saito/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:eb0a3e411d67",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:3af82600c228",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/ruli_hiromoto/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:22619a87c1e1",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:08d3382e2d6f",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/nanami_kubota/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:316b579b6d36",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
-          "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "start_date": "2021-12-12",
+          "end_date": "2025-03-21",
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:f12fbccb758a",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/roko_tsutsui/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/",
+          "https://helloproject.com/news/18643/",
+          "https://ameblo.jp/ocha-norma/entry-12718079369.html"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当時の公式ブログで同じ結成時メンバーを確認、卒業告知で当日終了を確認。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:52f5f603f3ca",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:0a81f78ec3e9",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/natsume_nakayama/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:5bbcd3ac5746",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:0656eb81a5c5",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/miku_nishizaki/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:db2dec636f92",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:d31e4c24547c",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/kirara_yonemura/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:23a87a5642c0",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
-          "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "start_date": "2021-12-12",
+          "end_date": "2025-03-11",
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:7d7932cbba7e",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/roko_tsutsui/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/",
+          "https://helloproject.com/news/18596/",
+          "https://ameblo.jp/ocha-norma/entry-12718081670.html"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当時の公式ブログで同じ結成時メンバーを確認、卒業告知で当日終了を確認。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:17ebca69ffe6",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:3c68d648f482",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/momo_kitahara/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       },
       {
         "key": "ocha:affiliation:90895574e579",
-        "state": "hold",
+        "state": "new",
         "fields": {
-          "start_date": "",
+          "start_date": "2021-12-12",
           "end_date": "",
-          "notes": "OCHA-04/05: 開始・終了の過去資料をPhase 2.3で確認。研修生加入日等から補完しない。"
+          "notes": "OCHA NORMA結成時の所属開始。研修生・前身ユニットの加入日ではない。活動休止は終了としない。"
         },
         "references": {
           "member": "ocha:member:7b3623f169ea",
           "artist": "ocha:artist:a3ca824b9ae0"
         },
         "source_urls": [
-          "https://helloproject.com/ochanorma/release/7113/"
+          "https://helloproject.com/ochanorma/roko_tsutsui/",
+          "https://helloproject.com/news/12923/",
+          "https://helloproject.com/news/13360/"
         ],
-        "reason": "グループ企画音源への参加は確認。所属開始日の必須根拠が未確定。",
+        "reason": "公式プロフィールは歴史的出来事として2021-12-12をOCHA NORMA結成日と明記。2021-03-07/07-06告知の前身新グループ参加とは区別。当該本人の歴史的加入日明記を確認。終了告知なしを不参加証明には用いず、継続中として終了空欄。",
         "candidate_ids": []
       }
     ],
@@ -12459,9 +12490,7 @@
     }
   ],
   "deferred_fields": [
-    "New formal IDs and canonical created_at/updated_at are assigned only at Phase 3; no reservation",
-    "10 affiliation start dates unresolved",
-    "3 digital track positions unresolved; rows hold",
-    "digital storefront independent product boundaries may need reconfirmation"
+    "正式IDと正本登録日時はPhase 3で設定",
+    "34 Songの個人参加根拠未確認。楽曲登録は保留しない"
   ]
 }

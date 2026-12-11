@@ -9,7 +9,7 @@
   "command": "NODE_USE_ENV_PROXY=1 npm run collect:candidates -- --artist ochanorma",
   "node": "v24.19.0",
   "npm": "11.9.0",
-  "status": "phase2_rebuilt_with_limitations",
+  "status": "phase23_checkpoint1_performers_pending",
   "specifications": [
     {
       "path": "AGENTS.md",
@@ -115,5 +115,15 @@
     "T": 0,
     "V": 0,
     "W": 109
-  }
+  },
+  "phase23_started_at": "2026-12-11T14:34:39.960709+00:00",
+  "phase23_source_commit": "25ef2e9fd321a4452e780d24901d219873b868fa",
+  "phase23_restore": {
+    "hashes": 11,
+    "json_jsonl_csv_reload": true,
+    "unique_keys": 549,
+    "candidate_decisions": 186,
+    "from_github_new_clone": true
+  },
+  "phase23_fn002_rerun": false
 }

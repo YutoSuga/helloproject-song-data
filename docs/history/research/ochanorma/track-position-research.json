@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-12-11T14:34:39.960709+00:00",
+  "rows": [
+    {
+      "key": "ocha:track:6c542bbb2160",
+      "release_key": "ocha:release:cca18a6f703f",
+      "song_key": "ocha:song:90b3c15960af",
+      "title": "学校では教えてくれないこと",
+      "disc": 1,
+      "track": 1,
+      "previous_reason": "公式告知に商品内トラック番号なし",
+      "new_evidence": "公式リンク先AppleのtrackNumber: 1",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/19142/",
+        "https://music.apple.com/jp/album/1824389206",
+        "https://nex-tone.link/A00197548"
+      ],
+      "status": "resolved"
+    },
+    {
+      "key": "ocha:track:c5335b5311ba",
+      "release_key": "ocha:release:cca18a6f703f",
+      "song_key": "ocha:song:0dcc2a22b102",
+      "title": "学校では教えてくれないこと(アニメサイズ)",
+      "disc": 1,
+      "track": 2,
+      "previous_reason": "公式告知に商品内トラック番号なし",
+      "new_evidence": "公式リンク先AppleのtrackNumber: 2",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/19142/",
+        "https://music.apple.com/jp/album/1824389206",
+        "https://nex-tone.link/A00197548"
+      ],
+      "status": "resolved"
+    },
+    {
+      "key": "ocha:track:4aee975144c2",
+      "release_key": "ocha:release:343d3819dd1d",
+      "song_key": "ocha:song:98824414c19d",
+      "title": "ライアーライナー",
+      "disc": 1,
+      "track": 1,
+      "previous_reason": "公式告知に商品内トラック番号なし",
+      "new_evidence": "公式リンク先AppleのtrackNumber: 1",
+      "source_urls": [
+        "https://helloproject.com/ochanorma/news/20453/",
+        "https://music.apple.com/jp/album/1896413500",
+        "https://nex-tone.link/A00218550"
+      ],
+      "status": "resolved"
+    }
+  ],
+  "note": "School iTunes lookup returns collection only; Apple HTML public server data explicitly lists tracks1/2. Liar lookup shows disc1 track1; song-level date differs by one day from official release date, not an audio identity rule."
+}
