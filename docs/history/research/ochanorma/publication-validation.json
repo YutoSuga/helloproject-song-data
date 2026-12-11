@@ -1,7 +1,7 @@
 {
   "phase": 4,
-  "checked_at": "2026-12-11T17:48:28.008887+00:00",
-  "status": "local_checks_passed_awaiting_target_head_CI",
+  "checked_at": "2026-12-11T17:50:24.953427+00:00",
+  "status": "PASS",
   "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
   "phase3_head": "b4385430f5e7e8649031f7df208d7dbe17350de6",
   "adopted_research": "6c7407abb9a5c56e8402afb55ecbff493fa05850",
@@ -236,11 +236,13 @@
     },
     {
       "command": "npm run ids:validate -- --base 82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
-      "state": "after publication commit"
+      "exit_code": 0,
+      "checked_commit": "1e5ba48f7e111d990cc17deb545f8dab2210169c"
     },
     {
       "command": "npm run site:check-generated",
-      "state": "after publication commit"
+      "exit_code": 0,
+      "checked_commit": "1e5ba48f7e111d990cc17deb545f8dab2210169c"
     }
   ],
   "aggregation": {
@@ -268,5 +270,14 @@
     "Official production site not changed or tested as if deployed",
     "34 Song personal performers remain unconfirmed; no additional research in Phase4"
   ],
-  "ci_policy": "Keep PR137 Draft. Only exact target HEAD successful normal CI counts; Pages artifact and Deploy must be skipped. Final run and exact SHA reported externally."
+  "ci_policy": "Keep PR137 Draft. Only exact target HEAD successful normal CI counts; Pages artifact and Deploy must be skipped. Final run and exact SHA reported externally.",
+  "ci_verified_implementation_commit": "1e5ba48f7e111d990cc17deb545f8dab2210169c",
+  "ci_verified_run": 48840395204,
+  "ci_verified_result": {
+    "Test and build": "success",
+    "Upload GitHub Pages artifact": "skipped",
+    "Deploy": "skipped"
+  },
+  "final_target_head_ci": "After final validation-record commit, final exact-head CI must also pass; its SHA/run are fixed in PR137 and final report to avoid self-reference.",
+  "additional_test_quality": "Phase3 frozen-data checks are one-time validation evidence; permanent tests exercise publication, versions and role semantics without freezing all canonical CSV hashes."
 }

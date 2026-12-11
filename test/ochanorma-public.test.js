@@ -1,18 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
 import {publishedArtists, readState, resolveArtist, detailRequestError, isWorkId} from '../site/site-state.js';
 import {rankingsWithoutCovers} from '../site/cover-filter.js';
-import {allCollaborations} from '../site/collaborators.js';
 import {getCreatorDetail} from '../site/creator-catalog-model.js';
 import {readCoverage} from '../site/about-data-model.js';
 const text=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const json=async p=>JSON.parse(await text(p));
 
-test('OCHA publication keeps canonical IDs and both generated catalogs frozen at Phase3',async()=>{
- const sums=await json('docs/history/research/ochanorma/registration-SHA256SUMS.json');
- for(const [p,v] of Object.entries(sums)) if(p.startsWith('data/')||p.endsWith('/G00005.json')) assert.equal(createHash('sha256').update(await text(p)).digest('hex'),v.sha256,p);
+test('OCHA cover and anime versions share their published Work and translated lyrics stay separate',async()=>{
+ const catalog=await json('site/data/songs/G00005.json');
+ const ramen=catalog.works.find(w=>w.title==='ラーメン大好き小泉さんの唄');
+ assert.equal(ramen.songs.length,2);assert(ramen.songs.some(s=>s.version_name==='Single Ver.'));
+ const school=catalog.works.find(w=>w.title==='学校では教えてくれないこと');
+ assert(school.songs.some(s=>s.title.includes('アニメサイズ')));
+ const cha=catalog.works.find(w=>w.title==='cha cha SING');
+ assert(cha.songs.every(s=>s.credits.some(c=>c.creator_id==='C00028'&&c.role==='japanese_lyrics')));
+ assert(cha.songs.every(s=>!s.credits.some(c=>c.creator_id==='C00028'&&c.role==='lyrics')));
 });
 test('OCHA works through URL, saved preference, detail access and every existing artist picker',async()=>{
  assert.equal(publishedArtists.G00005,'OCHA NORMA');
@@ -27,13 +31,18 @@ test('OCHA works through URL, saved preference, detail access and every existing
  }
  assert.equal(readState('/analysis/',new URLSearchParams('artist_id=G00005&include_cover=1&include_self=1')).artist_id,'G00005');
 });
-test('OCHA full-scope rankings retain Phase3 competition ranks and both collaboration definitions',async()=>{
+test('published OCHA rankings deduplicate recordings and preserve specialized lyrics roles',async()=>{
  const rank=await json('site/data/rankings/G00005.json'),cat=await json('site/data/songs/G00005.json');
- assert.deepEqual(rank.summary,{primary_song_count:37,target_work_count:35});assert.equal(rank.categories.all.entries.length,32);
- const snapshot=await json('docs/history/research/ochanorma/aggregation-verification.json');
- for(const [key,expected] of Object.entries(snapshot.top10_including_all_rank_ties)) assert.deepEqual(rank.categories[key].entries.filter(e=>e.rank<=10).map(e=>({rank:e.rank,name:e.creator_name,works:e.work_count})),expected);
- assert.equal(rank.lyrics_composition_pairs.entries.length,30);assert.equal(allCollaborations(cat.works).length,53);
- const home=rankingsWithoutCovers(rank);assert.deepEqual(home.summary,{primary_song_count:32,target_work_count:31});assert.equal(home.categories.all.entries.length,28);
+ assert.equal(rank.summary.target_work_count,cat.works.length);
+ assert.equal(rank.summary.primary_song_count,cat.works.reduce((n,w)=>n+w.songs.length,0));
+ for(const category of Object.values(rank.categories)) for(const entry of category.entries){
+  assert.equal(entry.work_count,entry.works.length);assert.equal(new Set(entry.works.map(w=>w.work_id)).size,entry.work_count);
+ }
+ const cha=cat.works.find(w=>w.title==='cha cha SING').work_id;
+ assert(rank.categories.all.entries.find(c=>c.creator_id==='C00028').works.some(w=>w.work_id===cha));
+ assert(!rank.categories.lyrics.entries.find(c=>c.creator_id==='C00028').works.some(w=>w.work_id===cha));
+ assert(!rank.lyrics_composition_pairs.entries.some(p=>p.lyricist_creator_id==='C00028'&&p.works.some(w=>w.work_id===cha)));
+ const home=rankingsWithoutCovers(rank);assert.equal(home.summary.target_work_count,cat.works.length-rank.cover_scope.work_ids.length);
 });
 test('new OCHA-only creators have zero works after switching to another published artist',async()=>{
  const ranks=await Promise.all(Object.keys(publishedArtists).map(id=>json(`site/data/rankings/${id}.json`)));
@@ -45,6 +54,6 @@ test('new OCHA-only creators have zero works after switching to another publishe
 });
 test('OCHA coverage uses its canonical ID, actual range and generated count',async()=>{
  const coverage=await json('site/data/about/coverage.json'),master=await json('site/data/about/artists.json');
- const entry=readCoverage(coverage,master).find(a=>a.artist_id==='G00005');assert.equal(entry.status,'listed');assert.equal(entry.registered_audio_count,37);assert.equal(entry.covered_from,'2022-01-08');assert.equal(entry.covered_through,'2026-07-08');
+ const entry=readCoverage(coverage,master).find(a=>a.artist_id==='G00005');assert.equal(entry.status,'listed');assert.equal(entry.registered_audio_count,master.find(a=>a.artist_id==='G00005').registered_audio_count);assert.equal(entry.covered_from,'2022-01-08');assert.equal(entry.covered_through,'2026-07-08');
  assert(!coverage.artists.some(a=>a.name==='OCHA NORMA'));
 });

@@ -27,3 +27,5 @@ URL優先/保存値/初期値、OCHA直接URL、詳細直接URL、旧songs/creat
 ## 引き継ぎ
 
 Phase5の独立レビューへは対象HEADの通常CI成功、commit後ID/生成物検証、別clone復元を確認して引き渡す。Draftを維持し、ここで独立レビュー・mainマージ・本番公開は行わない。実機Safari/Firefox/iOSは未検証。既存の歌唱参加者未確認34音源の状態は変更しない。新しい歌唱収集方針も追加しない。
+
+実装commit 1e5ba48f7e111d990cc17deb545f8dab2210169cの通常CI run48840395204は全build step成功、Pages artifact/Deployはskip。commit後のids:validate/site:check-generated成功。最終記録commit後も対象HEADの通常CIと別clone復元を確認し、完全SHAをPR137と最終報告で固定する。恒久テストは今後の正当なデータ追加を全CSV固定で禁止する形を避け、OCHA公開接続・版の対応・日本語詞・提供0曲・収録状況を検証する。
