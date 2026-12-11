@@ -1,0 +1,464 @@
+{
+  "method": "Independent Python csv/set-based aggregation; does not import production ranking code",
+  "summary": {
+    "works": 35,
+    "songs": 37,
+    "creators": 32
+  },
+  "categories_all_entries_and_evidence_equal": true,
+  "competition_rank": true,
+  "top10_including_all_rank_ties": {
+    "all": [
+      {
+        "rank": 1,
+        "name": "星部ショウ",
+        "works": 12
+      },
+      {
+        "rank": 2,
+        "name": "児玉雨子",
+        "works": 8
+      },
+      {
+        "rank": 3,
+        "name": "山崎あおい",
+        "works": 7
+      },
+      {
+        "rank": 3,
+        "name": "大久保薫",
+        "works": 7
+      },
+      {
+        "rank": 3,
+        "name": "鈴木俊介",
+        "works": 7
+      },
+      {
+        "rank": 6,
+        "name": "炭竃智弘",
+        "works": 6
+      },
+      {
+        "rank": 7,
+        "name": "早川響介",
+        "works": 5
+      },
+      {
+        "rank": 8,
+        "name": "平田祥一郎",
+        "works": 3
+      },
+      {
+        "rank": 8,
+        "name": "つんく",
+        "works": 3
+      },
+      {
+        "rank": 10,
+        "name": "中島卓偉",
+        "works": 2
+      },
+      {
+        "rank": 10,
+        "name": "Shusui",
+        "works": 2
+      },
+      {
+        "rank": 10,
+        "name": "中村瑛彦",
+        "works": 2
+      }
+    ],
+    "lyrics": [
+      {
+        "rank": 1,
+        "name": "児玉雨子",
+        "works": 8
+      },
+      {
+        "rank": 2,
+        "name": "星部ショウ",
+        "works": 7
+      },
+      {
+        "rank": 3,
+        "name": "山崎あおい",
+        "works": 6
+      },
+      {
+        "rank": 4,
+        "name": "早川響介",
+        "works": 3
+      },
+      {
+        "rank": 5,
+        "name": "つんく",
+        "works": 2
+      },
+      {
+        "rank": 6,
+        "name": "中島卓偉",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "大森祥子",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "井筒日美",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "徳田光希",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "西野蒟蒻",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "広瀬香美",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "YUZURU KUSUGO",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "柴山慧",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "岩里祐穂",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "Mook Ake Chongmankhong",
+        "works": 1
+      }
+    ],
+    "composition": [
+      {
+        "rank": 1,
+        "name": "星部ショウ",
+        "works": 12
+      },
+      {
+        "rank": 2,
+        "name": "早川響介",
+        "works": 5
+      },
+      {
+        "rank": 3,
+        "name": "山崎あおい",
+        "works": 4
+      },
+      {
+        "rank": 4,
+        "name": "中島卓偉",
+        "works": 2
+      },
+      {
+        "rank": 4,
+        "name": "Shusui",
+        "works": 2
+      },
+      {
+        "rank": 6,
+        "name": "Josef Melin",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "つんく",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "徳田光希",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "Erik Lidbom",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "渡辺泰司",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "広瀬香美",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "YUZURU KUSUGO",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "柴山慧",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "ha-j",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "シャ乱Q",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "ANDW",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "Sudsan Wongsamut",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "Karrinator",
+        "works": 1
+      },
+      {
+        "rank": 6,
+        "name": "Suhyun Kim",
+        "works": 1
+      }
+    ],
+    "lyrics_composition": [
+      {
+        "rank": 1,
+        "name": "星部ショウ",
+        "works": 7
+      },
+      {
+        "rank": 2,
+        "name": "山崎あおい",
+        "works": 3
+      },
+      {
+        "rank": 2,
+        "name": "早川響介",
+        "works": 3
+      },
+      {
+        "rank": 4,
+        "name": "中島卓偉",
+        "works": 1
+      },
+      {
+        "rank": 4,
+        "name": "つんく",
+        "works": 1
+      },
+      {
+        "rank": 4,
+        "name": "徳田光希",
+        "works": 1
+      },
+      {
+        "rank": 4,
+        "name": "広瀬香美",
+        "works": 1
+      },
+      {
+        "rank": 4,
+        "name": "YUZURU KUSUGO",
+        "works": 1
+      },
+      {
+        "rank": 4,
+        "name": "柴山慧",
+        "works": 1
+      }
+    ],
+    "arrangement": [
+      {
+        "rank": 1,
+        "name": "大久保薫",
+        "works": 7
+      },
+      {
+        "rank": 1,
+        "name": "鈴木俊介",
+        "works": 7
+      },
+      {
+        "rank": 3,
+        "name": "炭竃智弘",
+        "works": 6
+      },
+      {
+        "rank": 4,
+        "name": "平田祥一郎",
+        "works": 3
+      },
+      {
+        "rank": 5,
+        "name": "星部ショウ",
+        "works": 2
+      },
+      {
+        "rank": 5,
+        "name": "中村瑛彦",
+        "works": 2
+      },
+      {
+        "rank": 7,
+        "name": "Josef Melin",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "板垣祐介",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "宮永治郎",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "徳田光希",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "Erik Lidbom",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "渡辺泰司",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "YUZURU KUSUGO",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "柴山慧",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "ha-j",
+        "works": 1
+      },
+      {
+        "rank": 7,
+        "name": "Karrinator",
+        "works": 1
+      }
+    ]
+  },
+  "lyrics_composition_pairs": 30,
+  "all_role_collaboration_pairs": 53,
+  "same_song_pair_evidence_equal": true,
+  "japanese_lyrics": "only all and all-role collaboration; excluded from lyrics/composition/lyrics_composition/arrangement and lyricist-composer pairs",
+  "cover_work_count": 4,
+  "existing_artist_json": {
+    "site/data/rankings/G00001.json": "byte-identical",
+    "site/data/rankings/G00004.json": "byte-identical",
+    "site/data/songs/G00001.json": "byte-identical",
+    "site/data/songs/G00004.json": "byte-identical"
+  },
+  "canonical_changes": {
+    "song_artists": {
+      "added": 37,
+      "modified": 0,
+      "deleted": 0
+    },
+    "video_songs": {
+      "added": 0,
+      "modified": 0,
+      "deleted": 0
+    },
+    "release_tracks": {
+      "added": 212,
+      "modified": 0,
+      "deleted": 0
+    },
+    "song_creators": {
+      "added": 119,
+      "modified": 0,
+      "deleted": 0
+    },
+    "song_performers": {
+      "added": 10,
+      "modified": 0,
+      "deleted": 0
+    },
+    "video_song_performers": {
+      "added": 0,
+      "modified": 0,
+      "deleted": 0
+    },
+    "artists": {
+      "added": 1,
+      "modified": 0,
+      "deleted": 0
+    },
+    "creators": {
+      "added": 10,
+      "modified": 0,
+      "deleted": 0
+    },
+    "videos": {
+      "added": 0,
+      "modified": 0,
+      "deleted": 0
+    },
+    "members": {
+      "added": 10,
+      "modified": 0,
+      "deleted": 0
+    },
+    "releases": {
+      "added": 46,
+      "modified": 0,
+      "deleted": 0
+    },
+    "member_affiliations": {
+      "added": 10,
+      "modified": 0,
+      "deleted": 0
+    },
+    "songs": {
+      "added": 37,
+      "modified": 0,
+      "deleted": 0
+    },
+    "works": {
+      "added": 35,
+      "modified": 0,
+      "deleted": 0
+    }
+  },
+  "plan_actual_all549_mappings_equal": true,
+  "new_rows": 527,
+  "existing_rows_modified": 0,
+  "unknown_performer_songs_excluded": 34
+}

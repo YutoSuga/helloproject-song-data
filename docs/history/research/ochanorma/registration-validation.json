@@ -1,0 +1,93 @@
+{
+  "status": "BLOCKED",
+  "meaning": "Canonical registration and OCHA generation validated; normal suite/build/CI blocked by existing pending OCHA coverage entry. No test/schema/config relaxation.",
+  "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "source_commit": "6c7407abb9a5c56e8402afb55ecbff493fa05850",
+  "checked_at": "2026-12-11T17:06:25.442301+00:00",
+  "commands": [
+    {
+      "command": "npm run canonical:validate",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 1,
+      "result": "267/268 pass outside sandbox; canonical-ranking count oracle calls build-about-data and hits pending artist name collision"
+    },
+    {
+      "command": "npm run site:build",
+      "exit_code": 1,
+      "result": "ranking/song generation for published artists passes, build-about-data rejects OCHA pending name"
+    },
+    {
+      "command": "npm run rankings:generate -- G00005",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run songs:generate -- G00005",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run songs:validate",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run rankings:validate",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run songs:validate -- G00005",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run rankings:validate -- G00005",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run ids:validate -- --base 82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+      "state": "run after registration commit"
+    },
+    {
+      "command": "npm run site:check-generated",
+      "state": "run after generated data commit"
+    }
+  ],
+  "isolation": {
+    "change": "Only an isolated copy replaced coverage pending name OCHA NORMA with {artist_id:G00005,status:unlisted,dates:null}. No source/test/validator/published artist setting changes.",
+    "site_build": 0,
+    "npm_test": {
+      "exit_code": 0,
+      "passed": 268,
+      "failed": 0
+    },
+    "songs_rankings_validations": 0,
+    "ocha_generated_json": "byte-identical to work outputs",
+    "about_artists": "would add G00005/OCHA NORMA/37, retained only in isolation; work about artists unchanged"
+  },
+  "additional": {
+    "adopted_research_hashes": 14,
+    "candidate_decisions": 186,
+    "keys": 549,
+    "new_rows": 527,
+    "reused_creators": 22,
+    "existing_canonical_rows_modified": 0,
+    "all14_tables_valid": true,
+    "all_plan_rows_reconciled": true,
+    "independent_rankings_and_pairs": true,
+    "existing_artist_catalogs_byte_identical": true,
+    "unknown34_no_performer_rows": true,
+    "source_code_schema_tests_settings_unchanged": true
+  },
+  "limitations": [
+    "normal CI must remain failed until Phase4 resolves coverage entry",
+    "OCHA JSON added by explicit ID generation; default build/validation still targets G00001/G00004",
+    "34 Song individual performers unknown; only3 songs10 relations registered",
+    "Full source research remains on research branch, not merged into work"
+  ],
+  "ci": "Draft PR to be created; no production deploy",
+  "persistence": "exact final commit, remote HEAD and separate clone restoration reported externally"
+}
