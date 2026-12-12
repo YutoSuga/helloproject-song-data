@@ -1,0 +1,280 @@
+{
+  "repository": "YutoSuga/helloproject-song-data",
+  "branch": "work/ochanorma",
+  "source_branch": "research/ochanorma",
+  "source_commit": "6c7407abb9a5c56e8402afb55ecbff493fa05850",
+  "source_directory": "docs/history/research/ochanorma/",
+  "base_main_sha": "82e06137a2c77a6755fd94ff6f862b47d56d0cbd",
+  "registered_at": "2026-12-11T17:02:08.102695+00:00",
+  "source_files": {
+    "README.md": {
+      "sha256": "ae3592d6464ee0e2cdad1a4f86a4f062bcd4d24cc0a73d188359bb5ae54b4247",
+      "bytes": 2804
+    },
+    "affiliation-research.json": {
+      "sha256": "80e3dc5364572803e9fdbb6ce27029f60d2f6a9b21ce249c41321dcae52039d5",
+      "bytes": 19196
+    },
+    "counts.json": {
+      "sha256": "6372cc9e1fe6b94cdfad9394096138125cb664e6ed8cb50f9fab4249e42b2c04",
+      "bytes": 3434
+    },
+    "distribution-coverage.json": {
+      "sha256": "4057c41ddebeb91e3925e0876172588ac6e89568bee3bac029ba6d217fde350f",
+      "bytes": 11617
+    },
+    "metadata.json": {
+      "sha256": "86c1a1673eca893ce98356b3f2f28e7cf16b5c08aebb90d218368a31a02950d4",
+      "bytes": 4358
+    },
+    "performer-research.csv": {
+      "sha256": "ec899496998e20aaa6f6976df29b4f3b003f6fdddee8052ad33f4ee03ecd8b33",
+      "bytes": 12053
+    },
+    "performer-research.json": {
+      "sha256": "b5a9e4b9ed60bc82ecfe4e89cc714034f2775ad7d8f994a701f8ee6463b090e4",
+      "bytes": 196489
+    },
+    "registration-plan.json": {
+      "sha256": "09774192849aaf95c81ee487f6710e7f134db6167a2b7bb05e7c4538d6a241f4",
+      "bytes": 454531
+    },
+    "research.md": {
+      "sha256": "1497b0c9178de85df95d9be2040d07ec89c8df8f8d767fd4a21db841d9382339",
+      "bytes": 10285
+    },
+    "song-candidates.json": {
+      "sha256": "c1cf45f09496b1db8f14674e23746b2ab2731522b8c76f4bd92a9c80ed7636a4",
+      "bytes": 350145
+    },
+    "source-manifest.jsonl": {
+      "sha256": "ad579e70a86b4e82dde9ff389ddf4825cfdcd2b26b9620d887fc0b4cac79a3ae",
+      "bytes": 53235
+    },
+    "track-position-research.json": {
+      "sha256": "bd27c619df01c58d6d747ba11ff0ec5dcd011243f296127090abb66dac83671f",
+      "bytes": 2107
+    },
+    "user-confirmations.md": {
+      "sha256": "07c343506d4bc8aabe33845e492d09e33a6805d7df8aee11a7cea62ddb6d44ce",
+      "bytes": 1439
+    },
+    "validation.json": {
+      "sha256": "661a81d4eeb710dbde8d19841d6e11e638afc9b22b41902cb5c0a8c4bc023bba",
+      "bytes": 3397
+    }
+  },
+  "source_selection": "Confirmed rows, identity keys, evidence URLs, summarized decisions only. No candidate JSON or intermediate research files copied or merged.",
+  "tables": {
+    "song_artists": {
+      "before": 141,
+      "added": 37,
+      "modified": 0,
+      "deleted": 0,
+      "after": 178,
+      "before_sha256": "c123d0d99bd5251493db9b106b572680cd26d7dc49ae1ebe87c94f9df63330d8",
+      "after_sha256": "b841a088dc94068e31022c508a9a843a5295c6ad0e7547b5d811fc5be1ca96e6"
+    },
+    "video_songs": {
+      "before": 0,
+      "added": 0,
+      "modified": 0,
+      "deleted": 0,
+      "after": 0,
+      "before_sha256": "6f1863dbb3bf967762923a2ab346b8815f52aa8bbcdd082879e5919fff7b6a12",
+      "after_sha256": "6f1863dbb3bf967762923a2ab346b8815f52aa8bbcdd082879e5919fff7b6a12"
+    },
+    "release_tracks": {
+      "before": 629,
+      "added": 212,
+      "modified": 0,
+      "deleted": 0,
+      "after": 841,
+      "before_sha256": "dad24b677e64fe378df4b320b01cbea8362e7eda4624768d83f35f49159433b0",
+      "after_sha256": "389419416e292bf76a37bf3af047eda4c7ca698223088a06080bdead9301b1cb"
+    },
+    "song_creators": {
+      "before": 455,
+      "added": 119,
+      "modified": 0,
+      "deleted": 0,
+      "after": 574,
+      "before_sha256": "ff9c0e007b0ebc4bdc0adcbc88b7a5df955c741e905139e94f6e27a8d624809d",
+      "after_sha256": "dbf582395ae26fb75241301d85c45d8609de9c01061cd1107604a9df5fdd1066"
+    },
+    "song_performers": {
+      "before": 194,
+      "added": 10,
+      "modified": 0,
+      "deleted": 0,
+      "after": 204,
+      "before_sha256": "38f342492f22ebf20485dec1ea1afb9deff24a8ddccfa24dde1009f8e8fd32f3",
+      "after_sha256": "7bb21da6cb993846ccbc828d4107616767f3a099f948028dee965064f88890a2"
+    },
+    "video_song_performers": {
+      "before": 0,
+      "added": 0,
+      "modified": 0,
+      "deleted": 0,
+      "after": 0,
+      "before_sha256": "2216390b9c5311e3a3690d29fb701452b16acd261added88f26b1850e00d3251",
+      "after_sha256": "2216390b9c5311e3a3690d29fb701452b16acd261added88f26b1850e00d3251"
+    },
+    "artists": {
+      "before": 4,
+      "added": 1,
+      "modified": 0,
+      "deleted": 0,
+      "after": 5,
+      "before_sha256": "023ca51c267064e4912b3bdf8d5686c1c9f58e6631e4c585ef269ab9d179831a",
+      "after_sha256": "34bf3b3eefc194efeadd1c23ce1c3ef35b29d038387cdcec422d8a23ad42f297"
+    },
+    "creators": {
+      "before": 96,
+      "added": 10,
+      "modified": 0,
+      "deleted": 0,
+      "after": 106,
+      "before_sha256": "143d0a69640b1603beb20bd28fbc625f6ded1d193fafae86e5975b60d0d969e8",
+      "after_sha256": "de4dc261622a8dbec883a94db94dab3012440624853638cc53f13fc1648565d3"
+    },
+    "videos": {
+      "before": 0,
+      "added": 0,
+      "modified": 0,
+      "deleted": 0,
+      "after": 0,
+      "before_sha256": "5a4d7d55360327d4ab85d119e3aa443d5162f16c2a4adfc920546fd53f72c349",
+      "after_sha256": "5a4d7d55360327d4ab85d119e3aa443d5162f16c2a4adfc920546fd53f72c349"
+    },
+    "members": {
+      "before": 26,
+      "added": 10,
+      "modified": 0,
+      "deleted": 0,
+      "after": 36,
+      "before_sha256": "172e2a731404cdfee890aba857bdbdcda08a268a91d334bedc1bef394648ba4d",
+      "after_sha256": "aa211e603a2ea7363f10db9ba1e9c84702f50f69ead95e1168267305b2a41105"
+    },
+    "releases": {
+      "before": 165,
+      "added": 46,
+      "modified": 0,
+      "deleted": 0,
+      "after": 211,
+      "before_sha256": "70f3c4b6911b61dbfae74cc68013676ed58966efe856c689c0d3f91b5d582a29",
+      "after_sha256": "22e66a78572efbff657d9816b64c2594b7d87be724a779040df6d16f7e79f246"
+    },
+    "member_affiliations": {
+      "before": 9,
+      "added": 10,
+      "modified": 0,
+      "deleted": 0,
+      "after": 19,
+      "before_sha256": "9293cd8fa302639375cb29a90a115a8a9db4f8bb7ca5a0da29d2239da599dc57",
+      "after_sha256": "497ffaa34e0ffe1ab005b90950480700457f7c1192588cb61ca83a4f08269bb5"
+    },
+    "songs": {
+      "before": 138,
+      "added": 37,
+      "modified": 0,
+      "deleted": 0,
+      "after": 175,
+      "before_sha256": "7f8664172c25d85b451c24b5d745d2f58833e399cfc2a53d7a2233096d28f29a",
+      "after_sha256": "dd089e3f1a3a264a3cd0b21c730a5258340b4b958f1941313b14eca808a9867d"
+    },
+    "works": {
+      "before": 109,
+      "added": 35,
+      "modified": 0,
+      "deleted": 0,
+      "after": 144,
+      "before_sha256": "84ca5dcd930f45d8e7081a24fecf8d356e1d5aceb61aaad30d3e1aceb3bf6ef1",
+      "after_sha256": "91f90e41a80037e2da8344346fda96f90e581cfe63bb9a96e3fd6b52fa8fbb6d"
+    }
+  },
+  "ledger_before": {
+    "A": 0,
+    "B": 0,
+    "C": 98,
+    "G": 4,
+    "H": 1,
+    "J": 121,
+    "L": 165,
+    "M": 0,
+    "O": 0,
+    "P": 26,
+    "R": 19,
+    "T": 0,
+    "V": 0,
+    "W": 109
+  },
+  "ledger_after": {
+    "A": 0,
+    "B": 0,
+    "C": 108,
+    "G": 5,
+    "H": 1,
+    "J": 121,
+    "L": 211,
+    "M": 0,
+    "O": 37,
+    "P": 36,
+    "R": 19,
+    "T": 0,
+    "V": 0,
+    "W": 144
+  },
+  "artist_id": "G00005",
+  "unknown_performer_song_ids": [
+    "O00001",
+    "O00002",
+    "O00003",
+    "O00004",
+    "O00005",
+    "O00006",
+    "O00007",
+    "O00008",
+    "O00009",
+    "O00010",
+    "O00011",
+    "O00012",
+    "O00013",
+    "O00014",
+    "O00015",
+    "O00016",
+    "O00017",
+    "O00018",
+    "O00019",
+    "O00020",
+    "O00021",
+    "O00022",
+    "O00023",
+    "O00024",
+    "O00028",
+    "O00029",
+    "O00030",
+    "O00031",
+    "O00032",
+    "O00033",
+    "O00034",
+    "O00035",
+    "O00036",
+    "O00037"
+  ],
+  "decisions": [
+    "cha cha SING: original lyrics and japanese_lyrics separate",
+    "Ramen:1 Work2 Song; 2024 album3 CD and digital reuse Single Ver.",
+    "4 covers share reusable original Work; no original artist/song added",
+    "Anime size official release: same Work separate Song",
+    "10 affiliations start2021-12-12; Ishiguri end2025-03-21; Tashiro end2025-03-11",
+    "Only3 songs10 A performer relations; missing34 are unknown, not nonparticipation",
+    "4 related unit songs remain separate process"
+  ],
+  "phase4": [
+    "UI and published artist settings unchanged; do not merge until Phase4 completed and reviewed",
+    "OCHA direct generation/validation required since default commands target current published artists",
+    "About artists.json derives every canonical artist; review its exposure and coverage state in Phase4",
+    "Fresh main/ID validation and independent review before merge"
+  ]
+}

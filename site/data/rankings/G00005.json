@@ -1,0 +1,3791 @@
+{
+  "artist": {
+    "artist_id": "G00005",
+    "name": "OCHA NORMA"
+  },
+  "summary": {
+    "primary_song_count": 37,
+    "target_work_count": 35
+  },
+  "categories": {
+    "all": {
+      "label": "すべて",
+      "entries": [
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "name_kana": "ほしべしょう",
+          "work_count": 12,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00138",
+              "title": "学校では教えてくれないこと",
+              "song_ids": [
+                "O00030",
+                "O00037"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 2,
+          "creator_id": "C00006",
+          "creator_name": "児玉雨子",
+          "name_kana": "こだまあめこ",
+          "work_count": 8,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00124",
+              "title": "Super Duper Sugar Power",
+              "song_ids": [
+                "O00016"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 3,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "name_kana": "やまざきあおい",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 3,
+          "creator_id": "C00030",
+          "creator_name": "大久保薫",
+          "name_kana": "おおくぼかおる",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 3,
+          "creator_id": "C00035",
+          "creator_name": "鈴木俊介",
+          "name_kana": "すずきしゅんすけ",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 6,
+          "creator_id": "C00005",
+          "creator_name": "炭竃智弘",
+          "name_kana": "すみかまともひろ",
+          "work_count": 6,
+          "works": [
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 7,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "name_kana": null,
+          "work_count": 5,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 8,
+          "creator_id": "C00009",
+          "creator_name": "平田祥一郎",
+          "name_kana": "ひらたしょういちろう",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 8,
+          "creator_id": "C00028",
+          "creator_name": "つんく",
+          "name_kana": "つんく",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "japanese_lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "name_kana": "なかじまたくい",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00010",
+          "creator_name": "Shusui",
+          "name_kana": "しゅうすい",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 10,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "name_kana": "なかむらあきひこ",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00011",
+          "creator_name": "Josef Melin",
+          "name_kana": "じょせふめりん",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00019",
+          "creator_name": "大森祥子",
+          "name_kana": "おおもりしょうこ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00027",
+          "creator_name": "井筒日美",
+          "name_kana": "いづつひみ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00036",
+          "creator_name": "板垣祐介",
+          "name_kana": "いたがきゆうすけ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00045",
+          "creator_name": "宮永治郎",
+          "name_kana": "みやながじろう",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00070",
+          "creator_name": "徳田光希",
+          "name_kana": "とくだみつき",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00134",
+              "title": "1/2",
+              "song_ids": [
+                "O00026"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00076",
+          "creator_name": "Erik Lidbom",
+          "name_kana": "えりっくりぼむ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00124",
+              "title": "Super Duper Sugar Power",
+              "song_ids": [
+                "O00016"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00078",
+          "creator_name": "渡辺泰司",
+          "name_kana": "わたなべやすし",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00112",
+              "title": "Go Your Way",
+              "song_ids": [
+                "O00003"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00079",
+          "creator_name": "西野蒟蒻",
+          "name_kana": "にしのこんにゃく",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00082",
+          "creator_name": "広瀬香美",
+          "name_kana": "ひろせこうみ",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00099",
+          "creator_name": "YUZURU KUSUGO",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00100",
+          "creator_name": "柴山慧",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "arrangement",
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00101",
+          "creator_name": "岩里祐穂",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00112",
+              "title": "Go Your Way",
+              "song_ids": [
+                "O00003"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00102",
+          "creator_name": "ha-j",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00103",
+          "creator_name": "シャ乱Q",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00104",
+          "creator_name": "ANDW",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00105",
+          "creator_name": "Mook Ake Chongmankhong",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00106",
+          "creator_name": "Sudsan Wongsamut",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00107",
+          "creator_name": "Karrinator",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "arrangement",
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "all",
+          "rank": 13,
+          "creator_id": "C00108",
+          "creator_name": "Suhyun Kim",
+          "name_kana": null,
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lyrics": {
+      "label": "作詞",
+      "entries": [
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 1,
+          "creator_id": "C00006",
+          "creator_name": "児玉雨子",
+          "work_count": 8,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00124",
+              "title": "Super Duper Sugar Power",
+              "song_ids": [
+                "O00016"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 2,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00138",
+              "title": "学校では教えてくれないこと",
+              "song_ids": [
+                "O00030",
+                "O00037"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 3,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "work_count": 6,
+          "works": [
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 4,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 5,
+          "creator_id": "C00028",
+          "creator_name": "つんく",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00019",
+          "creator_name": "大森祥子",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00027",
+          "creator_name": "井筒日美",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00070",
+          "creator_name": "徳田光希",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00134",
+              "title": "1/2",
+              "song_ids": [
+                "O00026"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00079",
+          "creator_name": "西野蒟蒻",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00082",
+          "creator_name": "広瀬香美",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00099",
+          "creator_name": "YUZURU KUSUGO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00100",
+          "creator_name": "柴山慧",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00101",
+          "creator_name": "岩里祐穂",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00112",
+              "title": "Go Your Way",
+              "song_ids": [
+                "O00003"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics",
+          "rank": 6,
+          "creator_id": "C00105",
+          "creator_name": "Mook Ake Chongmankhong",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "lyrics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "composition": {
+      "label": "作曲",
+      "entries": [
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 12,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00138",
+              "title": "学校では教えてくれないこと",
+              "song_ids": [
+                "O00030",
+                "O00037"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 2,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 5,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 3,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "work_count": 4,
+          "works": [
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 4,
+          "creator_id": "C00010",
+          "creator_name": "Shusui",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "composition"
+              ]
+            },
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00011",
+          "creator_name": "Josef Melin",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00028",
+          "creator_name": "つんく",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00070",
+          "creator_name": "徳田光希",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00134",
+              "title": "1/2",
+              "song_ids": [
+                "O00026"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00076",
+          "creator_name": "Erik Lidbom",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00124",
+              "title": "Super Duper Sugar Power",
+              "song_ids": [
+                "O00016"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00078",
+          "creator_name": "渡辺泰司",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00112",
+              "title": "Go Your Way",
+              "song_ids": [
+                "O00003"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00082",
+          "creator_name": "広瀬香美",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00099",
+          "creator_name": "YUZURU KUSUGO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00100",
+          "creator_name": "柴山慧",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00102",
+          "creator_name": "ha-j",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00103",
+          "creator_name": "シャ乱Q",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00104",
+          "creator_name": "ANDW",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00106",
+          "creator_name": "Sudsan Wongsamut",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00107",
+          "creator_name": "Karrinator",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "composition",
+          "rank": 6,
+          "creator_id": "C00108",
+          "creator_name": "Suhyun Kim",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "composition"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lyrics_composition": {
+      "label": "作詞 & 作曲",
+      "entries": [
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 1,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00138",
+              "title": "学校では教えてくれないこと",
+              "song_ids": [
+                "O00030",
+                "O00037"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00001",
+          "creator_name": "山崎あおい",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 2,
+          "creator_id": "C00098",
+          "creator_name": "早川響介",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00003",
+          "creator_name": "中島卓偉",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00028",
+          "creator_name": "つんく",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00070",
+          "creator_name": "徳田光希",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00134",
+              "title": "1/2",
+              "song_ids": [
+                "O00026"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00082",
+          "creator_name": "広瀬香美",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00099",
+          "creator_name": "YUZURU KUSUGO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "lyrics_composition",
+          "rank": 4,
+          "creator_id": "C00100",
+          "creator_name": "柴山慧",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "composition",
+                "lyrics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arrangement": {
+      "label": "編曲",
+      "entries": [
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 1,
+          "creator_id": "C00030",
+          "creator_name": "大久保薫",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00111",
+              "title": "ウチらの地元は地球じゃん！",
+              "song_ids": [
+                "O00002"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00119",
+              "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+              "song_ids": [
+                "O00011"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00125",
+              "title": "ウットーシー！",
+              "song_ids": [
+                "O00017"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00128",
+              "title": "Hello! 生まれた意味がきっとある",
+              "song_ids": [
+                "O00020"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00130",
+              "title": "cha cha SING",
+              "song_ids": [
+                "O00022"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00140",
+              "title": "黙ってついてこい！",
+              "song_ids": [
+                "O00032"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00143",
+              "title": "ライアーライナー",
+              "song_ids": [
+                "O00035"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 1,
+          "creator_id": "C00035",
+          "creator_name": "鈴木俊介",
+          "work_count": 7,
+          "works": [
+            {
+              "work_id": "W00113",
+              "title": "素肌は熱帯夜",
+              "song_ids": [
+                "O00004"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "song_ids": [
+                "O00005"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00122",
+              "title": "ちはやぶる",
+              "song_ids": [
+                "O00014"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00127",
+              "title": "ラヴィ・ダヴィ",
+              "song_ids": [
+                "O00019"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00137",
+              "title": "女の愛想は武器じゃない",
+              "song_ids": [
+                "O00029"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00141",
+              "title": "ダントツで愛して",
+              "song_ids": [
+                "O00033"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00144",
+              "title": "想定内！",
+              "song_ids": [
+                "O00036"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 3,
+          "creator_id": "C00005",
+          "creator_name": "炭竃智弘",
+          "work_count": 6,
+          "works": [
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00118",
+              "title": "ちょっと情緒不安定？…夏",
+              "song_ids": [
+                "O00010"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00123",
+              "title": "友達天体図",
+              "song_ids": [
+                "O00015"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00129",
+              "title": "ミステイク",
+              "song_ids": [
+                "O00021"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00139",
+              "title": "わかってるっつーの！",
+              "song_ids": [
+                "O00031"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00142",
+              "title": "また、あなたに恋焦がれているんだ",
+              "song_ids": [
+                "O00034"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 4,
+          "creator_id": "C00009",
+          "creator_name": "平田祥一郎",
+          "work_count": 3,
+          "works": [
+            {
+              "work_id": "W00117",
+              "title": "ラーメン大好き小泉さんの唄",
+              "song_ids": [
+                "O00008",
+                "O00009"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00126",
+              "title": "宇宙規模でダイスキ宣言！",
+              "song_ids": [
+                "O00018"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00136",
+              "title": "今じゃなきゃ、君じゃなきゃ",
+              "song_ids": [
+                "O00028"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00008",
+          "creator_name": "星部ショウ",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00115",
+              "title": "お祭りデビューだぜ！",
+              "song_ids": [
+                "O00006"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00138",
+              "title": "学校では教えてくれないこと",
+              "song_ids": [
+                "O00030",
+                "O00037"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 5,
+          "creator_id": "C00061",
+          "creator_name": "中村瑛彦",
+          "work_count": 2,
+          "works": [
+            {
+              "work_id": "W00120",
+              "title": "シェケナーレ",
+              "song_ids": [
+                "O00012"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            },
+            {
+              "work_id": "W00132",
+              "title": "なんだかんだエヴリデー！",
+              "song_ids": [
+                "O00024"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00011",
+          "creator_name": "Josef Melin",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00133",
+              "title": "イージーイージー",
+              "song_ids": [
+                "O00025"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00036",
+          "creator_name": "板垣祐介",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00121",
+              "title": "ヨリドリ ME DREAM",
+              "song_ids": [
+                "O00013"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00045",
+          "creator_name": "宮永治郎",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00131",
+              "title": "Good Luckの胸騒ぎ",
+              "song_ids": [
+                "O00023"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00070",
+          "creator_name": "徳田光希",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00134",
+              "title": "1/2",
+              "song_ids": [
+                "O00026"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00076",
+          "creator_name": "Erik Lidbom",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00124",
+              "title": "Super Duper Sugar Power",
+              "song_ids": [
+                "O00016"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00078",
+          "creator_name": "渡辺泰司",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00112",
+              "title": "Go Your Way",
+              "song_ids": [
+                "O00003"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00099",
+          "creator_name": "YUZURU KUSUGO",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00100",
+          "creator_name": "柴山慧",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00110",
+              "title": "運命 CHACHACHACHA～N",
+              "song_ids": [
+                "O00001"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00102",
+          "creator_name": "ha-j",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00116",
+              "title": "デート前夜狂想曲",
+              "song_ids": [
+                "O00007"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        },
+        {
+          "artist_id": "G00005",
+          "category": "arrangement",
+          "rank": 7,
+          "creator_id": "C00107",
+          "creator_name": "Karrinator",
+          "work_count": 1,
+          "works": [
+            {
+              "work_id": "W00135",
+              "title": "Peek a Boo",
+              "song_ids": [
+                "O00027"
+              ],
+              "roles": [
+                "arrangement"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "lyrics_composition_pairs": {
+    "label": "作詞者 × 作曲者",
+    "entries": [
+      {
+        "rank": 1,
+        "lyricist_creator_id": "C00008",
+        "lyricist_name": "星部ショウ",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 7,
+        "works": [
+          {
+            "work_id": "W00111",
+            "title": "ウチらの地元は地球じゃん！",
+            "song_ids": [
+              "O00002"
+            ]
+          },
+          {
+            "work_id": "W00114",
+            "title": "恋のクラウチングスタート",
+            "song_ids": [
+              "O00005"
+            ]
+          },
+          {
+            "work_id": "W00115",
+            "title": "お祭りデビューだぜ！",
+            "song_ids": [
+              "O00006"
+            ]
+          },
+          {
+            "work_id": "W00119",
+            "title": "オチャノマ マホロバ イコイノバ～昭和も令和もワッチャワチャ～",
+            "song_ids": [
+              "O00011"
+            ]
+          },
+          {
+            "work_id": "W00125",
+            "title": "ウットーシー！",
+            "song_ids": [
+              "O00017"
+            ]
+          },
+          {
+            "work_id": "W00131",
+            "title": "Good Luckの胸騒ぎ",
+            "song_ids": [
+              "O00023"
+            ]
+          },
+          {
+            "work_id": "W00138",
+            "title": "学校では教えてくれないこと",
+            "song_ids": [
+              "O00030",
+              "O00037"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00001",
+        "composer_name": "山崎あおい",
+        "work_count": 3,
+        "works": [
+          {
+            "work_id": "W00132",
+            "title": "なんだかんだエヴリデー！",
+            "song_ids": [
+              "O00024"
+            ]
+          },
+          {
+            "work_id": "W00137",
+            "title": "女の愛想は武器じゃない",
+            "song_ids": [
+              "O00029"
+            ]
+          },
+          {
+            "work_id": "W00141",
+            "title": "ダントツで愛して",
+            "song_ids": [
+              "O00033"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "lyricist_creator_id": "C00098",
+        "lyricist_name": "早川響介",
+        "composer_creator_id": "C00098",
+        "composer_name": "早川響介",
+        "work_count": 3,
+        "works": [
+          {
+            "work_id": "W00140",
+            "title": "黙ってついてこい！",
+            "song_ids": [
+              "O00032"
+            ]
+          },
+          {
+            "work_id": "W00142",
+            "title": "また、あなたに恋焦がれているんだ",
+            "song_ids": [
+              "O00034"
+            ]
+          },
+          {
+            "work_id": "W00143",
+            "title": "ライアーライナー",
+            "song_ids": [
+              "O00035"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 2,
+        "works": [
+          {
+            "work_id": "W00121",
+            "title": "ヨリドリ ME DREAM",
+            "song_ids": [
+              "O00013"
+            ]
+          },
+          {
+            "work_id": "W00127",
+            "title": "ラヴィ・ダヴィ",
+            "song_ids": [
+              "O00019"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00003",
+        "composer_name": "中島卓偉",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00129",
+            "title": "ミステイク",
+            "song_ids": [
+              "O00021"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00136",
+            "title": "今じゃなきゃ、君じゃなきゃ",
+            "song_ids": [
+              "O00028"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00001",
+        "lyricist_name": "山崎あおい",
+        "composer_creator_id": "C00098",
+        "composer_name": "早川響介",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00139",
+            "title": "わかってるっつーの！",
+            "song_ids": [
+              "O00031"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00003",
+        "lyricist_name": "中島卓偉",
+        "composer_creator_id": "C00003",
+        "composer_name": "中島卓偉",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00144",
+            "title": "想定内！",
+            "song_ids": [
+              "O00036"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00001",
+        "composer_name": "山崎あおい",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00123",
+            "title": "友達天体図",
+            "song_ids": [
+              "O00015"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00010",
+        "composer_name": "Shusui",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00116",
+            "title": "デート前夜狂想曲",
+            "song_ids": [
+              "O00007"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00076",
+        "composer_name": "Erik Lidbom",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00124",
+            "title": "Super Duper Sugar Power",
+            "song_ids": [
+              "O00016"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00098",
+        "composer_name": "早川響介",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00113",
+            "title": "素肌は熱帯夜",
+            "song_ids": [
+              "O00004"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00102",
+        "composer_name": "ha-j",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00116",
+            "title": "デート前夜狂想曲",
+            "song_ids": [
+              "O00007"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00104",
+        "composer_name": "ANDW",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00120",
+            "title": "シェケナーレ",
+            "song_ids": [
+              "O00012"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00107",
+        "composer_name": "Karrinator",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00135",
+            "title": "Peek a Boo",
+            "song_ids": [
+              "O00027"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00006",
+        "lyricist_name": "児玉雨子",
+        "composer_creator_id": "C00108",
+        "composer_name": "Suhyun Kim",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00135",
+            "title": "Peek a Boo",
+            "song_ids": [
+              "O00027"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00019",
+        "lyricist_name": "大森祥子",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00122",
+            "title": "ちはやぶる",
+            "song_ids": [
+              "O00014"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00027",
+        "lyricist_name": "井筒日美",
+        "composer_creator_id": "C00008",
+        "composer_name": "星部ショウ",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00126",
+            "title": "宇宙規模でダイスキ宣言！",
+            "song_ids": [
+              "O00018"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00028",
+        "lyricist_name": "つんく",
+        "composer_creator_id": "C00028",
+        "composer_name": "つんく",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00128",
+            "title": "Hello! 生まれた意味がきっとある",
+            "song_ids": [
+              "O00020"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00028",
+        "lyricist_name": "つんく",
+        "composer_creator_id": "C00103",
+        "composer_name": "シャ乱Q",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00117",
+            "title": "ラーメン大好き小泉さんの唄",
+            "song_ids": [
+              "O00008",
+              "O00009"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00070",
+        "lyricist_name": "徳田光希",
+        "composer_creator_id": "C00070",
+        "composer_name": "徳田光希",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00134",
+            "title": "1/2",
+            "song_ids": [
+              "O00026"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00079",
+        "lyricist_name": "西野蒟蒻",
+        "composer_creator_id": "C00010",
+        "composer_name": "Shusui",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00133",
+            "title": "イージーイージー",
+            "song_ids": [
+              "O00025"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00079",
+        "lyricist_name": "西野蒟蒻",
+        "composer_creator_id": "C00011",
+        "composer_name": "Josef Melin",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00133",
+            "title": "イージーイージー",
+            "song_ids": [
+              "O00025"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00082",
+        "lyricist_name": "広瀬香美",
+        "composer_creator_id": "C00082",
+        "composer_name": "広瀬香美",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00118",
+            "title": "ちょっと情緒不安定？…夏",
+            "song_ids": [
+              "O00010"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00099",
+        "lyricist_name": "YUZURU KUSUGO",
+        "composer_creator_id": "C00099",
+        "composer_name": "YUZURU KUSUGO",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00110",
+            "title": "運命 CHACHACHACHA～N",
+            "song_ids": [
+              "O00001"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00099",
+        "lyricist_name": "YUZURU KUSUGO",
+        "composer_creator_id": "C00100",
+        "composer_name": "柴山慧",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00110",
+            "title": "運命 CHACHACHACHA～N",
+            "song_ids": [
+              "O00001"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00100",
+        "lyricist_name": "柴山慧",
+        "composer_creator_id": "C00099",
+        "composer_name": "YUZURU KUSUGO",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00110",
+            "title": "運命 CHACHACHACHA～N",
+            "song_ids": [
+              "O00001"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00100",
+        "lyricist_name": "柴山慧",
+        "composer_creator_id": "C00100",
+        "composer_name": "柴山慧",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00110",
+            "title": "運命 CHACHACHACHA～N",
+            "song_ids": [
+              "O00001"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00101",
+        "lyricist_name": "岩里祐穂",
+        "composer_creator_id": "C00078",
+        "composer_name": "渡辺泰司",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00112",
+            "title": "Go Your Way",
+            "song_ids": [
+              "O00003"
+            ]
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "lyricist_creator_id": "C00105",
+        "lyricist_name": "Mook Ake Chongmankhong",
+        "composer_creator_id": "C00106",
+        "composer_name": "Sudsan Wongsamut",
+        "work_count": 1,
+        "works": [
+          {
+            "work_id": "W00130",
+            "title": "cha cha SING",
+            "song_ids": [
+              "O00022"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cover_scope": {
+    "work_ids": [
+      "W00117",
+      "W00128",
+      "W00129",
+      "W00130"
+    ],
+    "song_count": 5
+  }
+}
