@@ -109,13 +109,6 @@ body.collapsed {
   background: var(--accent);
   color: white;
 }
-.table-scroll {
-  overflow: auto;
-  max-width: 100%;
-}
-.table-scroll table {
-  width: 100%;
-}
 .comparison-legend {
   display: flex;
   flex-wrap: wrap;
@@ -362,4 +355,151 @@ body.collapsed {
   #tabs {
     flex-wrap: wrap;
   }
+}
+
+/* The heading belongs to the source, above its two independent scroll areas. */
+#source-heading {
+  padding: 0 16px;
+}
+#source-heading h1 {
+  margin: 16px 0 12px;
+}
+#filters-heading,
+#results-heading {
+  margin: 0 0 12px;
+}
+@media (min-width: 1024px) {
+  #source {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  #source-heading {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+  .home-view {
+    --mock-sidebar: 240px;
+  }
+  .home-view.collapsed {
+    --mock-sidebar: 68px;
+  }
+  .home-view .content {
+    padding: 24px 24px 40px;
+  }
+}
+@media (max-width: 1023px) {
+  #source-heading {
+    padding: 0;
+  }
+  #results-heading {
+    margin-top: 16px;
+  }
+}
+
+.comparison-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.comparison-table .comparison-key {
+  width: 28%;
+}
+.comparison-table :is(th, td) {
+  padding: 6px 3px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.comparison-table :is(thead, tfoot) {
+  background: var(--soft);
+}
+.comparison-table .zero {
+  color: #707070;
+}
+.comparison-author {
+  color: var(--accent);
+}
+.comparison-author.second {
+  color: var(--comparison-second);
+}
+.comparison-author a {
+  color: inherit;
+}
+
+.comparison-top3-column h3,
+.comparison-top3-column ol {
+  margin-block: 0;
+}
+.comparison-top3-column ol {
+  border-block: 1px solid var(--line);
+}
+.comparison-top3-column li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: 6px;
+  align-items: center;
+}
+.comparison-top3-column li a {
+  line-height: 1.35;
+}
+.comparison-top3-column + .comparison-top3-column {
+  margin-top: 12px;
+}
+@media (min-width: 1024px) {
+  .comparison-top3 {
+    display: grid;
+    gap: 8px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+  .comparison-top3-column {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+  .comparison-top3-column + .comparison-top3-column {
+    margin-top: 0;
+  }
+  .comparison-top3-column li {
+    font-size: 0.875rem;
+  }
+}
+
+.comparison-recording + .comparison-recording {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.comparison-recording .role-badges {
+  margin: 4px 0 0;
+}
+.comparison-recording .collaboration-song-names {
+  padding-inline-start: 0;
+}
+.comparison-works .role-badge[data-role='lyrics'] {
+  background: #f1dce6;
+  color: #8a2853;
+}
+.comparison-works .role-badge[data-role='composition'] {
+  background: #e1eaf5;
+  color: #345e89;
+}
+.comparison-works .role-badge[data-role='arrangement'] {
+  background: #e0ede4;
+  color: #38654a;
+}
+.comparison-works
+  .role-badge[data-role]:not([data-role='lyrics']):not(
+    [data-role='composition']
+  ):not([data-role='arrangement']) {
+  background: #eae5f1;
+  color: #695580;
+}
+
+#home-pair-mode button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+
+#source > main {
+  max-width: none;
 }

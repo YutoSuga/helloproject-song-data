@@ -112,3 +112,42 @@ Chromium headless で320、390、430、640、641、1024、1199、1200、1280、1
 [基本設計](../design/screens/public/公開サイト再構築・作家比較基本設計-2026.md) · [HTMLモック](../design/screens/mockups/reconstruction-2026/index.html) · [ローカル起動手順](../design/screens/mockups/reconstruction-2026/README.md) · [スクリーンショット](../design/screens/mockups/reconstruction-2026/review-2026-12/) · [ブラウザ結果](../design/screens/mockups/reconstruction-2026/review-2026-12/results.json)
 
 スクリーンショットの `main-ranking-*.png` は最新 main の `site/` をローカルHTTPで配信して撮影した。比較対象は `pc-ranking.png` と `sp-ranking.png`。ブラウザ検証はリポジトリルートをHTTP配信し、外部導入の `playwright-core` と Chromium を使って `review-2026-12/verify.cjs` を実行すると再現できる。依存はリポジトリに追加していない。
+
+## 2026-12-12 第2回操作確認（UI-46〜53）
+
+### A. Git・PR
+
+[Draft PR #131](https://github.com/YutoSuga/helloproject-song-data/pull/131) の修正前HEADは `5c0edfc3b752450f153658ed71e16e61d2fbb51f`。着手時点でDraft・競合なし。最新 main `edcd933729dec824189b521d9f06c83d0374a0bd` の公開ホームに OCHA NORMA と対応する公開データが加わっていたため、現行ホーム再現の基準として同ブランチに取り込んだ。今回のPR差分はモック・設計・検証資料。
+
+### B–G. 比較と共通レイアウト
+
+| 指摘 | 対応 |
+|---|---|
+| UI-46　順位と提供曲数 | 担当区分と等幅の2作家列を設け、作家名と数値を列中央へ揃えた。区切り線と比較色を使用。値は既存集計から取得 |
+| UI-47　年別提供楽曲数 | 年・作家2名の3列。現行表の区切り、背景、0表示を継承。合計は同じ担当・条件の年別値の和で、担当別の提供曲数と一致することを確認 |
+| UI-48　共同制作作家TOP3 | PCは2列で見出しと一覧開始位置を揃えた。従来の先頭3件に集計済み順位を付け、同率は同じ順位で表示。共通作家と両者の共同制作曲数を保持。SPは今回縦並び |
+| UI-49　楽曲担当 | 比較対象作家の担当と氏名を表示。楽曲のタイトル・日付・カバー・詳細リンクを保持。複数音源のWorkは、比較の根拠になったSongを担当構成ごとに明示 |
+| UI-50　共通見出し | PCでは条件・結果にまたがる共通タイトルと右詳細のタイトルを配置。SPは共通タイトル→条件→結果。右ペインの開閉・独立スクロール・幅調整を維持 |
+| UI-51　比較期間外の年 | 全発売年範囲の表示を維持。指定期間内に絞る案は基本設計の保留事項 |
+
+「続いていくSTORY」ではHASSEと上杉洋史が別音源の編曲を担当する。共通は1作品のまま、該当する音源名・日付と担当ラベルが別に並ぶことを公開Songデータと照合した。
+
+### H–I. ホームと遷移
+
+UI-52では最新 main のホームHTML・CSSと集計部品を基準に、和英サイト名、アーティスト、集計数、2種のTOP3、集計方式、説明、検索リンク、フッターを継承。ホーム集計は全期間・カバー除外。モックの初期画面とし、ランキング・検索・分析への直接アクセスは `?view=...` を維持。
+
+UI-53では作家名をランキング＋作家詳細、曲数リンクを分析＋共同制作詳細に接続。分析にホームの組み合わせ方式を引き継ぐ。共同制作詳細は現行ホームのリンク先と同じ全担当・全期間・カバー含む範囲を使う。背後の分析一覧は全期間・カバー除外。分析一覧から直接開いた共同制作詳細は従来どおり一覧の対象集合を引き継ぐ。SPの専用詳細は画面内の「戻る」で対応する一覧に復帰する。
+
+### J–L. 検証
+
+- Chromiumで320、390、430、640、641、1024、1199、1200、1280、1440、1920pxを確認。比較表のヘッダーと数値の位置、列幅差1px未満、TOP3配置、ページと詳細の横はみ出しを検証。390px・1440pxでホームの表示全文・フッターを最新mainと照合し、OCHA NORMAの引き継ぎ、集計方式、TOP3リンク、一覧への復帰を確認。
+- [前回の検証](../design/screens/mockups/reconstruction-2026/review-2026-12/verify.cjs)を新しいランキングの直接URLで再実行。両端スライダー、連続差し替え、レイアウトと詳細遷移、比較12条件の5担当順位・曲数・Work集合が一致。
+- 通常テスト273成功・0失敗、CSV正本14表正常、最新main基準のID検証に追加・削除・identity reviewなし。3公開アーティストのランキング・楽曲データを検証。ビルド後の公開JSONはコミット済みと一致。更新後のCIは [PRのChecks](https://github.com/YutoSuga/helloproject-song-data/pull/131/checks) を参照。
+
+### M–O. 成果物・制約・操作手順
+
+[基本設計](../design/screens/public/公開サイト再構築・作家比較基本設計-2026.md) · [起動手順](../design/screens/mockups/reconstruction-2026/README.md) · [PC・SP画像と検証スクリプト](../design/screens/mockups/reconstruction-2026/review-ui46-53/) · [画面幅別の測定結果](../design/screens/mockups/reconstruction-2026/review-ui46-53/results.json)
+
+SPのTOP3最終配置、縦型3ペイン、期間外年の表示、正式URL・ブラウザ履歴、および収録商品は後続の検討事項。Safari・Firefox・実機は未検証。Windowsの確認は Node.js と `npx --yes http-server . -a 127.0.0.1 -p 3000 -c-1` を使用する。
+
+ブラウザ検証はモックをリポジトリルートのポート3000、最新 main の `site/` をポート4173で配信して実行。外部導入した `playwright-core` とChromiumを使用する。原資料は `review-ui46-53/verify.cjs`。比較画像の `main-home-*.png` は現行サイト、`mock-home-*.png` はモックのホーム。

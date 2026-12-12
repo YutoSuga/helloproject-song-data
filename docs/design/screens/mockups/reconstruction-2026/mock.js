@@ -1,3 +1,4 @@
+import { renderHome } from './home.js';
 import { mountPeriod } from './period-controls.js';
 import {
   periodRankings,
@@ -54,11 +55,12 @@ const cats = [
 const labels = ['すべて', '作詞', '作曲', '作詞 & 作曲', '編曲'];
 const desktop = matchMedia('(min-width: 1024px)');
 const mobileGraph = matchMedia('(max-width: 640px)');
-const initialPage = new URLSearchParams(location.search).get('view');
+const initialParams = new URLSearchParams(location.search);
+const initialPage = initialParams.get('view');
 let page = ['ranking', 'search', 'analysis'].includes(initialPage)
   ? initialPage
-  : 'ranking';
-let tab = 0,
+  : 'home';
+let tab = page === 'search' && initialParams.get('tab') === 'creators' ? 1 : 0,
   role = 0,
   artist = 'G00001',
   raw,
@@ -77,11 +79,12 @@ let listScroll = 0,
 let query = ['', ''],
   sort = 'new';
 let target,
-  directed = true,
+  directed = initialParams.get('mode') !== 'all',
   includeSelf = false,
   lyricist = false,
   composer = false,
   pairRows = [];
+let homeDirected = false;
 const listConditions = { ranking: {}, analysis: {} };
 const defaultComparison = () => ({ include_cover: true });
 const esc = (value) =>
@@ -125,7 +128,7 @@ const syncPicker = mountCreatorPicker((id) => {
 
 async function load(nextArtist) {
   const token = ++request;
-  $('#artist').value = nextArtist;
+  $('#artist').value = $('#home-artist').value = nextArtist;
   try {
     const [ranking, catalog] = await Promise.all(
       ['rankings', 'songs'].map(async (kind) => {
@@ -157,14 +160,17 @@ async function load(nextArtist) {
     target = undefined;
     lyricist = composer = includeSelf = picking = false;
     selected = [];
+    pending = [];
     listScroll = documentScroll = 0;
     closeDetail();
     $('#main').scrollTop = 0;
     return true;
   } catch (error) {
     if (token !== request) return;
-    $('#artist').value = artist;
-    $('#summary').textContent = 'データを読み込めませんでした。';
+    $('#artist').value = $('#home-artist').value = artist;
+    const status = page === 'home' ? $('#home-status') : $('#summary');
+    status.hidden = false;
+    status.textContent = 'データを読み込めませんでした。';
     console.error(error);
     return false;
   }
@@ -327,11 +333,25 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
   const songs = search && tab === 0;
   const analysis = page === 'analysis';
   const picker = inComparisonPicker() || picking;
+  document.querySelectorAll('nav [data-action]').forEach((item) => {
+    if (item.dataset.action === 'nav:' + page)
+      item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  if (page === 'home') {
+    renderHome($('#home'), raw, works, artist, homeDirected);
+    return;
+  }
   $('#title').textContent = {
     ranking: 'ランキング',
     search: '検索',
     analysis: '分析',
   }[page];
+  const sectionName = { ranking: '集計', search: '検索', analysis: '分析' }[
+    page
+  ];
+  $('#filters-heading').textContent = sectionName + '条件';
+  $('#results-heading').textContent = sectionName + '結果';
   const tabMarkup = ranking
     ? tabs(labels, 'role', role)
     : search
@@ -345,11 +365,6 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
     $('#tabs').innerHTML = tabMarkup;
     $('#tabs').dataset.markup = tabMarkup;
   }
-  document.querySelectorAll('nav [data-action]').forEach((item) => {
-    if (item.dataset.action === 'nav:' + page)
-      item.setAttribute('aria-current', 'page');
-    else item.removeAttribute('aria-current');
-  });
   if (syncControls) renderControls();
   $('#selection').innerHTML = picker
     ? `<strong>比較対象 ${pending.length}/2 ${pending.map((id) => esc(name(id))).join(' × ')}</strong>
@@ -581,6 +596,23 @@ function drawSong(id) {
     <section><h2>収録商品</h2><p>モックでは収録商品情報は未接続です。</p></section>`;
 }
 
+function recordingName(song) {
+  return song.version_name && !song.title.includes(song.version_name)
+    ? `${song.title}（${song.version_name}）`
+    : song.title;
+}
+
+function creditBadges(credits) {
+  return Object.entries(ALL_ROLE_LABELS)
+    .map(([role, label]) => {
+      const assigned = creditsInRole(credits, role);
+      return assigned.length
+        ? `<span class="role-badge" data-role="${role}">${label}：${assigned.map((credit) => esc(creditName(credit))).join('、')}</span>`
+        : '';
+    })
+    .join('');
+}
+
 function drawPair(pair) {
   const data = current.pairData ?? { works, raw, artist };
   const coverIds = new Set(data.raw.cover_scope.work_ids);
@@ -633,15 +665,8 @@ function drawPair(pair) {
       <div class="collaboration-role-lines">${groupRecordings(work.songs)
         .map(
           (group) => `<div class="collaboration-song-group">
-        ${work.totalSongs > 1 ? `<ul class="collaboration-song-names">${group.songs.map((song) => `<li>${esc(song.version_name && !song.title.includes(song.version_name) ? song.title + '（' + song.version_name + '）' : song.title)}</li>`).join('')}</ul>` : ''}
-        <p class="collaboration-credits">${Object.entries(ALL_ROLE_LABELS)
-          .map(([role, label]) => {
-            const credits = creditsInRole(group.credits, role);
-            return credits.length
-              ? `<span class="role-badge" data-role="${role}">${label}：${credits.map((credit) => esc(creditName(credit))).join('、')}</span>`
-              : '';
-          })
-          .join('')}</p></div>`,
+        ${work.totalSongs > 1 ? `<ul class="collaboration-song-names">${group.songs.map((song) => `<li>${esc(recordingName(song))}</li>`).join('')}</ul>` : ''}
+        <p class="collaboration-credits">${creditBadges(group.credits)}</p></div>`,
         )
         .join('')}</div></li>`,
         )
@@ -696,6 +721,57 @@ async function changePairArtist(next) {
   }
 }
 
+function comparisonTable(label, ids, rows, total = '') {
+  return `<table class="comparison-table">
+    <colgroup><col class="comparison-key"><col span="2"></colgroup>
+    <thead><tr><th scope="col">${label}</th>${ids
+      .map(
+        (id, i) =>
+          `<th scope="col" class="comparison-author ${i ? 'second' : ''}">${creditLink(id)}</th>`,
+      )
+      .join('')}</tr></thead>
+    <tbody>${rows}</tbody>${total ? `<tfoot>${total}</tfoot>` : ''}
+  </table>`;
+}
+
+function comparisonWorkList(rows, byCreator) {
+  if (!rows.length) return '<p>該当する楽曲はありません。</p>';
+  return `<ul class="lab-list comparison-works">${rows
+    .map((work) => {
+      const published = workIndex.get(work.work_id);
+      const songs = selectSongs(published.songs).flatMap((song) => {
+        const credits = song.credits.filter((credit) =>
+          byCreator
+            .get(credit.creator_id)
+            ?.get(work.work_id)
+            ?.has(song.song_id),
+        );
+        return credits.length ? [{ ...song, credits }] : [];
+      });
+      return `<li data-work="${work.work_id}">${workLink(work)}
+      ${metadata(published.first_release_date, covered.has(work.work_id))}
+      ${groupRecordings(songs)
+        .map(
+          (group) => `<div class="comparison-recording">
+        ${
+          published.songs.length > 1
+            ? `<ul class="collaboration-song-names">${group.songs
+                .map(
+                  (song) =>
+                    `<li>${esc(recordingName(song))} · ${esc(song.release_date.replaceAll('-', '/'))}</li>`,
+                )
+                .join('')}</ul>`
+            : ''
+        }
+        <p class="role-badges">${creditBadges(group.credits)}</p>
+      </div>`,
+        )
+        .join('')}
+    </li>`;
+    })
+    .join('')}</ul>`;
+}
+
 function comparisonYearly(data, ids) {
   const series = ids.map((id) => {
     const row = data.categories[cats[current.yearRole ?? 0]].entries.find(
@@ -718,8 +794,27 @@ function comparisonYearly(data, ids) {
     <div class="category-tabs yearly-role-tabs" aria-label="担当区分">${tabs(labels, 'year-role', current.yearRole ?? 0)}</div>
     ${
       table
-        ? `<div class="table-scroll"><table><thead><tr><th>年</th>${ids.map((id) => `<th>${esc(name(id))}</th>`).join('')}</tr></thead><tbody>
-      ${years.map((year) => `<tr><th scope="row">${year}年</th>${series.map((counts) => `<td>${counts.get(year) ?? 0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+        ? comparisonTable(
+            '年',
+            ids,
+            years
+              .map(
+                (year) =>
+                  `<tr><th scope="row">${year}年</th>${series
+                    .map((counts) => {
+                      const count = counts.get(year) ?? 0;
+                      return `<td${count === 0 ? ' class="zero"' : ''}>${count}</td>`;
+                    })
+                    .join('')}</tr>`,
+              )
+              .join(''),
+            `<tr><th scope="row">合計</th>${series
+              .map(
+                (counts) =>
+                  `<td>${[...counts.values()].reduce((sum, count) => sum + count, 0)}</td>`,
+              )
+              .join('')}</tr>`,
+          )
         : `<div class="comparison-legend">${ids.map((id, i) => `<span class="${i ? 'second' : ''}">${esc(name(id))}</span>`).join('')}</div>
       <div class="comparison-chart" style="--year-count:${years.length}">
         ${years
@@ -751,6 +846,14 @@ function drawComparison() {
       data.categories.all.entries.find((row) => row.creator_id === id)?.works ??
       [],
   );
+  const byCreator = new Map(
+    ids.map((id, index) => [
+      id,
+      new Map(
+        sets[index].map((work) => [work.work_id, new Set(work.song_ids)]),
+      ),
+    ]),
+  );
   const has = (index, work) =>
     sets[index].some((row) => row.work_id === work.work_id);
   const groups = [
@@ -776,36 +879,42 @@ function drawComparison() {
     )?.work_count ?? 0;
   const details = [...$('#comparison').querySelectorAll('details')];
   $('#comparison').innerHTML = `<section><h2>順位と提供曲数</h2>
-    <div class="table-scroll"><table><thead><tr><th>担当区分</th>${ids.map((id) => `<th>${creditLink(id)}</th>`).join('')}</tr></thead>
-    <tbody>${cats
-      .map(
-        (category, i) =>
-          `<tr><th scope="row">${labels[i]}</th>${ids
-            .map((id) => {
-              const row = data.categories[category].entries.find(
-                (entry) => entry.creator_id === id,
-              );
-              return `<td>${row ? row.rank + '位・' + row.work_count + '曲' : '―・0曲'}</td>`;
-            })
-            .join('')}</tr>`,
-      )
-      .join('')}</tbody></table></div></section>
+    ${comparisonTable(
+      '担当区分',
+      ids,
+      cats
+        .map(
+          (category, i) =>
+            `<tr><th scope="row">${labels[i]}</th>${ids
+              .map((id) => {
+                const row = data.categories[category].entries.find(
+                  (entry) => entry.creator_id === id,
+                );
+                return `<td>${row ? row.rank + '位・' + row.work_count + '曲' : '―・0曲'}</td>`;
+              })
+              .join('')}</tr>`,
+        )
+        .join(''),
+    )}</section>
     <section><h2>年別提供楽曲数</h2>${comparisonYearly(data, ids)}</section>
     <section><h2>共同制作作家の比較</h2><p>全期間の集計です。カバー条件を反映しています。</p>
-      ${collaborators
+      <div class="comparison-top3">${collaborators
         .map(
           (rows, i) =>
-            `<h3>${esc(name(ids[i]))} TOP3</h3><ul class="lab-list">${
-              rows
-                .slice(0, 3)
-                .map(
-                  (row) =>
-                    `<li class="pair-row">${creditLink(row.creator_id)}<span class="lab-count">${row.work_count}曲</span></li>`,
-                )
-                .join('') || '<li>該当なし</li>'
-            }</ul>`,
+            `<div class="comparison-top3-column">
+          <h3 class="comparison-author ${i ? 'second' : ''}">${esc(name(ids[i]))} TOP3</h3>
+          <ol class="lab-list">${
+            rows
+              .slice(0, 3)
+              .map(
+                (row) =>
+                  `<li><span class="lab-rank-number">${row.rank}位</span>${creditLink(row.creator_id)}<span class="lab-count">${row.work_count}曲</span></li>`,
+              )
+              .join('') || '<li>該当なし</li>'
+          }</ol>
+        </div>`,
         )
-        .join('')}
+        .join('')}</div>
       <h3>共通の共同制作作家</h3><p>${common.map((row) => creditLink(row.creator_id)).join('、') || 'なし'}</p>
       <p>${esc(name(ids[0]))} × ${esc(name(ids[1]))}の共同制作：${together}曲（同一音源）</p></section>
     <section><h2>提供楽曲の比較</h2>
@@ -817,7 +926,7 @@ function drawComparison() {
             i,
             index,
           ) => `<details id="g${i}" ${details[index]?.open === false ? '' : 'open'}><summary>${esc(groupNames[i])} ${groups[i].length}曲</summary>
-        ${workList(groups[i])}</details>`,
+        ${comparisonWorkList(groups[i], byCreator)}</details>`,
         )
         .join('')}</section>`;
 }
@@ -860,6 +969,12 @@ function drawDetail() {
 
 function updateLayout() {
   const body = document.body;
+  const home = page === 'home';
+  body.classList.toggle('home-view', home);
+  $('#home').hidden = !home;
+  $('.workspace').hidden = home;
+  $('.skip').href = home ? '#home-main' : '#main';
+  if (home) return;
   const available =
     $('.workspace').clientWidth -
     (desktop.matches
@@ -997,6 +1112,16 @@ function conditionsChanged() {
 }
 
 function navigate(nextPage, nextTab) {
+  if (page === 'home' && nextPage === 'ranking') {
+    listConditions.ranking = {};
+    role = 0;
+  }
+  if (page === 'home' && nextPage === 'analysis') {
+    listConditions.analysis = {};
+    directed = homeDirected;
+    target = undefined;
+    lyricist = composer = includeSelf = false;
+  }
   page = nextPage;
   tab = nextTab;
   pending = [];
@@ -1004,7 +1129,7 @@ function navigate(nextPage, nextTab) {
   closeDetail();
   listScroll = documentScroll = 0;
   $('#main').scrollTop = 0;
-  if (!desktop.matches) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
 document.addEventListener('click', (event) => {
@@ -1025,6 +1150,26 @@ document.addEventListener('click', (event) => {
     case 'nav':
       navigate(value, 0);
       break;
+    case 'home-nav':
+      navigate(
+        value === 'creators' ? 'search' : value,
+        value === 'creators' ? 1 : 0,
+      );
+      break;
+    case 'home-creator':
+      navigate('ranking', 0);
+      openDetail({ type: 'creator', id: value });
+      break;
+    case 'home-pair': {
+      const [first, second] = value.split(',');
+      navigate('analysis', 0);
+      // The home count link opens the public detail's full collaboration scope.
+      const evidence =
+        collaborationIndex(works).pairs.get(pairKey(first, second))?.works ??
+        [];
+      openDetail({ type: 'pair', pair: { first, second, works: evidence } });
+      break;
+    }
     case 'tab':
       navigate(page, Number(value));
       break;
@@ -1142,7 +1287,7 @@ document.addEventListener('change', (event) => {
     else if (pending.length < 2) pending.push(id);
     renderSource({ keepFocus: `[data-pending="${id}"]` });
   }
-  if (input.id === 'artist') load(input.value);
+  if (['artist', 'home-artist'].includes(input.id)) load(input.value);
   if (input.id === 'pair-artist') changePairArtist(input.value);
   if (input.id === 'cover') {
     listState().include_cover = input.checked;
@@ -1165,6 +1310,13 @@ document.addEventListener('change', (event) => {
     composer = input.checked;
     conditionsChanged();
   }
+});
+
+$('#home-pair-mode').addEventListener('click', (event) => {
+  const mode = event.target.closest('[data-mode]')?.dataset.mode;
+  if (!mode || !raw) return;
+  homeDirected = mode === 'lyrics_composition';
+  renderHome($('#home'), raw, works, artist, homeDirected);
 });
 
 $('#query').addEventListener('input', (event) => {
@@ -1210,4 +1362,12 @@ desktop.addEventListener('change', () => {
   updateLayout();
   if (raw) renderSource();
 });
-await load(artist);
+updateLayout();
+const requestedArtist = initialParams.get('artist_id');
+await load(
+  [...$('#artist').options].some(
+    (option) => !option.disabled && option.value === requestedArtist,
+  )
+    ? requestedArtist
+    : artist,
+);

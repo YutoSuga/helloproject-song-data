@@ -14,11 +14,11 @@
   <body class="creator-lab">
     <a class="skip" href="#main">本文へ</a>
     <aside class="sidebar">
-      <a class="brand" data-home href="https://hellosongdb.com/"
+      <a class="brand" data-home data-action="nav:home" href="./"
         >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
       >
       <nav class="desktop" aria-label="メインナビゲーション">
-        <a data-nav href="https://hellosongdb.com/"
+        <a data-nav data-action="nav:home" href="./"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7" /></svg
           ><span>ホーム</span></a
@@ -54,12 +54,82 @@
       </button>
     </aside>
     <div class="content">
-      <a class="sp-brand" href="https://hellosongdb.com/"
+      <a class="sp-brand" data-action="nav:home" href="./"
         >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
       >
-      <div class="workspace">
+      <div id="home" hidden>
+        <main id="home-main" tabindex="-1">
+          <h1>ハロプロ楽曲を、作家から知る。</h1>
+          <p>
+            楽曲と作家の関係をランキング・検索・分析から楽しむデータベース。
+          </p>
+          <label class="field"
+            >アーティスト<select id="home-artist">
+              <option disabled>モーニング娘。’26（Coming Soon）</option>
+              <option disabled>アンジュルム（Coming Soon）</option>
+              <option value="G00001" selected>Juice=Juice</option>
+              <option disabled>つばきファクトリー（Coming Soon）</option>
+              <option disabled>BEYOOOOONDS（Coming Soon）</option>
+              <option value="G00005">OCHA NORMA</option>
+              <option value="G00004">ロージークロニクル</option>
+              <option disabled>ハロプロ研修生（Coming Soon）</option>
+            </select></label
+          >
+          <p id="home-status" role="status">データを読み込んでいます。</p>
+          <div id="dashboard" hidden>
+            <dl class="lab-summary" id="home-counts"></dl>
+            <p class="lab-cover-note">※カバー曲を除く</p>
+            <div class="lab-dashboard">
+              <section>
+                <h2>作家ランキング TOP3</h2>
+                <ol id="top-creators" class="lab-list"></ol>
+                <p>
+                  <a data-action="home-nav:ranking" href="?view=ranking"
+                    >ランキング全体を見る</a
+                  >
+                </p>
+              </section>
+              <section>
+                <h2>組み合わせランキング TOP3</h2>
+                <div
+                  class="lab-controls"
+                  id="home-pair-mode"
+                  role="group"
+                  aria-label="組み合わせの集計方式"
+                >
+                  <button data-mode="all" aria-pressed="true">すべて</button
+                  ><button data-mode="lyrics_composition" aria-pressed="false">
+                    作詞 × 作曲
+                  </button>
+                </div>
+                <ol id="top-pairs" class="lab-list"></ol>
+                <p>
+                  <a
+                    id="analyze-pairs"
+                    data-action="home-nav:analysis"
+                    href="?view=analysis"
+                    >組み合わせを分析する</a
+                  >
+                </p>
+              </section>
+            </div>
+          </div>
+          <div class="lab-shortcuts">
+            <a data-action="home-nav:search" href="?view=search">楽曲検索</a
+            ><a
+              data-action="home-nav:creators"
+              href="?view=search&amp;tab=creators"
+              >作家検索</a
+            >
+          </div>
+        </main>
+        <footer>ハロプロ作家研究所 · 非公式ファンサイト</footer>
+      </div>
+      <div class="workspace" hidden>
         <div id="source">
-          <aside id="filters" aria-label="表示条件">
+          <header id="source-heading"><h1 id="title">ランキング</h1></header>
+          <aside id="filters" aria-labelledby="filters-heading">
+            <h2 id="filters-heading">集計条件</h2>
             <label class="field"
               >アーティスト<select id="artist">
                 <option disabled>モーニング娘。’26（Coming Soon）</option>
@@ -67,7 +137,7 @@
                 <option value="G00001" selected>Juice=Juice</option>
                 <option disabled>つばきファクトリー（Coming Soon）</option>
                 <option disabled>BEYOOOOONDS（Coming Soon）</option>
-                <option disabled>OCHA NORMA（Coming Soon）</option>
+                <option value="G00005">OCHA NORMA</option>
                 <option value="G00004">ロージークロニクル</option>
                 <option disabled>ハロプロ研修生（Coming Soon）</option>
               </select></label
@@ -120,7 +190,7 @@
             </div>
           </aside>
           <main id="main" tabindex="-1">
-            <h1 id="title">ランキング</h1>
+            <h2 id="results-heading">集計結果</h2>
             <dl id="aggregate-counts" class="lab-summary" hidden></dl>
             <div
               id="tabs"
@@ -163,7 +233,7 @@
       </div>
     </div>
     <nav class="mobile" aria-label="下部ナビゲーション">
-      <a data-nav href="https://hellosongdb.com/"
+      <a data-nav data-action="nav:home" href="./"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7" /></svg
         ><span>ホーム</span></a

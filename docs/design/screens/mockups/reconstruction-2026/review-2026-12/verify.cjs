@@ -5,8 +5,8 @@ const { chromium } = require('playwright-core');
 const baseline = require('../comparison-regression.json');
 
 const origin = process.env.MOCK_ORIGIN || 'http://127.0.0.1:3000';
-const route = origin + '/docs/design/screens/mockups/reconstruction-2026/';
-const evidence = __dirname;
+const route = origin + '/docs/design/screens/mockups/reconstruction-2026/?view=ranking';
+const evidence = process.env.EVIDENCE_DIR ?? __dirname;
 const widths = [320, 390, 430, 640, 641, 1024, 1199, 1200, 1280, 1440, 1920];
 const names = {
   C00009: '平田祥一郎',
