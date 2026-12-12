@@ -1,0 +1,162 @@
+{
+  "data/artists.csv": {
+    "sha256": "34bf3b3eefc194efeadd1c23ce1c3ef35b29d038387cdcec422d8a23ad42f297",
+    "bytes": 950
+  },
+  "data/creators.csv": {
+    "sha256": "de4dc261622a8dbec883a94db94dab3012440624853638cc53f13fc1648565d3",
+    "bytes": 14172
+  },
+  "data/id-high-water.json": {
+    "sha256": "01170fab51da13496bdf220693fc25697434379ff02182d9e38ca57c5935def6",
+    "bytes": 154
+  },
+  "data/member_affiliations.csv": {
+    "sha256": "497ffaa34e0ffe1ab005b90950480700457f7c1192588cb61ca83a4f08269bb5",
+    "bytes": 2855
+  },
+  "data/members.csv": {
+    "sha256": "aa211e603a2ea7363f10db9ba1e9c84702f50f69ead95e1168267305b2a41105",
+    "bytes": 6233
+  },
+  "data/release_tracks.csv": {
+    "sha256": "389419416e292bf76a37bf3af047eda4c7ca698223088a06080bdead9301b1cb",
+    "bytes": 82318
+  },
+  "data/releases.csv": {
+    "sha256": "22e66a78572efbff657d9816b64c2594b7d87be724a779040df6d16f7e79f246",
+    "bytes": 53408
+  },
+  "data/song_artists.csv": {
+    "sha256": "b841a088dc94068e31022c508a9a843a5295c6ad0e7547b5d811fc5be1ca96e6",
+    "bytes": 12652
+  },
+  "data/song_creators.csv": {
+    "sha256": "dbf582395ae26fb75241301d85c45d8609de9c01061cd1107604a9df5fdd1066",
+    "bytes": 49549
+  },
+  "data/song_performers.csv": {
+    "sha256": "7bb21da6cb993846ccbc828d4107616767f3a099f948028dee965064f88890a2",
+    "bytes": 21817
+  },
+  "data/songs.csv": {
+    "sha256": "dd089e3f1a3a264a3cd0b21c730a5258340b4b958f1941313b14eca808a9867d",
+    "bytes": 35750
+  },
+  "data/video_song_performers.csv": {
+    "sha256": "2216390b9c5311e3a3690d29fb701452b16acd261added88f26b1850e00d3251",
+    "bytes": 74
+  },
+  "data/video_songs.csv": {
+    "sha256": "6f1863dbb3bf967762923a2ab346b8815f52aa8bbcdd082879e5919fff7b6a12",
+    "bytes": 107
+  },
+  "data/videos.csv": {
+    "sha256": "5a4d7d55360327d4ab85d119e3aa443d5162f16c2a4adfc920546fd53f72c349",
+    "bytes": 114
+  },
+  "data/works.csv": {
+    "sha256": "91f90e41a80037e2da8344346fda96f90e581cfe63bb9a96e3fd6b52fa8fbb6d",
+    "bytes": 20535
+  },
+  "docs/design/screens/公開サイト共通設計.md": {
+    "sha256": "55969ca472d613a96330bc4c36ae62bd8374b4ff30e3ae76c3f77cdd602c1c34",
+    "bytes": 12275
+  },
+  "docs/history/research/ochanorma/aggregation-verification.json": {
+    "sha256": "12cdc261afddcc6e5f6f4871a898c96bd4320404eac8464cce0394c95a8a3ff5",
+    "bytes": 8509
+  },
+  "docs/history/research/ochanorma/publication-validation.json": {
+    "sha256": "81cc35d179ee787490337005cb6f8a668031f8fa84cf1d5d6b64892fc25bf8cb",
+    "bytes": 9247
+  },
+  "docs/history/research/ochanorma/publication.md": {
+    "sha256": "f189a3e5f6b382ed5c185f097d4b80d64e23812ce176bfc3f28000a853ca5a34",
+    "bytes": 4613
+  },
+  "docs/history/research/ochanorma/registration-SHA256SUMS.json": {
+    "sha256": "783a8653042e86adc705141eaf5eceb7eacef76019d1f3f9328b1cc3c5541f05",
+    "bytes": 3842
+  },
+  "docs/history/research/ochanorma/registration-map.json": {
+    "sha256": "e7dd2424ae462e43aa959452c066a1e875d272c6f5c189f0985574fe5687b7e8",
+    "bytes": 178273
+  },
+  "docs/history/research/ochanorma/registration-record.json": {
+    "sha256": "ffc9c3bb0e68b48fd833e111270cdbac3baea1bebb8169042d1e586035fb7165",
+    "bytes": 8706
+  },
+  "docs/history/research/ochanorma/registration-validation.json": {
+    "sha256": "9b408c764a6e05990c9b53b2bd1e6a5e23b54620ee9221a89b5a11dbf485560e",
+    "bytes": 13031
+  },
+  "docs/history/research/ochanorma/registration.md": {
+    "sha256": "de4b497f1bba4755b78d15f7a2236abd0803a2c02d384978b1df7b1054d02faf",
+    "bytes": 5402
+  },
+  "site/analysis/detail/index.html": {
+    "sha256": "bc8401ff12f10a019398ca3881500d9a80fa3642caa2f6e4fc17ad976ce181e9",
+    "bytes": 5850
+  },
+  "site/analysis/index.html": {
+    "sha256": "b106b32d63259dd078373dec25ee6cf226f14ead1785cd8c84c7270d0a799425",
+    "bytes": 6670
+  },
+  "site/creators/detail/index.html": {
+    "sha256": "6e2db30fb01647ed61630f0658c8350b175d01e04344a723249251417a4ea233",
+    "bytes": 6271
+  },
+  "site/data/about/artists.json": {
+    "sha256": "aa5bee9e52a4697ab1e2214e378275a3a93d0c1c25c64a2fcbede0fcadb14744",
+    "bytes": 504
+  },
+  "site/data/about/coverage.json": {
+    "sha256": "aa30300a91235c8ff8391fde099c007732dbfb988e01369849238c4431abe9b6",
+    "bytes": 1347
+  },
+  "site/data/rankings/G00001.json": {
+    "sha256": "a65057a8426fa99d583d2c5c5ba41d5a94f37f950b9e84753c4eaa9b7b469163",
+    "bytes": 256634
+  },
+  "site/data/rankings/G00004.json": {
+    "sha256": "1ee679253389ca2b5acc1b9c5bfe82fb134e9fd87131495c299e6cbe6c234f98",
+    "bytes": 48187
+  },
+  "site/data/rankings/G00005.json": {
+    "sha256": "9c17ad0d4e0414b2c24065eaabd8d3c27fbd7bfec196b47d7fa206a1dcf79cce",
+    "bytes": 96076
+  },
+  "site/data/songs/G00001.json": {
+    "sha256": "99ece72b92a2f06eff4ae10e9d5fab98e18e8c69c3d179f6fc3e75595632529e",
+    "bytes": 145755
+  },
+  "site/data/songs/G00004.json": {
+    "sha256": "1e333a082e6821c06b1caada6b04cdd67cff6c77c0d8e2666f70225898acaecd",
+    "bytes": 23335
+  },
+  "site/data/songs/G00005.json": {
+    "sha256": "c7feaee8b993d3fb6e9cb92edc74f17e700709400eb5f5dae55e1dbe6dceb546",
+    "bytes": 47140
+  },
+  "site/index.html": {
+    "sha256": "acacd7bfd5e35565c36a1747b0795fd2819991bf87e99a8f0fb30f0cd628c5b4",
+    "bytes": 5349
+  },
+  "site/ranking/index.html": {
+    "sha256": "61a09836c9549ce71b1569e56d17bf7254d49f06e9cd11705a4c99dec34eec0a",
+    "bytes": 5711
+  },
+  "site/search/index.html": {
+    "sha256": "f1c9c74033a0bf794b13335cb87d1293ae73f3ccd5eee30708cdbd0793c3e3d5",
+    "bytes": 5321
+  },
+  "site/site-state.js": {
+    "sha256": "be0dd6b600dc38bd39f53b2c4429356039f9dda481cc2c6acb6687759f79777e",
+    "bytes": 6862
+  },
+  "test/ochanorma-public.test.js": {
+    "sha256": "be7fe07c434ebd9c959b455b7a431f2d177850b97c2cd1ef2f71ebc1a447dc4d",
+    "bytes": 4927
+  }
+}
