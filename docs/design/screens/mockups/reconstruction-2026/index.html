@@ -14,10 +14,27 @@
   <body class="creator-lab">
     <a class="skip" href="#main">本文へ</a>
     <aside class="sidebar">
-      <a class="brand" data-home data-action="nav:home" href="./"
-        >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
-      >
-      <nav class="desktop" aria-label="メインナビゲーション">
+      <div class="sidebar-heading">
+        <button
+          id="menu"
+          type="button"
+          aria-controls="pc-nav"
+          aria-expanded="true"
+          aria-label="メニューを折りたたむ"
+          title="メニューを折りたたむ"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 4v16" />
+            <path class="menu-open" d="m16 9-3 3 3 3" />
+            <path class="menu-closed" d="m13 9 3 3-3 3" />
+          </svg>
+        </button>
+        <a class="brand" data-home data-action="nav:home" href="./"
+          >ハロプロ作家研究所<small>Hello! Project Creator Lab</small></a
+        >
+      </div>
+      <nav id="pc-nav" class="desktop" aria-label="メインナビゲーション">
         <a data-nav data-action="nav:home" href="./"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7" /></svg
@@ -28,30 +45,72 @@
             <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
           ><span>ランキング</span></a
         >
-        <a data-action="nav:search" href="?view=search"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" /></svg
-          ><span>検索</span></a
-        >
-        <a data-action="nav:analysis" href="?view=analysis"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
-          ><span>分析</span></a
-        >
-        <a data-nav href="https://hellosongdb.com/more/"
+        <div class="nav-group">
+          <button
+            class="nav-parent"
+            type="button"
+            data-group="search"
+            aria-expanded="true"
+            aria-controls="nav-search"
+            title="検索"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"
+              /></svg
+            ><span>検索</span
+            ><svg class="nav-disclosure" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="nav-children" id="nav-search">
+            <a data-action="feature:search:0" href="?view=search&amp;tab=songs"
+              >楽曲検索</a
+            ><a
+              data-action="feature:search:1"
+              href="?view=search&amp;tab=creators"
+              >作家検索</a
+            >
+          </div>
+        </div>
+        <div class="nav-group">
+          <button
+            class="nav-parent"
+            type="button"
+            data-group="analysis"
+            aria-expanded="true"
+            aria-controls="nav-analysis"
+            title="分析"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
+            ><span>分析</span
+            ><svg class="nav-disclosure" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="nav-children" id="nav-analysis">
+            <a
+              data-action="feature:analysis:0"
+              href="?view=analysis&amp;tab=pairs"
+              >組み合わせランキング</a
+            ><a
+              data-action="feature:analysis:1"
+              href="?view=analysis&amp;tab=creator"
+              >作家指定分析</a
+            ><a
+              data-action="feature:analysis:2"
+              href="?view=analysis&amp;tab=compare"
+              >作家比較</a
+            >
+          </div>
+        </div>
+        <a data-action="nav:more" href="?view=more"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6h16 M4 12h16 M4 18h16" /></svg
           ><span>その他</span></a
         >
       </nav>
-      <button
-        id="menu"
-        type="button"
-        aria-label="メニューを折りたたむ"
-        aria-expanded="true"
-      >
-        ‹
-      </button>
     </aside>
     <div class="content">
       <a class="sp-brand" data-action="nav:home" href="./"
@@ -108,7 +167,7 @@
                     id="analyze-pairs"
                     data-action="home-nav:analysis"
                     href="?view=analysis"
-                    >組み合わせを分析する</a
+                    >組み合わせランキングを見る</a
                   >
                 </p>
               </section>
@@ -125,9 +184,219 @@
         </main>
         <footer>ハロプロ作家研究所 · 非公式ファンサイト</footer>
       </div>
+      <div id="more" hidden>
+        <main id="more-main" tabindex="-1">
+          <h1 class="compact-title">その他</h1>
+          <p>個人が制作・運営する非公式ファンサイトです。</p>
+          <section id="about">
+            <h2>サイトについて</h2>
+            <p>
+              楽曲と作家の関係をランキング・検索・分析から楽しむデータベース。
+            </p>
+          </section>
+          <section
+            class="card about-section"
+            id="data-policy"
+            aria-labelledby="policy-title"
+          >
+            <h2 id="policy-title">データの収録方針</h2>
+            <p role="status">データを読み込んでいます。</p>
+            <div class="about-content"></div>
+          </section>
+          <section
+            class="card about-section"
+            id="artist-coverage"
+            aria-labelledby="coverage-title"
+          >
+            <h2 id="coverage-title">アーティスト別データ収録状況</h2>
+            <p role="status">データを読み込んでいます。</p>
+            <div class="about-content"></div>
+            <p id="coverage-note" hidden></p>
+          </section>
+          <section
+            class="card about-section"
+            id="aggregation-method"
+            aria-labelledby="method-title"
+          >
+            <h2 id="method-title">集計方法</h2>
+            <p>
+              対象アーティストが主担当（primary）の音源を集計します。客演のみの音源は対象外です。複数の主担当がいる場合も、対象アーティストが主担当なら含みます。
+            </p>
+            <p>
+              作家ランキングは担当した作品（Work）を数えます。同じ作品の複数の音源を担当しても1作品です。「作詞
+              &amp;
+              作曲」は同じ音源で両方を担当した作品を数えます。同数は同順位で、次の順位は同順位の人数分だけ飛びます。
+            </p>
+            <p>
+              作詞×作曲は、同じ音源の作詞者と作曲者を組み合わせて作品を数えます。ホームの作詞×作曲と分析の作詞×作曲の初期表示では、同一作家の行を除いて順位を振り直します。分析では同一作家も表示できます。
+            </p>
+            <p>
+              組み合わせランキング「すべて」と作家指定分析では、同じ音源にクレジットされた別の作家を、同じ担当区分を含む全区分から数えます。同じ作品で何度共担しても相手ごとに1作品です。共通クレジットに基づく指標で、実際の制作過程を示すものではありません。
+            </p>
+            <h3>年別・期間別の集計について</h3>
+            <p>
+              詳細画面は全期間・カバー曲込みです。年別提供楽曲数は作家・担当区分ごとの初回担当年に基づきます。一覧の日付は、提供楽曲ではその作家が初めて担当した音源、共同制作では同じ音源で共同制作が初めて成立した音源の発売日です。
+            </p>
+            <p>
+              暦年（1月〜12月）の開始年・終了年を両端を含めて集計します。指定なしは全期間、片側のみの指定も可能です。
+            </p>
+            <p>
+              作家の集計年は、対象アーティスト・作品・担当区分ごとに、その作家が担当した音源の最も早い発売年です。再録音で同じ担当を繰り返しても重複計上しません。新しい作家や担当区分は初めて参加した音源の年に計上します。「すべて」は担当区分を問わない初回年、「作詞＆作曲」は同じ音源で両方を担当した初回年です。組み合わせは条件を満たす組が同じ音源で初めて成立した年を使います。
+            </p>
+            <p>
+              作品数は作品の初出年、音源数は各音源の発売年、作家数は各作品への初回参加年（すべて）が期間内にある作家の重複排除数です。この3件数は担当区分タブに依存せず、同じ作品集合とは限りません。作家数の年別合計は全期間と一致しない場合があります。
+            </p>
+            <p>
+              集計年は登録された音源の発売日とクレジットに基づき、実際に制作作業を行った時期を示すものではありません。検索・詳細画面は期間指定にかかわらず全期間・カバー込みの実績です。
+            </p>
+            <h3>カバー曲の集計について</h3>
+            <p>
+              ホームでは、カバー曲を除いた作品・音源を集計します。ランキングと分析でも初期表示ではカバー曲を除き、「カバー曲を含める」で切り替えられます。
+            </p>
+            <p>
+              検索・詳細画面ではカバー曲を含む全実績を閲覧できるため、ランキング・分析画面と表示される曲数が異なる場合があります。
+            </p>
+            <p>
+              カバー作品は、対象アーティストの再録音なども含めて作品単位で除外します。オリジナル作品の再録音や別バージョンには、通常の作品単位の集計ルールを適用します。
+            </p>
+            <h3>共同制作の内訳について</h3>
+            <p>
+              同じ楽曲でも音源によって担当構成が異なる場合があるため、内訳の合計は共同制作曲数と一致しないことがあります。
+            </p>
+          </section>
+          <section
+            class="card about-section"
+            id="site-updates"
+            aria-labelledby="updates-title"
+            tabindex="-1"
+          >
+            <h2 id="updates-title">サイト更新履歴</h2>
+            <p role="status">データを読み込んでいます。</p>
+            <div class="about-content"></div>
+          </section>
+          <div class="card about-section site-information">
+            <section aria-labelledby="disclaimer">
+              <h2 id="disclaimer">免責事項</h2>
+              <p>
+                本サイト「Hello! Project Creator
+                Lab（ハロプロ作家研究所）」は、個人が制作・運営する非公式ファンサイトです。Hello!
+                Projectおよび各アーティストの公式サイトではありません。
+              </p>
+              <p>
+                掲載データの正確性・完全性を保証するものではなく、未収録の情報、誤記、集計方法等による差異が含まれる場合があります。掲載内容は、予告なく変更することがあります。
+              </p>
+              <p>
+                掲載されている名称・商標等の権利は、それぞれの権利者に帰属します。
+              </p>
+            </section>
+            <section
+              aria-labelledby="privacy"
+              id="privacy-policy"
+              tabindex="-1"
+            >
+              <h2 id="privacy">プライバシーポリシー</h2>
+              <h3>個人情報について</h3>
+              <p>
+                本サイトでは、通常の閲覧において、氏名・メールアドレス等の個人を直接特定する情報を収集・保存することはありません。
+              </p>
+              <h3>ブラウザへの情報保存について</h3>
+              <p>
+                本サイトでは、利便性向上のため、アーティストの選択状態などの設定情報を、お使いのブラウザのlocalStorageに保存する場合があります。また、画面遷移の復元にsessionStorageを利用します。
+              </p>
+              <p>
+                これらの保存情報自体を外部サービスへ送信することはありません。
+              </p>
+              <h3>アクセス解析・外部送信について</h3>
+              <p>
+                本サイトでは、利用状況の把握およびサービスの改善を目的として、Google
+                LLCが提供するGoogle
+                Analytics（GA4）を利用しています。利用に伴い、以下の情報が外部へ送信されます。
+              </p>
+              <h4>送信される情報</h4>
+              <ul>
+                <li>Cookie等によるブラウザの識別情報</li>
+                <li>
+                  閲覧ページのURLおよび閲覧状況（本サイトが設定する計測用URLはクエリ・ハッシュ・詳細IDを含まず、画面名は固定です）
+                </li>
+                <li>
+                  アクセス元の情報（本サイトが設定する流入元はドメイン等までとし、ページのパスや検索条件を含みません）
+                </li>
+                <li>ブラウザやOS等の利用環境</li>
+                <li>IPアドレス等の通信に伴う情報</li>
+              </ul>
+              <p>
+                本サイトが設定する計測情報に加え、GoogleタグはCookie等や利用環境に関する情報を収集します。検索語や動的なページタイトルを本サイトから意図的に送信しません。IPアドレスが通信時にGoogleで処理されることと、GA4に記録・保存されることは異なります。Googleによる取り扱いは以下の公式資料をご確認ください。
+              </p>
+              <h4>情報の送信先</h4>
+              <p>Google LLC（Google Analytics）</p>
+              <h4>本サイトにおける利用目的</h4>
+              <p>利用状況の把握、アクセス傾向の分析およびサービスの改善</p>
+              <h4>送信先における利用目的</h4>
+              <p>
+                アクセス情報の収集・処理・集計、Google
+                Analyticsによるアクセス解析サービスの提供、安全性の確保等。詳しくは以下のGoogle公式資料をご確認ください。
+              </p>
+              <p>
+                本サイトでは、収集した情報を個人の特定、広告配信または広告のパーソナライズを目的として利用しません。また、プライバシー保護に配慮し、データの保持期間を必要最小限に設定しています。
+              </p>
+              <p>
+                Googleによる情報の取り扱いについては、以下をご確認ください。
+              </p>
+              <ul>
+                <li>
+                  <a href="https://policies.google.com/privacy?hl=ja"
+                    >Googleプライバシーポリシー</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites?hl=ja"
+                    >Googleによるサイトやアプリの情報の使用</a
+                  >
+                </li>
+              </ul>
+              <h3>アクセス解析の無効化について</h3>
+              <p>
+                Google
+                Analyticsによるデータ収集を希望されない場合は、ブラウザのCookie設定や、Googleが提供する<a
+                  href="https://tools.google.com/dlpage/gaoptout?hl=ja"
+                  >Google Analyticsオプトアウトアドオン</a
+                >をご利用ください。Cookie設定では保存を制限できますが、Cookieの無効化だけでGoogle
+                Analyticsの通信が完全に停止するわけではありません。
+              </p>
+              <h3>プライバシーポリシーの変更について</h3>
+              <p>
+                本ポリシーは、法令の変更や本サイトの機能・運営方針の変更等に伴い、改定する場合があります。
+              </p>
+            </section>
+            <section aria-labelledby="contact">
+              <h2 id="contact">ご意見・ご要望</h2>
+              <p>
+                サイトに関するご意見、ご要望、データの誤りのご指摘などがありましたら、X（旧Twitter）までお気軽にお寄せください。
+              </p>
+              <a
+                href="https://x.com/MELON6SODA4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >@MELON6SODA4（別タブで開きます）</a
+              >
+            </section>
+          </div>
+        </main>
+        <footer>ハロプロ作家研究所 · 非公式ファンサイト</footer>
+      </div>
       <div class="workspace" hidden>
         <div id="source">
-          <header id="source-heading"><h1 id="title">ランキング</h1></header>
+          <header id="source-heading">
+            <h1 class="compact-title" id="title">ランキング</h1>
+            <div
+              id="feature-tabs"
+              class="lab-tabs"
+              role="group"
+              aria-label="機能選択"
+              hidden
+            ></div>
+          </header>
           <aside id="filters" aria-labelledby="filters-heading">
             <h2 id="filters-heading">集計条件</h2>
             <label class="field"
@@ -253,7 +522,7 @@
           <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
         ><span>分析</span></a
       >
-      <a data-nav href="https://hellosongdb.com/more/"
+      <a data-action="nav:more" href="?view=more"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 6h16 M4 12h16 M4 18h16" /></svg
         ><span>その他</span></a
@@ -267,5 +536,6 @@
       <form method="dialog"><button>閉じる</button></form>
     </dialog>
     <script type="module" src="mock.js"></script>
+    <script type="module" src="../../../../../site/about-data.js"></script>
   </body>
 </html>

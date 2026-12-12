@@ -5,7 +5,8 @@ const { chromium } = require('playwright-core');
 const baseline = require('../comparison-regression.json');
 
 const origin = process.env.MOCK_ORIGIN || 'http://127.0.0.1:3000';
-const route = origin + '/docs/design/screens/mockups/reconstruction-2026/?view=ranking';
+const route =
+  origin + '/docs/design/screens/mockups/reconstruction-2026/?view=ranking';
 const evidence = process.env.EVIDENCE_DIR ?? __dirname;
 const widths = [320, 390, 430, 640, 641, 1024, 1199, 1200, 1280, 1440, 1920];
 const names = {
@@ -20,6 +21,26 @@ const first = 'C00009',
   fourth = 'C00002';
 const action = (page, name) =>
   page.locator(`[data-action="${name}"]:visible`).first();
+async function selectFeature(page, view, index = 0) {
+  const parent = page.locator('[data-group="' + view + '"]');
+  if (await parent.isVisible()) {
+    if ((await parent.getAttribute('aria-expanded')) === 'false')
+      await parent.click();
+    await action(page, 'feature:' + view + ':' + index).click();
+  } else {
+    if (
+      (await page
+        .locator('.mobile [data-action="nav:' + view + '"][aria-current]')
+        .count()) === 0
+    )
+      await action(page, 'nav:' + view).click();
+    if (
+      index !== 0 ||
+      (await action(page, 'tab:0').getAttribute('aria-pressed')) !== 'true'
+    )
+      await action(page, 'tab:' + index).click();
+  }
+}
 const pick = (page, id, kind = 'pick') =>
   page.locator(`[data-${kind}="${id}"]`);
 const title = (page) => page.locator('#detail-title').innerText();
@@ -162,7 +183,7 @@ async function desktop(page) {
     assert(
       await page
         .locator('.desktop')
-        .getByRole('link', { name: label, exact: true })
+        .locator('[title="' + label + '"]')
         .isVisible(),
     );
   await page.locator('#menu').click();
@@ -302,7 +323,7 @@ async function desktop(page) {
 
 async function secondary(page, mobile) {
   const mode = mobile ? 'sp' : 'pc';
-  await action(page, 'nav:analysis').click();
+  await selectFeature(page, 'analysis');
   assert(
     (await page.locator('#list-period').isVisible()) &&
       (await page.locator('#query').isHidden()),
@@ -339,7 +360,7 @@ async function secondary(page, mobile) {
   await page.locator('#pair-artist').selectOption('G00001');
   assert.equal(await page.locator('#pair-total').innerText(), count);
   await action(page, mobile ? 'back' : 'close').click();
-  await action(page, 'tab:1').click();
+  await selectFeature(page, 'analysis', 1);
   await page.locator('#pair-creator').fill('やまざき');
   await page.getByRole('option', { name: '山崎あおい', exact: true }).click();
   assert.match(await page.locator('#summary').innerText(), /担当作品数/);
@@ -355,7 +376,7 @@ async function secondary(page, mobile) {
       );
     }
   }
-  await action(page, 'nav:search').click();
+  await selectFeature(page, 'search');
   assert(
     (await page.locator('#list-period').isHidden()) &&
       (await page.locator('#cover').isHidden()),
@@ -382,7 +403,7 @@ async function secondary(page, mobile) {
   await image(page, mode + '-song');
   await action(page, mobile ? 'back' : 'close').click();
   if (mobile) assert.equal(await page.evaluate(() => scrollY), openY || savedY);
-  await action(page, 'tab:1').click();
+  await selectFeature(page, 'search', 1);
   await page.locator('#query').fill('ひらた');
   assert.equal(
     await page.locator('#list li').first().locator('a').innerText(),
@@ -405,8 +426,8 @@ async function secondary(page, mobile) {
   await action(page, 'start').click();
   assert.equal(await title(page), names[first] + ' × ' + names[second]);
   await action(page, 'close').click();
-  await action(page, 'nav:analysis').click();
-  await action(page, 'tab:2').click();
+  await selectFeature(page, 'analysis');
+  await selectFeature(page, 'analysis', 2);
   await pick(page, first, 'pending').check();
   await pick(page, second, 'pending').check();
   await action(page, 'start').click();
@@ -415,8 +436,8 @@ async function secondary(page, mobile) {
 
 async function compareBaseline(page) {
   await open(page);
-  await action(page, 'nav:search').click();
-  await action(page, 'tab:1').click();
+  await selectFeature(page, 'search');
+  await selectFeature(page, 'search', 1);
   let cases = 0;
   for (const example of baseline.conditions) {
     if (example.from === '2100') continue;
@@ -559,10 +580,10 @@ async function compareBaseline(page) {
       await action(page, 'close').click();
       await page.locator('#list [data-action="creator:' + first + '"]').click();
       const creator = await dimensions(page, true);
-      await action(page, 'nav:analysis').click();
+      await selectFeature(page, 'analysis');
       await action(page, 'pair:0').click();
       const collaboration = await dimensions(page, true);
-      await action(page, 'nav:search').click();
+      await selectFeature(page, 'search');
       await page.locator('#list [data-action^="song:"]').first().click();
       const song = await dimensions(page, true);
       for (const [type, size] of Object.entries({

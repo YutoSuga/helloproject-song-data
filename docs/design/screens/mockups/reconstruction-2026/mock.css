@@ -10,23 +10,83 @@ body.collapsed {
 }
 .sidebar {
   width: var(--mock-sidebar);
+  padding: 12px;
+}
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+}
+.sidebar-heading .brand {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.sidebar-heading .brand small {
+  font-size: 11px;
 }
 #menu {
-  width: 100%;
-  margin-top: 16px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
 }
-.collapsed .sidebar {
-  padding-inline: 8px;
-}
-.collapsed .sidebar .brand,
-.collapsed .desktop a span {
+#menu .menu-closed,
+.collapsed #menu .menu-open {
   display: none;
 }
-.collapsed .desktop {
-  margin-top: 0;
+.collapsed #menu .menu-closed {
+  display: initial;
 }
-.collapsed .desktop a {
-  justify-content: center;
+.desktop {
+  gap: 4px;
+  margin-top: 12px;
+}
+.desktop > a,
+.nav-parent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px;
+  text-align: start;
+}
+.nav-parent {
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+.nav-parent.active-group {
+  font-weight: 700;
+}
+.nav-parent.active-icon {
+  background: var(--accent);
+  color: white;
+}
+.nav-parent > .nav-disclosure {
+  margin-inline-start: auto;
+  width: 16px;
+  height: 16px;
+}
+.nav-parent[aria-expanded='false'] .nav-disclosure {
+  transform: rotate(-90deg);
+}
+.nav-children {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 22px;
+}
+.nav-children a {
+  min-height: 40px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.collapsed .sidebar .brand,
+.collapsed .desktop > a span,
+.collapsed .nav-parent span,
+.collapsed .nav-parent .nav-disclosure {
+  display: none;
 }
 .workspace,
 #source,
@@ -168,8 +228,15 @@ body.collapsed {
 #detail details > summary h2 {
   display: inline;
 }
-@media (min-width: 1024px) {
-  .content {
+@media (min-width: 641px) {
+  .sidebar {
+    display: block;
+  }
+  .creator-lab .mobile,
+  .creator-lab .sp-brand {
+    display: none;
+  }
+  .creator-lab:not(.simple-page) .content {
     margin-left: var(--mock-sidebar);
     padding: 0;
   }
@@ -221,7 +288,7 @@ body.collapsed {
     flex: 1;
   }
 }
-@media (max-width: 1199px) and (min-width: 1024px) {
+@media (max-width: 1199px) and (min-width: 641px) {
   :root {
     --mock-sidebar: 176px;
     --mock-filters: 194px;
@@ -231,7 +298,7 @@ body.collapsed {
     padding-inline: 12px;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 640px) {
   .open #source {
     display: none;
   }
@@ -277,9 +344,6 @@ body.collapsed {
 }
 #breakdown-title:focus {
   outline: none;
-}
-#tabs.analysis-tabs {
-  flex-wrap: wrap;
 }
 .yearly-role-tabs {
   height: auto;
@@ -351,8 +415,9 @@ body.collapsed {
 #tabs {
   margin-inline: 0;
 }
-@media (max-width: 1023px) {
-  #tabs {
+@media (max-width: 640px) {
+  #tabs,
+  #feature-tabs {
     flex-wrap: wrap;
   }
 }
@@ -361,14 +426,39 @@ body.collapsed {
 #source-heading {
   padding: 0 16px;
 }
-#source-heading h1 {
-  margin: 16px 0 12px;
+.compact-title {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+#feature-tabs {
+  margin: 0 0 12px;
+}
+#home-main h1 {
+  margin-block: 8px 6px;
+}
+#home-main h1 + p {
+  margin-block: 0 8px;
+}
+#tabs button[aria-pressed='true'],
+#feature-tabs button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+#tabs button:hover:not([aria-pressed='true']),
+#feature-tabs button:hover:not([aria-pressed='true']),
+.desktop a:hover:not([aria-current]),
+.nav-parent:hover:not(.active-icon) {
+  background: #f2e0e8;
 }
 #filters-heading,
 #results-heading {
   margin: 0 0 12px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 641px) {
   #source {
     grid-template-rows: auto minmax(0, 1fr);
   }
@@ -382,11 +472,12 @@ body.collapsed {
   .home-view.collapsed {
     --mock-sidebar: 68px;
   }
-  .home-view .content {
+  .creator-lab.home-view .content,
+  .creator-lab.more-view .content {
     padding: 24px 24px 40px;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 640px) {
   #source-heading {
     padding: 0;
   }
@@ -502,4 +593,13 @@ body.collapsed {
 
 #source > main {
   max-width: none;
+}
+
+@media (641px <= width < 1200px) {
+  .creator-lab .sidebar-heading .brand {
+    font-size: 13px;
+  }
+  .sidebar-heading .brand small {
+    font-size: 10px;
+  }
 }

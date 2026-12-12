@@ -10,10 +10,32 @@ const production = process.env.MAIN_ORIGIN ?? 'http://127.0.0.1:4173/';
 const widths = [320, 390, 430, 640, 641, 1024, 1199, 1200, 1280, 1440, 1920];
 const action = (page, name) =>
   page.locator(`[data-action="${name}"]:visible`).first();
+async function selectFeature(page, view, index = 0) {
+  const parent = page.locator('[data-group="' + view + '"]');
+  if (await parent.isVisible()) {
+    if ((await parent.getAttribute('aria-expanded')) === 'false')
+      await parent.click();
+    await action(page, 'feature:' + view + ':' + index).click();
+  } else {
+    if (
+      (await page
+        .locator('.mobile [data-action="nav:' + view + '"][aria-current]')
+        .count()) === 0
+    )
+      await action(page, 'nav:' + view).click();
+    if (
+      index !== 0 ||
+      (await action(page, 'tab:0').getAttribute('aria-pressed')) !== 'true'
+    )
+      await action(page, 'tab:' + index).click();
+  }
+}
 const pick = (page, id, kind = 'pick') =>
   page.locator(`[data-${kind}="${id}"]`);
 const image = (page, label) =>
-  page.screenshot({ path: path.join(__dirname, label + '.png') });
+  page.screenshot({
+    path: path.join(process.env.EVIDENCE_DIR ?? __dirname, label + '.png'),
+  });
 const go = async (page, view = '') => {
   await page.goto(mock + view);
   await page
@@ -83,7 +105,10 @@ async function verifyHome(browser, page, width) {
   const normalize = (text) => text.replace(/\s+/g, ' ').trim();
   assert.equal(
     normalize(await page.locator('#home-main').innerText()),
-    normalize(await before.locator('main').innerText()),
+    normalize(await before.locator('main').innerText()).replace(
+      '組み合わせを分析する',
+      '組み合わせランキングを見る',
+    ),
   );
   assert.equal(
     await page.locator('#home footer').innerText(),
@@ -149,7 +174,10 @@ async function verifyHome(browser, page, width) {
   assert(!(await page.locator('#cover').isChecked()));
   await image(page, 'home-to-pair-' + width);
   await action(page, width >= 1024 ? 'close' : 'back').click();
-  assert.equal(await page.locator('#title').innerText(), '分析');
+  assert.equal(
+    await page.locator('#title').innerText(),
+    width >= 641 ? '組み合わせランキング' : '分析',
+  );
   await action(page, 'nav:home').click();
   await action(page, 'home-nav:creators').click();
   assert.equal(
@@ -158,8 +186,11 @@ async function verifyHome(browser, page, width) {
   );
   assert.equal(await page.locator('#artist').inputValue(), 'G00005');
   await action(page, 'nav:home').click();
-  await action(page, 'nav:search').click();
-  assert.equal(await page.locator('#title').innerText(), '検索');
+  await selectFeature(page, 'search');
+  assert.equal(
+    await page.locator('#title').innerText(),
+    width >= 641 ? '楽曲検索' : '検索',
+  );
   await action(page, 'nav:home').click();
   assert.equal(await page.locator('#home-artist').inputValue(), 'G00005');
 }
@@ -302,8 +333,15 @@ async function inspectComparison(page, width) {
     ['search', '検索'],
     ['analysis', '分析'],
   ]) {
-    await action(page, 'nav:' + view).click();
-    assert.equal(await page.locator('#title').innerText(), label);
+    await selectFeature(page, view);
+    assert.equal(
+      await page.locator('#title').innerText(),
+      width < 641
+        ? label
+        : view === 'search'
+          ? '楽曲検索'
+          : '組み合わせランキング',
+    );
     assert.equal(
       await page.locator('#filters-heading').innerText(),
       label + '条件',
@@ -341,7 +379,7 @@ async function inspectComparison(page, width) {
     }
     assert.deepEqual(errors, []);
     await fs.writeFile(
-      path.join(__dirname, 'results.json'),
+      path.join(process.env.EVIDENCE_DIR ?? __dirname, 'results.json'),
       JSON.stringify(
         { chromium: browser.version(), results, errors },
         null,

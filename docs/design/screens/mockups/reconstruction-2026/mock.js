@@ -53,14 +53,25 @@ const cats = [
   'arrangement',
 ];
 const labels = ['すべて', '作詞', '作曲', '作詞 & 作曲', '編曲'];
-const desktop = matchMedia('(min-width: 1024px)');
+const desktop = matchMedia('(min-width: 641px)');
 const mobileGraph = matchMedia('(max-width: 640px)');
 const initialParams = new URLSearchParams(location.search);
 const initialPage = initialParams.get('view');
-let page = ['ranking', 'search', 'analysis'].includes(initialPage)
+let page = ['ranking', 'search', 'analysis', 'more'].includes(initialPage)
   ? initialPage
   : 'home';
-let tab = page === 'search' && initialParams.get('tab') === 'creators' ? 1 : 0,
+const features = {
+  search: ['楽曲検索', '作家検索'],
+  analysis: ['組み合わせランキング', '作家指定分析', '作家比較'],
+};
+const featureKeys = {
+  search: ['songs', 'creators'],
+  analysis: ['pairs', 'creator', 'compare'],
+};
+let tab = Math.max(
+    0,
+    featureKeys[page]?.indexOf(initialParams.get('tab')) ?? 0,
+  ),
   role = 0,
   artist = 'G00001',
   raw,
@@ -100,7 +111,8 @@ const link = (label, action) =>
 const creditLink = (id, label = name(id)) => link(label, 'creator:' + id);
 const workLink = (work) => link(work.title, 'song:' + work.work_id);
 const sourceHasChecks = () =>
-  desktop.matches && (page === 'ranking' || (page === 'search' && tab === 1));
+  !document.body.classList.contains('single') &&
+  (page === 'ranking' || (page === 'search' && tab === 1));
 const inComparisonPicker = () => page === 'analysis' && tab === 2;
 const listState = () => listConditions[page];
 const check = (id, label) =>
@@ -333,43 +345,36 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
   const songs = search && tab === 0;
   const analysis = page === 'analysis';
   const picker = inComparisonPicker() || picking;
-  document.querySelectorAll('nav [data-action]').forEach((item) => {
-    if (item.dataset.action === 'nav:' + page)
-      item.setAttribute('aria-current', 'page');
-    else item.removeAttribute('aria-current');
-  });
+  renderNavigation();
   if (page === 'home') {
     renderHome($('#home'), raw, works, artist, homeDirected);
     return;
   }
-  $('#title').textContent = {
-    ranking: 'ランキング',
-    search: '検索',
-    analysis: '分析',
-  }[page];
+  if (page === 'more') return;
+  $('#title').textContent =
+    desktop.matches && features[page]
+      ? features[page][tab]
+      : { ranking: 'ランキング', search: '検索', analysis: '分析' }[page];
   const sectionName = { ranking: '集計', search: '検索', analysis: '分析' }[
     page
   ];
   $('#filters-heading').textContent = sectionName + '条件';
   $('#results-heading').textContent = sectionName + '結果';
+  $('#tabs').hidden = !ranking;
+  $('#feature-tabs').hidden = desktop.matches || !features[page];
+  const tabHost = ranking ? $('#tabs') : $('#feature-tabs');
   const tabMarkup = ranking
     ? tabs(labels, 'role', role)
-    : search
-      ? tabs(['楽曲検索', '作家検索'], 'tab', tab)
-      : tabs(
-          ['組み合わせ分析（作詞×作曲）', '作家指定分析', '作家比較'],
-          'tab',
-          tab,
-        );
-  if ($('#tabs').dataset.markup !== tabMarkup) {
-    $('#tabs').innerHTML = tabMarkup;
-    $('#tabs').dataset.markup = tabMarkup;
+    : tabs(features[page], 'tab', tab);
+  if (tabHost.dataset.markup !== tabMarkup) {
+    tabHost.innerHTML = tabMarkup;
+    tabHost.dataset.markup = tabMarkup;
   }
   if (syncControls) renderControls();
   $('#selection').innerHTML = picker
     ? `<strong>比較対象 ${pending.length}/2 ${pending.map((id) => esc(name(id))).join(' × ')}</strong>
        ${btn('比較開始', 'start')}${picking ? btn('キャンセル', 'cancel') : ''}`
-    : !desktop.matches && (ranking || (search && tab === 1))
+    : !sourceHasChecks() && (ranking || (search && tab === 1))
       ? btn('比較する', 'choose')
       : '';
   if ($('[data-action="start"]'))
@@ -440,7 +445,6 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
           `<div><dt>${label}</dt><dd>${count.toLocaleString('ja-JP')}</dd></div>`,
       )
       .join('') ?? '';
-  $('#tabs').classList.toggle('analysis-tabs', analysis);
   $('#condition').hidden = !condition;
   $('#condition').textContent = condition ?? '';
   $('#summary').textContent = total;
@@ -970,11 +974,17 @@ function drawDetail() {
 function updateLayout() {
   const body = document.body;
   const home = page === 'home';
+  const more = page === 'more';
   body.classList.toggle('home-view', home);
+  body.classList.toggle('more-view', more);
   $('#home').hidden = !home;
-  $('.workspace').hidden = home;
-  $('.skip').href = home ? '#home-main' : '#main';
-  if (home) return;
+  $('#more').hidden = !more;
+  $('.workspace').hidden = home || more;
+  $('.skip').href = home ? '#home-main' : more ? '#more-main' : '#main';
+  if (home || more) {
+    body.classList.remove('open', 'single');
+    return;
+  }
   const available =
     $('.workspace').clientWidth -
     (desktop.matches
@@ -982,6 +992,10 @@ function updateLayout() {
         parseFloat(getComputedStyle(body).getPropertyValue('--mock-filters'))
       : 0);
   const single = !desktop.matches || available < 638;
+  const wasSingle = body.classList.contains('single');
+  if (current && single && !wasSingle && $('#main').offsetWidth) {
+    listScroll = $('#main').scrollTop;
+  }
   body.classList.toggle('single', single);
   body.classList.toggle('open', Boolean(current));
   $('#detail').hidden = !current;
@@ -990,6 +1004,7 @@ function updateLayout() {
     resizeDetail(
       parseFloat(body.style.getPropertyValue('--detail')) || available * 0.48,
     );
+  if (current && !single && wasSingle) $('#main').scrollTop = listScroll;
   $('[data-action="back"]').hidden = !stack.length && !single;
 }
 
@@ -1124,6 +1139,7 @@ function navigate(nextPage, nextTab) {
   }
   page = nextPage;
   tab = nextTab;
+  if (features[page]) expandedGroups.add(page);
   pending = [];
   picking = false;
   closeDetail();
@@ -1144,11 +1160,15 @@ document.addEventListener('click', (event) => {
   )
     return;
   event.preventDefault();
-  const [command, value] = element.dataset.action.split(':');
+  const [command, value, feature] = element.dataset.action.split(':');
   const nested = Boolean(element.closest('#detail'));
   switch (command) {
     case 'nav':
       navigate(value, 0);
+      break;
+    case 'feature':
+      if (value !== page || Number(feature) !== tab)
+        navigate(value, Number(feature));
       break;
     case 'home-nav':
       navigate(
@@ -1171,7 +1191,7 @@ document.addEventListener('click', (event) => {
       break;
     }
     case 'tab':
-      navigate(page, Number(value));
+      if (Number(value) !== tab) navigate(page, Number(value));
       break;
     case 'role':
       role = Number(value);
@@ -1324,21 +1344,61 @@ $('#query').addEventListener('input', (event) => {
   renderSource();
 });
 
-$('#menu').onclick = () => {
-  const collapsed = document.body.classList.toggle('collapsed');
-  $('#menu').setAttribute('aria-expanded', String(!collapsed));
-  $('#menu').setAttribute(
-    'aria-label',
-    collapsed ? 'メニューを展開する' : 'メニューを折りたたむ',
-  );
-  $('#menu').textContent = collapsed ? '›' : '‹';
+const expandedGroups = new Set(['search', 'analysis']);
+
+function renderNavigation() {
+  const collapsed = document.body.classList.contains('collapsed');
+  document.querySelectorAll('nav a[data-action]').forEach((link) => {
+    const active =
+      link.dataset.action === 'nav:' + page ||
+      link.dataset.action === `feature:${page}:${tab}`;
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('[data-group]').forEach((button) => {
+    const group = button.dataset.group;
+    const expanded = !collapsed && expandedGroups.has(group);
+    button.setAttribute('aria-expanded', String(expanded));
+    button.classList.toggle('active-group', page === group);
+    button.classList.toggle('active-icon', page === group && !expanded);
+    document.getElementById(button.getAttribute('aria-controls')).hidden =
+      !expanded;
+  });
+}
+
+function setSidebar(collapsed) {
+  const hadChecks = sourceHasChecks();
+  document.body.classList.toggle('collapsed', collapsed);
+  const menu = $('#menu');
+  const name = collapsed ? 'メニューを展開する' : 'メニューを折りたたむ';
+  menu.setAttribute('aria-expanded', String(!collapsed));
+  menu.setAttribute('aria-label', name);
+  menu.title = name;
   updateLayout();
-};
-document
-  .querySelectorAll('.desktop a')
-  .forEach((anchor) =>
-    anchor.setAttribute('aria-label', anchor.textContent.trim()),
-  );
+  if (raw && hadChecks !== sourceHasChecks()) renderSource();
+  else renderNavigation();
+}
+
+$('#menu').onclick = () =>
+  setSidebar(!document.body.classList.contains('collapsed'));
+document.querySelectorAll('.desktop > a').forEach((anchor) => {
+  anchor.title = anchor.textContent.trim();
+  anchor.setAttribute('aria-label', anchor.title);
+});
+document.querySelectorAll('[data-group]').forEach((button) => {
+  button.setAttribute('aria-label', button.title);
+  button.onclick = () => {
+    const group = button.dataset.group;
+    if (document.body.classList.contains('collapsed')) {
+      expandedGroups.add(group);
+      setSidebar(false);
+    } else {
+      if (expandedGroups.has(group)) expandedGroups.delete(group);
+      else expandedGroups.add(group);
+      renderNavigation();
+    }
+  };
+});
 const divider = $('#divider');
 divider.onpointerdown = (event) => divider.setPointerCapture(event.pointerId);
 divider.onpointermove = (event) => {
@@ -1357,7 +1417,14 @@ divider.onkeydown = (event) => {
         : width + (event.key === 'ArrowLeft' ? 20 : -20),
   );
 };
-window.addEventListener('resize', updateLayout);
+$('#main').addEventListener('scroll', (event) => {
+  if (event.target.offsetWidth) listScroll = event.target.scrollTop;
+});
+window.addEventListener('resize', () => {
+  const hadChecks = Boolean($('#list [data-pick]'));
+  updateLayout();
+  if (raw && hadChecks !== (sourceHasChecks() && !picking)) renderSource();
+});
 desktop.addEventListener('change', () => {
   updateLayout();
   if (raw) renderSource();
