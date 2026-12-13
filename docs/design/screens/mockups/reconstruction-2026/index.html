@@ -62,7 +62,7 @@
               <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <div class="nav-children" id="nav-analysis"><a data-action="feature:analysis:2" href="?view=analysis&tab=compare">作家一覧・比較</a><a data-action="feature:analysis:0" href="?view=analysis&tab=pairs">組み合わせランキング</a><a data-action="feature:analysis:1" href="?view=analysis&tab=creator">作家指定分析</a>
+          <div class="nav-children" id="nav-analysis"><a data-action="feature:analysis:1" href="?view=analysis&tab=compare">作家一覧・比較</a><a data-action="feature:analysis:0" href="?view=analysis&tab=pairs">共同制作分析</a>
           </div>
         </div>
         <a data-action="nav:more" href="?view=more"
@@ -191,7 +191,7 @@
               作詞×作曲は、同じ音源の作詞者と作曲者を組み合わせて作品を数えます。ホームの作詞×作曲と分析の作詞×作曲の初期表示では、同一作家の行を除いて順位を振り直します。分析では同一作家も表示できます。
             </p>
             <p>
-              組み合わせランキング「すべて」と作家指定分析では、同じ音源にクレジットされた別の作家を、同じ担当区分を含む全区分から数えます。同じ作品で何度共担しても相手ごとに1作品です。共通クレジットに基づく指標で、実際の制作過程を示すものではありません。
+              共同制作分析「すべて」では、同じ音源にクレジットされた別の作家を、同じ担当区分を含む全区分から数えます。同じ作品で何度共担しても相手ごとに1作品です。共通クレジットに基づく指標で、実際の制作過程を示すものではありません。
             </p>
             <h3>年別・期間別の集計について</h3>
             <p>
@@ -357,6 +357,10 @@
               hidden
             ></div>
           </header>
+          <div id="change-creators" hidden>
+            <button id="edit-selection" data-action="pick-authors">作家を選択・変更</button>
+            <p>作家を1名選ぶと詳細、2名選ぶと比較結果を表示します。</p>
+          </div>
           <aside id="filters" aria-labelledby="filters-heading">
             <h2 id="filters-heading">集計条件</h2>
             <label class="field"
@@ -419,14 +423,14 @@
             </div>
           </aside>
           <main id="main" tabindex="-1">
-            <h2 id="results-heading">集計結果</h2>
-            <dl id="aggregate-counts" class="lab-summary" hidden></dl>
             <div
               id="tabs"
               class="lab-tabs"
               role="group"
               aria-label="表示切り替え"
             ></div>
+            <h2 id="results-heading">作家ランキング</h2>
+            <dl id="aggregate-counts" class="lab-summary" hidden></dl>
             <div id="selection"></div>
             <p id="condition" hidden></p>
             <div class="search-result-tools">
@@ -439,6 +443,8 @@
                 hidden
               ></div>
             </div>
+            <div id="notes"></div>
+            <div class="kana-index" hidden></div>
             <ol id="list" class="lab-list"></ol>
           </main>
         </div>
@@ -488,6 +494,12 @@
         ><span>その他</span></a
       >
     </nav>
+    <dialog id="authors" aria-labelledby="authors-title">
+      <header><h2 id="authors-title">作家選択</h2>
+        <button class="icon" data-action="apply-authors" aria-label="閉じる" autofocus>×</button>
+      </header>
+      <button id="apply-authors" data-action="apply-authors"></button>
+    </dialog>
     <dialog id="breakdown-dialog" aria-labelledby="breakdown-title">
       <h2 id="breakdown-title" tabindex="-1" autofocus>共同制作の内訳</h2>
       <p>

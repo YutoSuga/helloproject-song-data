@@ -1,5 +1,5 @@
 // Mobile panes keep their DOM and input state while collapsed.
-for (const [selector, heading] of [['#filters','#filters-heading'],['#main','#results-heading'],['#detail','#detailhead']]) {
+for (const [selector, heading] of [['#filters','#filters-heading'],['#main','#results-heading']]) {
   const pane = document.querySelector(selector);
   const row = document.querySelector(heading);
   const button = document.createElement('button');

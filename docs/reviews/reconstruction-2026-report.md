@@ -237,3 +237,39 @@ Firefox・Safari・実端末・タッチ操作・スクリーンリーダーの�
 
 ### I. 判定
 PASS WITH LIMITATIONS：設計・HTMLモックのユーザー確認へ進める。実機検証とスクロール最終仕様は未完。本番実装完了・マージ承認の判定ではない。
+
+## 第5回 UI-94〜103 操作モック報告
+
+### A. Git・PR
+開始main 536f804570532640a056240b133f64aeb6ebc09c は開始HEAD a2099cf10b28b2e5313465b784b81482b52f6ae8 の祖先。追加取り込み不要、競合なし。既存 [Draft PR #131](https://github.com/YutoSuga/helloproject-song-data/pull/131) の docs/public-site-reconstruction-comparison を継続。最終コミットと通常CIは同PRのChecksで確認する。
+
+### B. 対応管理表
+
+モック内のファイル名で記載。全項目を[基本設計](../design/screens/public/公開サイト再構築・作家比較基本設計-2026.md)と[操作手順](../design/screens/mockups/reconstruction-2026/README.md)に反映。共通の未検証項目はIを参照。
+
+|UI|状態・対応|主変更|確認・残課題|
+|---|---|---|---|
+|UI-94|対応・開閉時の位置統一|mock.css|主要5項目と開閉の中心差0px|
+|UI-95|対応・楕円上部に名前、領域内に単独／共通曲数|mock.js, mock.css|0曲と3領域のEnter移動|
+|UI-96|対応・索引移動、検索連動、横見出し|index.html, mock.js, mock.css|人数不変、無効化、選択維持、右側不動|
+|UI-97|対応・結果、方法、PC案内の分離|index.html, mock.js|全5文言、SP案内なし|
+|UI-98|対応・担当タブ直下のタイトル|index.html, mock.js, mock.css|5タイトル、カード固定、SP閉時切替|
+|UI-99|対応・SP共通タイトル視覚非表示|mock.css|ブランドと個別見出し維持|
+|UI-100|対応・SPランキング独立詳細|mock.js|チェックなし、期間・カバー・開閉・位置復元|
+|UI-101|対応・縦2ペインと詳細スタック|mock.js, mock.css, panes.js|検索・共同制作・詳細間・ホーム復帰|
+|UI-102|対応・SP作家選択B案と比較C案|index.html, mock.js, mock.css|選択、入替、繰上げ、ID維持、再表示。×の確定は暫定|
+|UI-103|対応・共同制作分析|collaboration-model.js, mock.js, index.html|全体順位維持。方向付きの補助指標は確認待ち|
+
+### C・D. PCとSP
+PCは7幅で展開・縮小ともX=33.5px。コンパクト幅では条件と一覧を左側上下に分け、狭い3列による操作困難を解消。ワイドの右ペイン、詳細間の戻る、閉じる、キーボード幅変更を確認。SPはUI-93を置き換え、通常詳細は先頭から表示。開閉ボタンを作り直す際に起きた24pxの復帰ずれを修正し6経路で差0px。SP比較は作家詳細または分析から入り、モーダル選択中には閉じない。結果は順位、年別、共同制作、提供楽曲の4節。
+
+### E. 集計確認
+site/analysis.js、pair-analysis.js、collaborators.js、period-filter.js、SCR-009、旧モックを照合。旧全担当の組み合わせは全体順位、旧作家指定分析と方向付きは抽出後の順位だった。今回はどちらの方式も共通条件で競技順位を固定し、対象者・担当を後から抽出。担当作品数は全役割での初参加Work、共同制作は同一音源上で組が初めて成立した年で判定し、相手ごとにWorkを一度数える。両指標が独立のため担当0件でも組を除外しない。相手がいなくても担当実績を残す。
+
+3アーティスト5,004条件で順位・曲数を照合。うち全担当556条件で旧作家指定分析の担当作品数、相手人数、相手別曲数と一致。Juice=Juice、全期間、カバー除外、すべて、板垣祐介は2作品、3作家、3組、延べ3曲。つんく、鈴木俊介、福田花音は全員19位・各1曲。方向付きは逆方向を別組として相手役割を付記し、両担当チェックはAND。自己組は本人と表示する。
+
+### F・G. 検証・範囲
+npm test 273成功。canonical:validate、ids:validate（main完全SHA）、site:build、songs:validate、rankings:validate、site:check-generated成功。公開生成物はHEADと一致。Chromiumで11幅×6画面と各4詳細・比較の横超過0、JS例外なし。ホームは前回HEADと390/1440px×3アーティスト×2方式でダッシュボード文言と主要領域の位置・寸法が一致。[画像・集計結果・測定値・再実行手順](../design/screens/mockups/reconstruction-2026/review-ui94-103/)を保存。差分はdocsのみ。本番、CSV、ID、公開JSON、生成、集計、デプロイ設定は変更なし。
+
+### H・I. 手順・判定
+上記Windows操作手順で確認可能。PASS WITH LIMITATIONS。方向付きでも担当作品数は全役割を維持し、人数は相手IDの実人数（逆方向を重複排除、本人除外）とする暫定案を確認したい。×・Escapeで反映する挙動も暫定。Safari、Firefox、実端末、スクリーンリーダーは未検証。UI-51、正式URL・履歴、取得中・失敗時、UI-68〜70は保留。ユーザー確認向けであり、本番着手・マージの承認は含まない。
