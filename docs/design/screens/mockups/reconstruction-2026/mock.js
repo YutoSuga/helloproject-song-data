@@ -1107,8 +1107,9 @@ function selectCreator(id, checked) {
         : { type: 'compare', ids: [...selected], conditions };
     openDetail(detail, { focus: false });
   }
+  const action = document.activeElement?.dataset.action;
   syncChecks();
-  renderSource();
+  renderSource({ keepFocus: inComparisonPicker() ? `.creator-cell[data-action="select:${id}"]` : action === 'select:' + id ? `[data-action="select:${id}"]` : `[data-pick="${id}"]` });
 }
 
 function conditionsChanged() {
