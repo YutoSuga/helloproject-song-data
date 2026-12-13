@@ -5,7 +5,7 @@ import { withoutCoverWorks } from '../../../../../site/cover-filter.js';
 export function mountPeriod(host, { state, update, render }) {
   const id = (key) => host.id + '-' + key;
   const $ = (key) => document.getElementById(id(key));
-  host.innerHTML = `<div class="period-heading"><span>集計期間</span><button type="button" id="${id('period-clear')}">クリア</button></div>
+  host.innerHTML = `<div class="period-heading"><span>集計期間</span></div>
     <div class="period-histogram" aria-label="年別作品数"></div>
     <div class="period-slider"><div class="period-track"></div>
     <input type="range" id="${id('period-start')}" aria-label="開始年スライダー"><input type="range" id="${id('period-end')}" aria-label="終了年スライダー"></div>
@@ -114,7 +114,7 @@ export function mountPeriod(host, { state, update, render }) {
       render(true);
     };
   });
-  $('period-clear').onclick = () => commit({ year_from: null, year_to: null });
+
   return (works, scope) => {
     const dates = periodIndex(works),
       years = [...dates.values()];

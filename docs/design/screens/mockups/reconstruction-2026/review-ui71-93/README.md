@@ -1,0 +1,1 @@
+検証はリポジトリルートから実行。ローカルサーバー3000とPlaywright/Chromiumが必要。PLAYWRIGHT_MODULEで既存Playwrightのモジュールパスを指定可能。verify.cjsは幅別・選択・画像、artist-verify.cjsはB案、aggregation-verify.cjsは前回8ad0d96との集計表示比較。Chromiumのパスは環境に合わせて変更する。results.jsonは55状態、artist-results.jsonは6ケース、aggregation-results.jsonは3アーティスト。

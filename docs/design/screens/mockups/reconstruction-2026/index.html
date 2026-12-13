@@ -45,34 +45,7 @@
             <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
           ><span>ランキング</span></a
         >
-        <div class="nav-group">
-          <button
-            class="nav-parent"
-            type="button"
-            data-group="search"
-            aria-expanded="true"
-            aria-controls="nav-search"
-            title="検索"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"
-              /></svg
-            ><span>検索</span
-            ><svg class="nav-disclosure" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-          <div class="nav-children" id="nav-search">
-            <a data-action="feature:search:0" href="?view=search&amp;tab=songs"
-              >楽曲検索</a
-            ><a
-              data-action="feature:search:1"
-              href="?view=search&amp;tab=creators"
-              >作家検索</a
-            >
-          </div>
-        </div>
+        <a data-action="nav:search" href="?view=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>楽曲検索</span></a>
         <div class="nav-group">
           <button
             class="nav-parent"
@@ -89,20 +62,7 @@
               <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <div class="nav-children" id="nav-analysis">
-            <a
-              data-action="feature:analysis:0"
-              href="?view=analysis&amp;tab=pairs"
-              >組み合わせランキング</a
-            ><a
-              data-action="feature:analysis:1"
-              href="?view=analysis&amp;tab=creator"
-              >作家指定分析</a
-            ><a
-              data-action="feature:analysis:2"
-              href="?view=analysis&amp;tab=compare"
-              >作家比較</a
-            >
+          <div class="nav-children" id="nav-analysis"><a data-action="feature:analysis:2" href="?view=analysis&tab=compare">作家一覧・比較</a><a data-action="feature:analysis:0" href="?view=analysis&tab=pairs">組み合わせランキング</a><a data-action="feature:analysis:1" href="?view=analysis&tab=creator">作家指定分析</a>
           </div>
         </div>
         <a data-action="nav:more" href="?view=more"
@@ -178,7 +138,7 @@
             ><a
               data-action="home-nav:creators"
               href="?view=search&amp;tab=creators"
-              >作家検索</a
+              >作家一覧・比較</a
             >
           </div>
         </main>
@@ -411,14 +371,14 @@
                 <option disabled>ハロプロ研修生（Coming Soon）</option>
               </select></label
             >
-            <div id="listconditions"></div>
+            <div id="selected-creators" hidden></div><div id="listconditions"></div>
             <div id="searchconditions" hidden>
               <label class="field"
                 ><span id="query-label"></span><input id="query" type="search"
               /></label>
             </div>
             <div id="analysisconditions" hidden>
-              <div class="category-tabs" id="analysisMode"></div>
+              <h3>集計方式</h3><div class="category-tabs" id="analysisMode"></div><details><summary>ⓘ 集計方式について</summary><p>すべて：全担当区分の異なる作家の組み合わせ。作詞×作曲：同一音源の作詞担当者と作曲担当者の組み合わせ。いずれもWork単位で重複排除します。同一作家を含める設定は作詞×作曲にのみ適用します。</p></details>
               <div class="creator-combobox">
                 <label class="field"
                   ><span id="picker-label"></span>
@@ -445,12 +405,12 @@
                   role="status"
                 ></span>
               </div>
-              <div id="pair-filters" class="lab-controls">
+              <div id="pair-filters" class="lab-controls"><h3>対象作家の担当区分</h3>
                 <label><input id="pair-lyrics" type="checkbox" /> 作詞</label>
                 <label
                   ><input id="pair-composition" type="checkbox" /> 作曲</label
                 >
-                <label
+                <h3>同一作家</h3><label
                   ><input id="include-self" type="checkbox" />
                   <span>同一作家の組み合わせを含む</span></label
                 >
@@ -493,8 +453,8 @@
         ></div>
         <section id="detail" aria-labelledby="detail-title" hidden>
           <header id="detailhead">
-            <button type="button" data-action="back">← 戻る</button>
-            <button type="button" data-action="close">閉じる</button>
+            <button type="button" data-action="back" aria-label="戻る" title="戻る">←</button>
+            <button type="button" data-action="close" aria-label="閉じる" title="閉じる">×</button>
             <h1 id="detail-title" tabindex="-1"></h1>
           </header>
           <div id="body"></div>
@@ -515,7 +475,7 @@
       <a data-action="nav:search" href="?view=search"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" /></svg
-        ><span>検索</span></a
+        ><span>楽曲検索</span></a
       >
       <a data-action="nav:analysis" href="?view=analysis"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -535,7 +495,7 @@
       </p>
       <form method="dialog"><button>閉じる</button></form>
     </dialog>
-    <script type="module" src="mock.js"></script>
+    <script type="module" src="mock.js"></script><script type="module" src="panes.js"></script>
     <script type="module" src="../../../../../site/about-data.js"></script>
   </body>
 </html>

@@ -1,0 +1,56 @@
+[
+  {
+    "width": 390,
+    "expected": 0,
+    "ids": [
+      "C00002",
+      "C00025"
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "expected": 1,
+    "ids": [
+      "C00028",
+      "C00002"
+    ],
+    "pass": true
+  },
+  {
+    "width": 390,
+    "expected": 2,
+    "ids": [
+      "C00028",
+      "C00009"
+    ],
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "expected": 0,
+    "ids": [
+      "C00002",
+      "C00025"
+    ],
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "expected": 1,
+    "ids": [
+      "C00028",
+      "C00002"
+    ],
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "expected": 2,
+    "ids": [
+      "C00028",
+      "C00009"
+    ],
+    "pass": true
+  }
+]

@@ -61,8 +61,8 @@ let page = ['ranking', 'search', 'analysis', 'more'].includes(initialPage)
   ? initialPage
   : 'home';
 const features = {
-  search: ['楽曲検索', '作家検索'],
-  analysis: ['組み合わせランキング', '作家指定分析', '作家比較'],
+  search: ['楽曲検索', '作家一覧・比較'],
+  analysis: ['組み合わせランキング', '作家指定分析', '作家一覧・比較'],
 };
 const featureKeys = {
   search: ['songs', 'creators'],
@@ -95,6 +95,7 @@ let target,
   lyricist = false,
   composer = false,
   pairRows = [];
+if (page === 'search' && tab === 1) { page = 'analysis'; tab = 2; }
 let homeDirected = false;
 const listConditions = { ranking: {}, analysis: {} };
 const defaultComparison = () => ({ include_cover: true });
@@ -111,8 +112,7 @@ const link = (label, action) =>
 const creditLink = (id, label = name(id)) => link(label, 'creator:' + id);
 const workLink = (work) => link(work.title, 'song:' + work.work_id);
 const sourceHasChecks = () =>
-  !document.body.classList.contains('single') &&
-  (page === 'ranking' || (page === 'search' && tab === 1));
+  page === 'ranking';
 const inComparisonPicker = () => page === 'analysis' && tab === 2;
 const listState = () => listConditions[page];
 const check = (id, label) =>
@@ -171,11 +171,15 @@ async function load(nextArtist) {
     listConditions.analysis = {};
     target = undefined;
     lyricist = composer = includeSelf = picking = false;
+    const retained = selected.filter(id => raw.categories.all.entries.some(row => row.creator_id === id));
+    query[1] = ''; kanaGroup = 'すべて';
     selected = [];
     pending = [];
     listScroll = documentScroll = 0;
     closeDetail();
     $('#main').scrollTop = 0;
+    retained.forEach(id => selectCreator(id, true));
+    renderSource({syncControls:true});
     return true;
   } catch (error) {
     if (token !== request) return;
@@ -192,10 +196,10 @@ function renderControls() {
   const searching = page === 'search';
   const analyzing = page === 'analysis' && tab !== 2;
   $('#listconditions').hidden = searching || inComparisonPicker();
-  $('#searchconditions').hidden = !searching;
+  $('#searchconditions').hidden = !searching && !inComparisonPicker();
   $('#analysisconditions').hidden = !analyzing;
-  $('#query-label').textContent = tab ? '作家名・読み仮名' : '曲名・作家名';
-  $('#query').value = query[tab] ?? '';
+  $('#query-label').textContent = inComparisonPicker() || tab ? '作家名（部分一致検索）' : '曲名・作家名';
+  $('#query').value = query[inComparisonPicker() ? 1 : tab] ?? '';
   if (!$('#listconditions').hidden) {
     $('#cover').checked = Boolean(listState().include_cover);
     syncPeriod(works, raw.cover_scope);
@@ -206,7 +210,7 @@ function renderControls() {
     btn('すべて', 'mode:all', !directed, 'tab') +
     btn('作詞 × 作曲', 'mode:directed', directed, 'tab');
   $('#picker-label').textContent =
-    tab === 0 ? '対象作家（任意）' : '分析対象作家';
+    tab === 0 ? '対象作家' : '分析対象作家';
   $('#pair-filters').hidden = tab !== 0 || !directed;
   $('#pair-lyrics').disabled = $('#pair-composition').disabled = !target;
   $('#pair-lyrics').checked = lyricist;
@@ -244,7 +248,7 @@ function creatorRow(
       : '';
   return `<li data-creator="${id}"><div class="selectable-row ${ranked ? 'ranked' : ''} ${checks || picker ? 'has-pick' : ''}">${control}
     ${ranked ? `<span class="lab-rank-number">${row.rank}位</span>` : ''}
-    ${creditLink(id)}
+    ${link(name(id), 'select:' + id)}
     ${ranked ? `<span class="lab-count">${row.work_count}曲</span><span class="lab-bar" aria-hidden="true" style="--bar:${(row.work_count / max) * 100}%"></span>` : ''}
   </div></li>`;
 }
@@ -322,14 +326,13 @@ function renderAnalysis() {
   }));
   total ??= `${rows.length}組 / 延べ${rows.reduce((sum, row) => sum + row.work_count, 0)}曲`;
   return {
-    condition,
+    condition: tab !== 0 ? condition : !directed ? (target ? name(target)+'の共同制作の組み合わせ' : '全担当区分の組み合わせ') : target ? name(target)+(lyricist && !composer ? 'が作詞を担当した組み合わせ' : composer && !lyricist ? 'が作曲を担当した組み合わせ' : 'が作詞または作曲を担当した組み合わせ') : '作詞と作曲の組み合わせ',
     total,
     rows: pairRows
       .map(
         (row, index) => `<li><div class="pair-row">
     <span class="lab-rank-number">${row.rank}位</span>
-    <span>${tab === 1 ? creditLink(row.second) : creditLink(row.first) + ' × ' + creditLink(row.second)}</span>
-    <span class="lab-count">${link(row.work_count + '曲', 'pair:' + index)}</span>
+    <a class="pair-link" href="#pair:${index}" data-action="pair:${index}"><span>${tab === 1 ? esc(name(row.second)) : esc(name(row.first)) + ' × ' + esc(name(row.second))}</span><span class="lab-count">${row.work_count}曲 〉</span></a>
   </div></li>`,
       )
       .join(''),
@@ -337,6 +340,7 @@ function renderAnalysis() {
 }
 
 let pending = [];
+let kanaGroup = 'すべて';
 function renderSource({ syncControls = false, keepFocus } = {}) {
   const main = $('#main');
   const scroll = main.scrollTop;
@@ -361,7 +365,7 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
   $('#filters-heading').textContent = sectionName + '条件';
   $('#results-heading').textContent = sectionName + '結果';
   $('#tabs').hidden = !ranking;
-  $('#feature-tabs').hidden = desktop.matches || !features[page];
+  $('#feature-tabs').hidden = desktop.matches || page !== 'analysis';
   const tabHost = ranking ? $('#tabs') : $('#feature-tabs');
   const tabMarkup = ranking
     ? tabs(labels, 'role', role)
@@ -371,14 +375,10 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
     tabHost.dataset.markup = tabMarkup;
   }
   if (syncControls) renderControls();
-  $('#selection').innerHTML = picker
-    ? `<strong>比較対象 ${pending.length}/2 ${pending.map((id) => esc(name(id))).join(' × ')}</strong>
-       ${btn('比較開始', 'start')}${picking ? btn('キャンセル', 'cancel') : ''}`
-    : !sourceHasChecks() && (ranking || (search && tab === 1))
-      ? btn('比較する', 'choose')
-      : '';
-  if ($('[data-action="start"]'))
-    $('[data-action="start"]').disabled = pending.length !== 2;
+  $('#selection').innerHTML = '';
+  $('#selected-creators').hidden = !inComparisonPicker();
+  $('#selected-creators').innerHTML = '<h3>選択中の作家</h3>' + (selected.map((id,i) => `<div class="chosen c${i}">● ${esc(name(id))} <button class="icon" data-action="select:${id}" aria-label="${esc(name(id))}の選択解除" title="選択解除">×</button></div>`).join('') || '<small>未選択</small>');
+  $('#list').classList.toggle('creator-grid', picker);
   $('#sort').hidden = !songs;
   if (songs)
     $('#sort').innerHTML =
@@ -389,12 +389,16 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
   let rows, total, condition;
   let counts;
   if (picker) {
-    const entries = searchCreators(
-      raw.categories.all.entries,
-      search ? query[1] : '',
-    );
-    rows = entries.map((row) => creatorRow(row, { picker: true })).join('');
-    total = `${entries.length}作家`;
+    const entries = searchCreators(raw.categories.all.entries, query[1]);
+    const groups = ['すべて','あ','か','さ','た','な','は','ま','や','ら','わ','英字等'];
+    const groupOf = row => {
+      const kana = (row.name_kana || '').normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+      const sets = ['あいうえお','かきくけこがぎぐげご','さしすせそざじずぜぞ','たちつてとだぢづでど','なにぬねの','はひふへほばびぶべぼぱぴぷぺぽ','まみむめも','やゆよ','らりるれろ','わをん'];
+      const index = sets.findIndex(set => kana && set.includes(kana[0]));
+      return index < 0 ? '英字等' : groups[index+1];
+    };
+    rows = `<li class="kana-index">${groups.map(g=>btn(g,'kana:'+g,kanaGroup===g)).join('')}</li><li class="grid-groups">` + groups.slice(1).filter(g=>kanaGroup==='すべて'||kanaGroup===g).map(g=>`<section><h3>${g}</h3><div class="name-grid">${entries.filter(r=>groupOf(r)===g).map(r=>`<button data-action="select:${r.creator_id}" aria-pressed="${selected.includes(r.creator_id)}" class="creator-cell c${selected.indexOf(r.creator_id)}">${esc(name(r.creator_id))}</button>`).join('')}</div></section>`).join('') + '</li>';
+    total = `${entries.length}作家 · 2名の作家を選択すると、提供実績を比較できます。`;
   } else if (ranking) {
     const state = listState();
     const data = periodRankings(
@@ -447,7 +451,7 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
       .join('') ?? '';
   $('#condition').hidden = !condition;
   $('#condition').textContent = condition ?? '';
-  $('#summary').textContent = total;
+  $('#summary').textContent = total + (ranking ? ' · 2名の作家を選択すると、提供実績を比較できます。' : '');
   $('#list').innerHTML = rows || '<li>該当する結果がありません。</li>';
   if (!main.hidden) main.scrollTop = scroll;
   if (keepFocus) $(keepFocus)?.focus({ preventScroll: true });
@@ -948,6 +952,7 @@ function detailTitle(detail) {
 
 function drawDetail() {
   $('#detail-title').textContent = detailTitle(current);
+  if (current.type === 'compare') $('#detail-title').innerHTML = current.ids.map((id,i) => `<span class="c${i}">${esc(name(id))}</span>`).join(' × ');
   $('[data-action="back"]').hidden =
     !stack.length && !document.body.classList.contains('single');
   if (current.type === 'creator') drawCreator(current.id);
@@ -1043,7 +1048,7 @@ function openDetail(detail, { nested = false, focus = true } = {}) {
   updateLayout();
   drawDetail();
   $('#detail').scrollTop = 0;
-  if (document.body.classList.contains('single')) window.scrollTo(0, 0);
+  if (!desktop.matches) $('#detail').classList.remove('pane-collapsed');
   if (focus) $('#detail-title').focus({ preventScroll: true });
 }
 
@@ -1056,7 +1061,7 @@ function closeDetail({ focus = false } = {}) {
   updateLayout();
   if (raw) renderSource({ syncControls: true });
   $('#main').scrollTop = listScroll;
-  if (!desktop.matches) window.scrollTo(0, documentScroll);
+
   if (focus) $('#main').focus({ preventScroll: true });
 }
 
@@ -1100,9 +1105,10 @@ function selectCreator(id, checked) {
       selected.length === 1
         ? { type: 'creator', id: selected[0] }
         : { type: 'compare', ids: [...selected], conditions };
-    openDetail(detail, { focus: document.body.classList.contains('single') });
+    openDetail(detail, { focus: false });
   }
   syncChecks();
+  renderSource();
 }
 
 function conditionsChanged() {
@@ -1137,6 +1143,7 @@ function navigate(nextPage, nextTab) {
     target = undefined;
     lyricist = composer = includeSelf = false;
   }
+  if (nextPage === 'search' && nextTab === 1) { nextPage = 'analysis'; nextTab = 2; }
   page = nextPage;
   tab = nextTab;
   if (features[page]) expandedGroups.add(page);
@@ -1164,7 +1171,7 @@ document.addEventListener('click', (event) => {
   const nested = Boolean(element.closest('#detail'));
   switch (command) {
     case 'nav':
-      navigate(value, 0);
+      navigate(value, value === 'analysis' ? 2 : 0);
       break;
     case 'feature':
       if (value !== page || Number(feature) !== tab)
@@ -1212,15 +1219,8 @@ document.addEventListener('click', (event) => {
       break;
     case 'choose':
     case 'from':
-      if (value && desktop.matches) {
-        navigate('analysis', 2);
-        pending = [value];
-        renderSource();
-        break;
-      }
-      pending = value ? [value] : [];
-      picking = !inComparisonPicker();
-      closeDetail();
+      navigate('analysis', 2);
+      if (value) selectCreator(value, true);
       break;
     case 'cancel':
       pending = [];
@@ -1237,6 +1237,11 @@ document.addEventListener('click', (event) => {
       openDetail({ type: 'compare', ids, conditions: defaultComparison() });
       break;
     }
+    case 'select':
+      selectCreator(value, !selected.includes(value));
+      break;
+    case 'kana':
+      kanaGroup = value; renderSource(); break;
     case 'creator':
     case 'song':
     case 'pair': {
@@ -1340,7 +1345,7 @@ $('#home-pair-mode').addEventListener('click', (event) => {
 });
 
 $('#query').addEventListener('input', (event) => {
-  query[tab] = event.target.value;
+  query[inComparisonPicker() ? 1 : tab] = event.target.value;
   renderSource();
 });
 
