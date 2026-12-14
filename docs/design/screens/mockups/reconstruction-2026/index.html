@@ -45,26 +45,9 @@
             <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
           ><span>ランキング</span></a
         >
+<a data-action="feature:analysis:1" href="?view=analysis&tab=compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4z M14 14h6v6h-6z M14 4h6v6h-6z M4 14h6v6H4z"/></svg><span>作家一覧・比較</span></a>
+<a data-action="feature:analysis:0" href="?view=analysis&tab=pairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18 M6 15l5-5 4 3 6-7"/></svg><span>共同制作ランキング</span></a>
         <a data-action="nav:search" href="?view=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>楽曲検索</span></a>
-        <div class="nav-group">
-          <button
-            class="nav-parent"
-            type="button"
-            data-group="analysis"
-            aria-expanded="true"
-            aria-controls="nav-analysis"
-            title="分析"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
-            ><span>分析</span
-            ><svg class="nav-disclosure" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-          <div class="nav-children" id="nav-analysis"><a data-action="feature:analysis:1" href="?view=analysis&tab=compare">作家一覧・比較</a><a data-action="feature:analysis:0" href="?view=analysis&tab=pairs">共同制作分析</a>
-          </div>
-        </div>
         <a data-action="nav:more" href="?view=more"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6h16 M4 12h16 M4 18h16" /></svg
@@ -188,10 +171,10 @@
               作曲」は同じ音源で両方を担当した作品を数えます。同数は同順位で、次の順位は同順位の人数分だけ飛びます。
             </p>
             <p>
-              作詞×作曲は、同じ音源の作詞者と作曲者を組み合わせて作品を数えます。ホームの作詞×作曲と分析の作詞×作曲の初期表示では、同一作家の行を除いて順位を振り直します。分析では同一作家も表示できます。
+              作詞×作曲は、同じ音源の作詞者と作曲者を組み合わせて作品を数えます。ホームの作詞×作曲と共同制作ランキングの作詞×作曲の初期表示では、同一作家の行を除いて順位を振り直します。共同制作ランキングでは同一作家も表示できます。
             </p>
             <p>
-              共同制作分析「すべて」では、同じ音源にクレジットされた別の作家を、同じ担当区分を含む全区分から数えます。同じ作品で何度共担しても相手ごとに1作品です。共通クレジットに基づく指標で、実際の制作過程を示すものではありません。
+              共同制作ランキング「すべて」では、同じ音源にクレジットされた別の作家を、同じ担当区分を含む全区分から数えます。同じ作品で何度共担しても相手ごとに1作品です。共通クレジットに基づく指標で、実際の制作過程を示すものではありません。
             </p>
             <h3>年別・期間別の集計について</h3>
             <p>
@@ -211,10 +194,10 @@
             </p>
             <h3>カバー曲の集計について</h3>
             <p>
-              ホームでは、カバー曲を除いた作品・音源を集計します。ランキングと分析でも初期表示ではカバー曲を除き、「カバー曲を含める」で切り替えられます。
+              ホームでは、カバー曲を除いた作品・音源を集計します。ランキングと共同制作ランキングでも初期表示ではカバー曲を除き、「カバー曲を含める」で切り替えられます。
             </p>
             <p>
-              検索・詳細画面ではカバー曲を含む全実績を閲覧できるため、ランキング・分析画面と表示される曲数が異なる場合があります。
+              検索・詳細画面ではカバー曲を含む全実績を閲覧できるため、ランキング・共同制作ランキング画面と表示される曲数が異なる場合があります。
             </p>
             <p>
               カバー作品は、対象アーティストの再録音なども含めて作品単位で除外します。オリジナル作品の再録音や別バージョンには、通常の作品単位の集計ルールを適用します。
@@ -478,15 +461,12 @@
           <path d="M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z" /></svg
         ><span>ランキング</span></a
       >
+<a data-action="feature:analysis:1" href="?view=analysis&tab=compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4z M14 14h6v6h-6z M14 4h6v6h-6z M4 14h6v6H4z"/></svg><span>作家比較</span></a>
+<a data-action="feature:analysis:0" href="?view=analysis&tab=pairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18 M6 15l5-5 4 3 6-7"/></svg><span>共同制作</span></a>
       <a data-action="nav:search" href="?view=search"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" /></svg
         ><span>楽曲検索</span></a
-      >
-      <a data-action="nav:analysis" href="?view=analysis"
-        ><svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 3v18h18 M6 15l5-5 4 3 6-7" /></svg
-        ><span>分析</span></a
       >
       <a data-action="nav:more" href="?view=more"
         ><svg viewBox="0 0 24 24" aria-hidden="true">

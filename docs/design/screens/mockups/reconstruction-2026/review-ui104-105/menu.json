@@ -1,0 +1,128 @@
+{
+  "tabs": [
+    {
+      "label": "ホーム",
+      "x": 0,
+      "width": 50.828125,
+      "height": 48,
+      "textWidth": 29.703125,
+      "fits": true
+    },
+    {
+      "label": "ランキング",
+      "x": 50.828125,
+      "width": 50.828125,
+      "height": 48,
+      "textWidth": 49.703125,
+      "fits": true
+    },
+    {
+      "label": "作家比較",
+      "x": 101.65625,
+      "width": 50.828125,
+      "height": 48,
+      "textWidth": 40,
+      "fits": true
+    },
+    {
+      "label": "共同制作",
+      "x": 152.484375,
+      "width": 50.84375,
+      "height": 48,
+      "textWidth": 40,
+      "fits": true
+    },
+    {
+      "label": "楽曲検索",
+      "x": 203.328125,
+      "width": 50.828125,
+      "height": 48,
+      "textWidth": 40,
+      "fits": true
+    },
+    {
+      "label": "その他",
+      "x": 254.15625,
+      "width": 50.828125,
+      "height": 48,
+      "textWidth": 30,
+      "fits": true
+    }
+  ],
+  "390": [
+    {
+      "label": "順位と提供曲数",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "年別提供楽曲数",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "共同制作作家 TOP3",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "提供楽曲一覧",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    }
+  ],
+  "1440": [
+    {
+      "label": "順位と提供曲数",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "年別提供楽曲数",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "共同制作作家 TOP3",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    },
+    {
+      "label": "提供楽曲一覧",
+      "size": "17.6px",
+      "weight": "700",
+      "color": "rgb(39, 34, 42)",
+      "border": "0px",
+      "padding": "0px",
+      "margin": "10px"
+    }
+  ]
+}

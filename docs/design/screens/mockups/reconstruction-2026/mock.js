@@ -61,7 +61,7 @@ let page = ['ranking', 'search', 'analysis', 'more'].includes(initialPage)
   : 'home';
 const features = {
   search: ['楽曲検索', '作家一覧・比較'],
-  analysis: ['共同制作分析', '作家一覧・比較'],
+  analysis: ['共同制作ランキング', '作家一覧・比較'],
 };
 const featureKeys = {
   search: ['songs', 'creators'],
@@ -269,7 +269,7 @@ function renderAnalysis() {
     const other = first === target ? second : first;
     return name(other) + (directed ? (first === target ? '（作曲）' : '（作詞）') : '');
   }
-  setHeading('#results-heading', target ? name(target) + 'の共同制作実績' : '共同制作分析');
+  setHeading('#results-heading', target ? name(target) + 'の共同制作実績' : '集計結果');
   if (target) {
     $('#notes').textContent = 'ⓘ 順位は対象作家で絞り込む前の全体順位です。' +
       (directed ? '担当作品数は全担当区分、人数は本人を除く実人数です。' : '');
@@ -331,16 +331,16 @@ function renderSource({ syncControls = false, keepFocus } = {}) {
   }
   if (page === 'more') return;
   $('#title').textContent =
-    desktop.matches && features[page]
+    features[page]
       ? features[page][tab]
-      : { ranking: 'ランキング', search: '検索', analysis: '分析' }[page];
-  const sectionName = { ranking: '集計', search: '検索', analysis: '分析' }[
+      : { ranking: 'ランキング', search: '検索', analysis: '集計' }[page];
+  const sectionName = { ranking: '集計', search: '検索', analysis: '集計' }[
     page
   ];
   setHeading('#filters-heading', sectionName + '条件');
   setHeading('#results-heading', sectionName + '結果');
   $('#tabs').hidden = !ranking;
-  $('#feature-tabs').hidden = desktop.matches || page !== 'analysis';
+  $('#feature-tabs').hidden = true;
   const tabHost = ranking ? $('#tabs') : $('#feature-tabs');
   const tabMarkup = ranking
     ? tabs(labels, 'role', role)

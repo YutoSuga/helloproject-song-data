@@ -716,3 +716,13 @@ button:focus-visible, a:focus-visible { outline:2px solid #345e89; outline-offse
   body:not(.collapsed) #menu { margin-inline-start:.5px; }
   body:not(.collapsed) #pc-nav > a, body:not(.collapsed) .nav-parent { padding-inline-start:10.5px; }
 }
+
+/* UI-104: only the section heading decoration; retain section separators. */
+#detail .detail-yearly h2 { border-bottom:0; padding-bottom:0; }
+#detail section h2 { font-size:1.1rem; font-weight:700; color:inherit; margin-block:10px; }
+/* UI-105: equal, directly accessible six destinations. */
+@media(max-width:640px) {
+  .creator-lab nav.mobile { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .creator-lab nav.mobile a { min-width:0; min-height:48px; padding-inline:0; }
+  .creator-lab nav.mobile a span { white-space:nowrap; font-size:10px; letter-spacing:0; }
+}
