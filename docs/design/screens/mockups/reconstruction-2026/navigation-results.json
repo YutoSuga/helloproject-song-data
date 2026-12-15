@@ -1,0 +1,22 @@
+[
+  {
+    "w": 1131,
+    "single": true
+  },
+  {
+    "w": 1132,
+    "single": false
+  },
+  {
+    "w": 1440,
+    "pos": 300,
+    "restored": 300,
+    "list": 300
+  },
+  {
+    "w": 390,
+    "pos": 500,
+    "restored": 500,
+    "list": 800
+  }
+]

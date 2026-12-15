@@ -1,0 +1,1 @@
+{"tests":{"pass":273,"fail":0},"canonical":"pass","ids":{"base":"536f804570532640a056240b133f64aeb6ebc09c","additions":[],"deletions":[],"identity_review":[]},"site_build":"pass","songs_validate":"pass","rankings_validate":"pass","site_check_generated":"pass","browsers":["Chromium"],"not_tested":["Firefox","Safari","physical mobile devices"]}

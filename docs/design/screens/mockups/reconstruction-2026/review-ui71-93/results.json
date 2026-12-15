@@ -1,0 +1,390 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "view": "ranking",
+      "viewport": 320,
+      "scrollWidth": 305,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "view": "analysis&tab=compare",
+      "viewport": 320,
+      "scrollWidth": 305,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "view": "analysis&tab=pairs",
+      "viewport": 320,
+      "scrollWidth": 305,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "view": "search",
+      "viewport": 320,
+      "scrollWidth": 305,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "view": "analysis&tab=creator",
+      "viewport": 320,
+      "scrollWidth": 305,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "view": "ranking",
+      "viewport": 390,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "view": "analysis&tab=compare",
+      "viewport": 390,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "view": "analysis&tab=pairs",
+      "viewport": 390,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "view": "search",
+      "viewport": 390,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "view": "analysis&tab=creator",
+      "viewport": 390,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "view": "ranking",
+      "viewport": 430,
+      "scrollWidth": 415,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "view": "analysis&tab=compare",
+      "viewport": 430,
+      "scrollWidth": 415,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "view": "analysis&tab=pairs",
+      "viewport": 430,
+      "scrollWidth": 415,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "view": "search",
+      "viewport": 430,
+      "scrollWidth": 415,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "view": "analysis&tab=creator",
+      "viewport": 430,
+      "scrollWidth": 415,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "view": "ranking",
+      "viewport": 640,
+      "scrollWidth": 625,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "view": "analysis&tab=compare",
+      "viewport": 640,
+      "scrollWidth": 625,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "view": "analysis&tab=pairs",
+      "viewport": 640,
+      "scrollWidth": 625,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "view": "search",
+      "viewport": 640,
+      "scrollWidth": 625,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "view": "analysis&tab=creator",
+      "viewport": 640,
+      "scrollWidth": 625,
+      "overflow": false
+    },
+    {
+      "width": 641,
+      "view": "ranking",
+      "viewport": 641,
+      "scrollWidth": 626,
+      "overflow": false
+    },
+    {
+      "width": 641,
+      "view": "analysis&tab=compare",
+      "viewport": 641,
+      "scrollWidth": 626,
+      "overflow": false
+    },
+    {
+      "width": 641,
+      "view": "analysis&tab=pairs",
+      "viewport": 641,
+      "scrollWidth": 626,
+      "overflow": false
+    },
+    {
+      "width": 641,
+      "view": "search",
+      "viewport": 641,
+      "scrollWidth": 626,
+      "overflow": false
+    },
+    {
+      "width": 641,
+      "view": "analysis&tab=creator",
+      "viewport": 641,
+      "scrollWidth": 626,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "view": "ranking",
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "view": "analysis&tab=compare",
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "view": "analysis&tab=pairs",
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "view": "search",
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "view": "analysis&tab=creator",
+      "viewport": 1024,
+      "scrollWidth": 1009,
+      "overflow": false
+    },
+    {
+      "width": 1199,
+      "view": "ranking",
+      "viewport": 1199,
+      "scrollWidth": 1184,
+      "overflow": false
+    },
+    {
+      "width": 1199,
+      "view": "analysis&tab=compare",
+      "viewport": 1199,
+      "scrollWidth": 1184,
+      "overflow": false
+    },
+    {
+      "width": 1199,
+      "view": "analysis&tab=pairs",
+      "viewport": 1199,
+      "scrollWidth": 1184,
+      "overflow": false
+    },
+    {
+      "width": 1199,
+      "view": "search",
+      "viewport": 1199,
+      "scrollWidth": 1184,
+      "overflow": false
+    },
+    {
+      "width": 1199,
+      "view": "analysis&tab=creator",
+      "viewport": 1199,
+      "scrollWidth": 1184,
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "view": "ranking",
+      "viewport": 1200,
+      "scrollWidth": 1185,
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "view": "analysis&tab=compare",
+      "viewport": 1200,
+      "scrollWidth": 1185,
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "view": "analysis&tab=pairs",
+      "viewport": 1200,
+      "scrollWidth": 1185,
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "view": "search",
+      "viewport": 1200,
+      "scrollWidth": 1185,
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "view": "analysis&tab=creator",
+      "viewport": 1200,
+      "scrollWidth": 1185,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "view": "ranking",
+      "viewport": 1280,
+      "scrollWidth": 1265,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "view": "analysis&tab=compare",
+      "viewport": 1280,
+      "scrollWidth": 1265,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "view": "analysis&tab=pairs",
+      "viewport": 1280,
+      "scrollWidth": 1265,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "view": "search",
+      "viewport": 1280,
+      "scrollWidth": 1265,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "view": "analysis&tab=creator",
+      "viewport": 1280,
+      "scrollWidth": 1265,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "view": "ranking",
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "view": "analysis&tab=compare",
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "view": "analysis&tab=pairs",
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "view": "search",
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "view": "analysis&tab=creator",
+      "viewport": 1440,
+      "scrollWidth": 1425,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "view": "ranking",
+      "viewport": 1920,
+      "scrollWidth": 1905,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "view": "analysis&tab=compare",
+      "viewport": 1920,
+      "scrollWidth": 1905,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "view": "analysis&tab=pairs",
+      "viewport": 1920,
+      "scrollWidth": 1905,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "view": "search",
+      "viewport": 1920,
+      "scrollWidth": 1905,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "view": "analysis&tab=creator",
+      "viewport": 1920,
+      "scrollWidth": 1905,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}
