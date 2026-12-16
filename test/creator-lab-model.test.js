@@ -16,7 +16,7 @@ test('published pairs are identical when enabled, and shared display rankings re
   ].map(([lyricist_creator_id, composer_creator_id, work_count]) => ({
     lyricist_creator_id, composer_creator_id, work_count, lyricist_name: '同名', composer_name: '同名'
   }));
-  assert.deepEqual(rankVisiblePairs(fixture).map(row => row.rank), [1, 2, 3, 3]);
+  assert.deepEqual(rankVisiblePairs(fixture).map(row => row.rank), [2, 3, 4, 4]);
   assert.equal(rankVisiblePairs(fixture, { creator_id: 'A' }).length, 4);
   assert.equal(rankVisiblePairs(fixture, { creator_id: 'A', lyrics: '1' }).length, 1);
   assert.equal(rankVisiblePairs(fixture, { creator_id: 'A', composition: '1' }).length, 3);

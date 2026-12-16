@@ -1,11 +1,11 @@
+import { aggregationModel, creatorCollaborations } from './creator-comparison-model.js';
 import { mountPeriod } from './period-controls.js';
 import { periodIndex, periodEntries } from './period-filter.js';
-import { pairsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
+import { readCoverScope, withoutCoverWorks } from './cover-filter.js';
 import { creatorName, creatorReadings } from './creator-name.js';
 import { $, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
-import { allCollaborations, analyzeCollaborators, collaborationIndex } from './collaborators.js';
+import { analyzeCollaborators, collaborationIndex } from './collaborators.js';
 import { mountCreatorPicker } from './creator-picker.js';
-import { rankVisiblePairs } from './pair-analysis.js';
 import { collaborationLink, collaboratorRow, pairRow } from './ranking-view.js';
 import { emptyData, invalidateData, loadData, loadError, loading, readPairs } from './public-data.js';
 
@@ -44,7 +44,7 @@ const syncPicker = mountCreatorPicker(creator_id => change({
 }));
 $('pair-clear').addEventListener('click', () => change({ creator_id: null, lyrics: null, composition: null }));
 for (const [key, control] of Object.entries(flags)) {
-  control.addEventListener('change', () => change({ [key]: control.checked ? '1' : null }));
+  control.addEventListener('change', () => change({ [key]: control.checked ? '1' : key === 'include_self' ? '0' : null }));
 }
 
 async function render(restore = false, originalParams) {
@@ -53,7 +53,7 @@ async function render(restore = false, originalParams) {
   const raw = originalParams ?? new URLSearchParams(location.search);
   const hasEvidence = Object.keys(evidenceKeys).some(key => raw.has(key));
   retry.hidden = true;
-  for (const [key, control] of Object.entries(flags)) control.checked = current[key] === '1';
+  for (const [key, control] of Object.entries(flags)) control.checked = key === 'include_self' ? current[key] !== '0' : current[key] === '1';
   const pairs = current.tab === 'pairs';
   const directed = pairs && current.mode === 'lyrics_composition';
   if (hasEvidence) {
@@ -104,23 +104,27 @@ async function render(restore = false, originalParams) {
       update({ lyrics: null, composition: null }, { replace: true });
       current = state();
     }
-    for (const [key, control] of Object.entries(flags)) control.checked = Boolean(current[key]);
+    for (const [key, control] of Object.entries(flags)) control.checked = key === 'include_self' ? current[key] !== '0' : Boolean(current[key]);
     flags.lyrics.disabled = flags.composition.disabled = !current.creator_id;
     syncPicker(new Map([...creators].map(([id, name]) => [id, creatorName(id, name, readings)])), current.creator_id);
     const scope = current.include_cover ? null : readCoverScope(directed ? data : rankings);
     const works = directed ? [] : scope ? withoutCoverWorks(data.works, scope) : data.works;
+    const model = aggregationModel(directed ? data : rankings, catalog, current);
     if (pairs) {
-      const all = directed ? [] : periodEntries(allCollaborations(works), dates, current);
-      const entries = directed ? rankVisiblePairs(periodEntries(scope ? pairsWithoutCovers(published, scope) : published, dates, current), current)
-        : current.creator_id ? all.filter(row => [row.first, row.second].includes(current.creator_id)) : all;
+      const target = current.creator_id ? creatorCollaborations(model, current.creator_id, {
+        mode: directed ? 'directed' : 'all', include_self: current.include_self !== '0',
+        category: current.lyrics && current.composition ? 'lyrics_composition' : current.lyrics ? 'lyrics' : current.composition ? 'composition' : 'all'
+      }) : null;
+      const entries = target ? target.entries.map(row => ({ ...row, rank: row.creator_rank }))
+        : (directed ? model.directed : model.all).filter(row => current.include_self !== '0' || (directed ? row.lyricist_creator_id !== row.composer_creator_id : row.first !== row.second));
       const roles = current.lyrics && current.composition ? '作詞・作曲の両方'
         : current.lyrics ? '作詞' : current.composition ? '作曲' : '作詞または作曲';
       $('pair-condition').textContent = !directed ? (current.creator_id ? `${creators.get(current.creator_id)}を含む組み合わせ` : '') : current.creator_id
         ? `${creators.get(current.creator_id)}が${roles}を担当した組み合わせ`
-        : current.include_self ? 'すべての作詞・作曲ペアを表示しています。' : '異なる作家の組み合わせを表示しています。';
+        : current.include_self !== '0' ? 'すべての作詞・作曲ペアを表示しています。' : '異なる作家の組み合わせを表示しています。';
       summary.textContent = `${entries.length}組 / 延べ${entries.reduce((count, row) => count + row.work_count, 0)}曲`;
       status(message, entries.length ? '' : (directed && published.length) || current.creator_id
-        ? '条件に一致する組み合わせがありません。' + (current.lyrics && current.composition && !current.include_self
+        ? '条件に一致する組み合わせがありません。' + (current.lyrics && current.composition && current.include_self === '0'
           ? '「同一作家の組み合わせを含む」を選択すると対象を表示できます。' : '') : emptyData);
       results.replaceChildren(...entries.map(row => pairRow(row, current.artist_id, undefined, readings)));
       if (directed && hasEvidence && entries.some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {

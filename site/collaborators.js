@@ -12,15 +12,19 @@ export function collaborationIndex(works) {
   for (const work of works) {
     for (const song of work.songs) {
       const credits = new Set();
+      const roles = new Map();
       for (const credit of song.credits) {
         const { creator_id: id, creator_name: name } = credit;
         creators.set(id, name);
         if (!assigned.has(id)) assigned.set(id, new Set());
         assigned.get(id).add(work.work_id);
         credits.add(id);
+        if (!roles.has(id)) roles.set(id, new Set());
+        roles.get(id).add(credit.role);
       }
       const ids = [...credits].sort(compare);
-      for (const [i, first] of ids.entries()) for (const second of ids.slice(i + 1)) {
+      for (const [i, first] of ids.entries()) for (const second of ids.slice(i)) {
+        if (first === second && roles.get(first).size < 2) continue;
         const key = pairKey(first, second);
         if (!pairs.has(key)) pairs.set(key, { first, second, works: new Map() });
         const evidence = pairs.get(key).works;

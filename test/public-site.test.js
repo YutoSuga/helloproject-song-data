@@ -162,7 +162,7 @@ test('pair mocks share all tied top ranks and illustrate the opt-in ranking', as
   const { withoutCoverWorks, readCoverScope } = await import('../site/cover-filter.js');
   const rows = allCollaborations(withoutCoverWorks(catalog.works, readCoverScope(ranking)));
   const displayed = [...analysis.matchAll(/class="lab-count"[^>]*>(\d+)曲/g)].map(match => Number(match[1]));
-  assert.deepEqual(displayed, rows.map(row => row.work_count));
+  assert.deepEqual(displayed, rows.filter(row => row.first !== row.second).map(row => row.work_count));
   assert.doesNotMatch(home, /include.self/);
 });
 

@@ -4,9 +4,9 @@ import { compareWorkDates } from './song-catalog-model.js';
 import { compareCreatorNames, creatorName, creatorReadings } from './creator-name.js';
 import { collaborationRecordings, groupRecordings, roleBreakdown, creditName, creditsInRole } from './collaboration-credits.js';
 import { $, detailLink, element, restorePosition, setupDetail, setupDetailArtist, state, status, update } from './common.js';
-import { collaborationIndex, pairKey, selfCollaboration } from './collaborators.js';
+import { collaborationIndex, pairKey } from './collaborators.js';
 import { ALL_ROLE_LABELS } from './creator-roles.js';
-import { loadData, loadError, readPairs, loadPublishedCreators } from './public-data.js';
+import { loadData, loadError, loadPublishedCreators } from './public-data.js';
 import { detailRequestError, isCreatorId } from './site-state.js';
 
 setupDetail($('detail-back'), 'pairs');
@@ -100,8 +100,7 @@ async function render() {
     if (!creators.has(first) || !creators.has(second)) status(message, '指定された作家が見つかりません。');
     else {
       update({}, { replace: true });
-      const works = self ? selfCollaboration(readPairs(ranking), catalog.works, first)
-        : pairs.get(pairKey(first, second))?.works ?? [];
+      const works = pairs.get(pairKey(first, second))?.works ?? [];
 
       const readings = creatorReadings(ranking);
       const authors = [...new Set([first, second])].map(id => creatorName(id, creators.get(id), readings)).sort(compareCreatorNames);
@@ -112,7 +111,7 @@ async function render() {
         heading.append(detailLink('creator', author.creator_id, author.creator_name, artist));
       }
       $('collaboration-total').textContent = self
-        ? `本人が同じ音源で作詞・作曲を両方担当した作品：${works.length}曲`
+        ? `本人が同じ音源で異なる担当区分を担当した作品：${works.length}曲`
         : `共同制作曲数（全担当区分）：${works.length}曲`;
       covered = new Set(readCoverScope(ranking).work_ids);
       const recordings = collaborationRecordings(catalog.works, works).map(work => ({ ...work, first_release_date: work.songs.map(song => song.release_date).sort()[0] })).sort(compareWorkDates);

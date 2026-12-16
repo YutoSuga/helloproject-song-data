@@ -123,7 +123,7 @@ async function render(restore = false, live = false) {
       $('top-pairs').replaceChildren(element('li', loading));
       try {
         const scope = readCoverScope(data);
-        const pairs = direction ? rankVisiblePairs(pairsWithoutCovers(readPairs(data), scope))
+        const pairs = direction ? rankVisiblePairs(pairsWithoutCovers(readPairs(data), scope), { include_self: '1' })
           : allCollaborations(withoutCoverWorks((await loadData('songs', current.artist_id)).works, scope));
         if (token !== request) return;
         const readings = creatorReadings(data);

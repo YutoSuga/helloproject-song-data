@@ -67,7 +67,8 @@ export function readState(path, params) {
     state.tab = cleanSearch(state.tab, ['pairs', 'creator'], 'pairs');
     const excluded = state.tab === 'pairs' ? ['partner_id'] : ['mode', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id'];
     for (const key of excluded) delete state[key];
-    for (const key of ['lyrics', 'composition', 'include_self']) if (state[key] !== '1') delete state[key];
+    for (const key of ['lyrics', 'composition']) if (state[key] !== '1') delete state[key];
+    if (!['0', '1'].includes(state.include_self)) delete state.include_self;
   }
   if (path === '/creators/detail/') state.role = cleanSearch(state.role, ['all', 'lyrics', 'composition', 'arrangement', 'other'], 'all');
   for (const key of creatorFields) if (!isCreatorId(state[key])) delete state[key];

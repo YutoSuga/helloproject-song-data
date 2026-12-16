@@ -16,7 +16,6 @@ export function analyzeCreatorPairs(entries, creatorId, lyrics = false, composit
 
 // The public JSON is already sorted by count and the two creator IDs.
 export function rankVisiblePairs(entries, { include_self, creator_id, lyrics, composition } = {}) {
-  const visible = include_self === '1' ? entries
-    : entries.filter(row => row.lyricist_creator_id !== row.composer_creator_id);
-  return analyzeCreatorPairs(visible, creator_id, lyrics === '1', composition === '1').entries;
+  const ranked = analyzeCreatorPairs(entries, creator_id, lyrics === '1', composition === '1').entries;
+  return ranked.filter(row => include_self === '1' || row.lyricist_creator_id !== row.composer_creator_id);
 }
