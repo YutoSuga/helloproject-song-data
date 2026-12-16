@@ -81,3 +81,48 @@ test('all published artists agree with independent same-Song pair oracle', async
   }
  }
 });
+test('RV-P1-001: category evidence filters Songs before Work deduplication and period; global population stays fixed', () => {
+ const c={works:[
+  work('W00001',song('p',1999,a,b),song('q',2010,ac,b),song('r',2011,ac,b)),
+  work('W00002',song('s',1999,ac),song('t',2010,ac,b)),
+  work('W00003',song('u',1999,ac,b),song('v',2010,ac,b)),
+  work('W00004',song('x',2010,a),song('y',2010,ac,b)),
+  work('W00005',song('z',2010,a,ac,ar,b)),
+  work('W00006',song('h',2010,ar),song('i',2010,a,b))]};
+ const by={all:[['W00001',['p','q','r']],['W00002',['s','t']],['W00003',['u','v']],['W00004',['x','y']],['W00005',['z']],['W00006',['h','i']]],lyrics:[['W00001',['p']],['W00004',['x']],['W00005',['z']],['W00006',['i']]],composition:[['W00001',['q','r']],['W00002',['s','t']],['W00003',['u','v']],['W00004',['y']],['W00005',['z']]],lyrics_composition:[['W00005',['z']]],arrangement:[['W00005',['z']],['W00006',['h']]]};
+ const r={...rankings,cover_scope:{work_ids:['W00005'],song_count:1},categories:Object.fromEntries(Object.entries(by).map(([id,ws])=>[id,{entries:[entry('A',ws.map(([id,ids])=>evidence(id,ids)))]}])),lyrics_composition_pairs:{entries:[]}};
+ const m=aggregationModel(r,c,{include_cover:true,year_from:2010});
+ const all=creatorCollaborations(m,'A');
+ const composition=creatorCollaborations(m,'A',{category:'composition'});
+ assert.deepEqual(composition.entries.map(x=>[x.partner_id,x.work_count,x.global_rank,x.creator_rank]),[['B',4,1,1],['A',1,2,2]]);
+ assert.deepEqual(composition.entries[0].works.map(w=>[w.work_id,w.song_ids]),[['W00001',['q','r']],['W00002',['t']],['W00004',['y']],['W00005',['z']]]);
+ assert.equal(composition.assigned,3); // W2 first assignment predates its first collaboration
+ assert.equal(all.entries[0].work_count,4);
+ const both=creatorCollaborations(m,'A',{category:'lyrics_composition'});
+ assert.deepEqual(both.entries.map(x=>[x.partner_id,x.work_count,x.creator_rank]),[['B',1,1],['A',1,1]]);
+ const off=creatorCollaborations(m,'A',{category:'lyrics_composition',include_self:false});
+ assert.deepEqual(off.entries.map(x=>[x.global_rank,x.creator_rank]),[[1,1]]);assert.deepEqual(off.partner_ids,['B']);
+ assert.equal(off.total_work_count,1);assert.equal(off.pair_count,1);
+ const arrangement=creatorCollaborations(m,'A',{category:'arrangement'});
+ assert.equal(arrangement.pair_count,2);assert(!arrangement.entries.some(x=>x.works.some(w=>w.work_id==='W00006')));
+ assert.equal(creatorCollaborations(aggregationModel(r,c), 'A',{category:'lyrics_composition'}).pair_count,0);
+ const onlyEarlier={...r,categories:Object.fromEntries(Object.entries(by).map(([id,ws])=>[id,{entries:[entry('A',ws.filter(([id])=>id==='W00002').map(([id,ids])=>evidence(id,ids)))]}]))};
+ const independent=creatorCollaborations(aggregationModel(onlyEarlier,c,{include_cover:true,year_from:2010}),'A',{category:'composition'});
+ assert.equal(independent.assigned,0);assert.equal(independent.entries[0].work_count,1);
+ // Pair absent from the period's global population still has qualifying later evidence.
+ const late=creatorCollaborations(aggregationModel({...r,categories:Object.fromEntries(Object.entries(by).map(([id,ws])=>[id,{entries:[entry('A',ws.filter(([id])=>id==='W00001').map(([id,ids])=>evidence(id,ids)))]}]))},{works:[c.works[0]]},{include_cover:true,year_from:2010}),'A',{category:'composition'});
+ assert.equal(late.assigned,1);assert.equal(late.entries[0].global_rank,null);assert.equal(late.entries[0].work_count,1);
+});
+test('RV-P1-001: C00009 real-data no-role regression and unconditioned published totals', async () => {
+ const {readFile}=await import('node:fs/promises');
+ const expected={'G00001':[173,74,190,78],'G00004':[32,13,32,13],'G00005':[55,26,67,30]};
+ for(const [id,counts] of Object.entries(expected)){
+  const c=JSON.parse(await readFile(`site/data/songs/${id}.json`)),r=JSON.parse(await readFile(`site/data/rankings/${id}.json`));
+  const m=aggregationModel(r,c),inc=aggregationModel(r,c,{include_cover:true});
+  assert.deepEqual([m.all.length,m.directed.length,inc.all.length,inc.directed.length],counts);
+  if(id==='G00001') for(const category of ['all','lyrics','composition','lyrics_composition','arrangement']){
+   const x=creatorCollaborations(m,'C00009',{category});const zero=['lyrics','composition','lyrics_composition'].includes(category);
+   assert.equal(x.assigned,zero?0:17);assert.equal(x.pair_count,zero?0:7);assert.equal(x.total_work_count,zero?0:20);assert.equal(x.partner_ids.length,zero?0:7);
+  }
+ }
+});

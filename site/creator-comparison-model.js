@@ -11,6 +11,8 @@ export function aggregationModel(rankings, catalog, condition = {}) {
   const source = include ? rankings : rankingsWithoutCovers(rankings);
   const works = include ? catalog.works : withoutCoverWorks(catalog.works, rankings.cover_scope);
   return {
+    collaborationEvidence: allCollaborations(works),
+    categoryEvidence: source.categories, dates, condition,
     categories: Object.fromEntries(categoryIds.map(id => [id, periodEntries(source.categories[id].entries, dates, condition)])),
     all: periodEntries(allCollaborations(works), dates, condition),
     directed: periodEntries(include ? rankings.lyrics_composition_pairs.entries : pairsWithoutCovers(rankings.lyrics_composition_pairs.entries, rankings.cover_scope), dates, condition)
@@ -18,7 +20,19 @@ export function aggregationModel(rankings, catalog, condition = {}) {
 }
 
 export function creatorCollaborations(model, creatorId, { mode = 'all', category = 'all', include_self = true } = {}) {
-  const source = mode === 'all' ? model.all : model.directed;
+  let source = mode === 'all' ? model.all : model.directed;
+  if (mode === 'all' && category !== 'all') {
+    // Category evidence already encodes the existing same-Song AND rules.
+    // Filter full-history pair evidence before determining its first qualifying year.
+    const songs = new Set((model.categoryEvidence[category].entries.find(row => row.creator_id === creatorId)?.works ?? []).flatMap(work => work.song_ids));
+    const globals = new Map(model.all.map(row => [pairKey(row.first, row.second), row.rank]));
+    const candidates = model.collaborationEvidence.filter(row => row.first === creatorId || row.second === creatorId).map(row => ({
+      ...row, works: row.works.map(work => ({ ...work, song_ids: work.song_ids.filter(id => songs.has(id)) })).filter(work => work.song_ids.length)
+    }));
+    source = periodEntries(candidates, model.dates, model.condition).map(row => ({
+      ...row, global_rank: globals.get(pairKey(row.first, row.second)) ?? null
+    }));
+  }
   const ranked = mode === 'all' ? source.filter(row => row.first === creatorId || row.second === creatorId)
     : analyzeCreatorPairs(source.map(row => ({ ...row, global_rank: row.rank })), creatorId, ['lyrics', 'lyrics_composition'].includes(category), ['composition', 'lyrics_composition'].includes(category)).entries;
   let rank;
@@ -26,7 +40,7 @@ export function creatorCollaborations(model, creatorId, { mode = 'all', category
     if (row.work_count !== ranked[i - 1]?.work_count) rank = i + 1;
     const partner_id = mode === 'all' ? (row.first === creatorId ? row.second : row.first)
       : (row.lyricist_creator_id === creatorId ? row.composer_creator_id : row.lyricist_creator_id);
-    return { ...row, global_rank: row.global_rank ?? row.rank, creator_rank: rank, partner_id };
+    return { ...row, global_rank: Object.hasOwn(row, 'global_rank') ? row.global_rank : row.rank, creator_rank: rank, partner_id };
   }).filter(row => include_self !== false && include_self !== '0' || row.partner_id !== creatorId);
   return {
     entries,
