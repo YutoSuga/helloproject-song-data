@@ -7,8 +7,10 @@ export function createDetailRoot(container, markup, { preserveIds = false, onNav
   const controller = new AbortController();
   const root = document.createElement('div');
   root.innerHTML = markup;
+  root.className = 'detail-body';
   const prefix = `detail-${++sequence}-`;
   const nodes = new Map([...root.querySelectorAll('[id]')].map(node => [node.id, node]));
+  for (const [id, node] of nodes) node.classList.add(`detail-${id}`);
   if (!preserveIds) {
     for (const [id, node] of nodes) node.id = prefix + id;
     for (const node of root.querySelectorAll('[aria-controls], [aria-labelledby], [aria-describedby], [for]')) {

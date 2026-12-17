@@ -66,8 +66,9 @@ const assert = require('node:assert/strict');
    });
    for (const [key, value] of Object.entries(result)) assert(value, key);
    await page.goto('http://localhost:4173/creators/detail/?artist_id=G00001&creator_id=C00028&creator_id=C00009');
-   await page.locator('#creator-status').waitFor({ state: 'visible' });
-   assert(await page.locator('#creator-content').isHidden());
+   await page.waitForURL('**/search/**');
+   assert.equal(new URL(page.url()).searchParams.get('tab'), 'creators');
+   assert.equal(await page.locator('#creator-content').count(), 0);
    assert.deepEqual(errors, []);
    await page.close(); console.log(`${width}: standalone + container DOM PASS`);
   }

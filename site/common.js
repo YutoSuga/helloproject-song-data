@@ -45,6 +45,12 @@ function remember(focus = document.activeElement?.dataset.restore) {
 
 export function restorePosition() {
   const saved = history.state;
+  if (saved?.shell) {
+    const list = document.querySelector('.results-pane');
+    const conditions = document.querySelector('.conditions-pane');
+    if (list) list.scrollTop = saved.shell.listY ?? 0;
+    if (conditions) conditions.scrollTop = saved.shell.conditionY ?? 0;
+  }
   if (saved?.focus) document.querySelector(`[data-restore="${CSS.escape(saved.focus)}"]`)?.focus({ preventScroll: true });
   if (saved?.y != null) scrollTo(saved.x, saved.y);
   else if (path !== '/songs/detail/' || location.hash.startsWith('#song-')) $(location.hash.slice(1))?.scrollIntoView();
@@ -70,6 +76,7 @@ export function update(patch, { replace = false, keepPosition = false } = {}) {
       if (value) next[key] = value;
     }
   }
+  if (old.has('detail')) next.detail = old.get('detail');
   const target = pageUrl(path, next, location.hash);
   if (target === relative()) return;
   const current = replace ? { ...history.state, entryId: entryId() } : remember();
@@ -242,4 +249,12 @@ export function setupDetailArtist(onChange) {
     onChange();
   });
   window.addEventListener('popstate', () => { sync(); onChange(); });
+}
+
+// Invalid targets return to a usable list; transport failures retain the existing retry UI.
+export function redirectInvalidDetail() {
+ const invalid = [...document.querySelectorAll('#detail-body [role=status]')].some(node =>
+  /指定された.*(見つかりません|表示できません|公開対象外)|URLを確認/.test(node.textContent));
+ if (invalid) location.replace(pageUrl(path === '/analysis/detail/' ? '/analysis/' : '/search/',
+  { artist_id: state().artist_id, tab: path === '/songs/detail/' ? 'songs' : path === '/creators/detail/' ? 'creators' : 'pairs' }));
 }
