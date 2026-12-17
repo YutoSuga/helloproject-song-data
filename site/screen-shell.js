@@ -79,10 +79,10 @@ function setupPanes() {
     active = selected;
     layout.classList.toggle('has-detail', !!selected); pane.hidden = divider.hidden = !selected;
     if (!selected) return;
-    if (!wide.matches) { const mobile = new URL(selected, location.origin); mobile.searchParams.set('from', baseURL()); location.replace(mobile); return; }
     let url; try { url = new URL(selected, location.origin); } catch { history.replaceState(history.state, '', baseURL()); return render(); }
     const mount = mounts[pathOf(url)];
     if (!mount || url.origin !== location.origin || !isPublished(single(url.searchParams, 'artist_id')) || (pathOf(url) === '/songs/detail/' ? !isWorkId(single(url.searchParams, 'work_id')) : !isCreatorId(single(url.searchParams, 'creator_id'))) || (pathOf(url) === '/analysis/detail/' && !isCreatorId(single(url.searchParams, 'partner_id')))) { history.replaceState({ ...history.state, shell: null }, '', baseURL()); return render(); }
+    if (!wide.matches) { url.searchParams.set('from', baseURL()); location.replace(url); return; }
     back.disabled = !history.state?.shell?.depth;
     mounted = mount(body, {
       onTitle: value => { if (ticket === generation) title.textContent = value; },

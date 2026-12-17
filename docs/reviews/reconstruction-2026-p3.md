@@ -52,3 +52,13 @@ P7: 全幅で詳細選択中の操作領域/最小幅、全ブラウザ履歴分
 Render: 既存設定・analytics.jsの本番ドメイン限定条件は変更なし。通常CI成功後に既存Draft PRタイトルへ[render preview]を付加し、専用URL・SHA・実ヘッダー・GA通信の確認結果はPRへ記録する。親URLを専用URLとして扱わない。認証で確認不能な値は推測しない。
 
 変更範囲: 共通screen-shell、各公開HTMLのentry接続、common、3独立detail entry、detail-root、styles、通常/ブラウザテスト、本報告。canonical・ID・公開JSON形式・生成物・モック・CI/デプロイ設定変更なし。
+
+## push後の確認
+
+- 初回P3実装完了HEAD: `b1b27260824f7aa9ca4c374076910bae5bc173ef`。
+- 同HEADの通常CI成功: https://github.com/YutoSuga/helloproject-song-data/actions/runs/50071848188 。検証用merge `a96b1e4baaa60a81f5184f6a55ff086ec233f058`、必須step全成功、Pages upload/DeployはPR仕様どおりskip。
+- この記録とSPのURL検証順序・ブラウザ検証追加を含む最終HEAD/CIはPR本文で区別する。
+- タイトル `feat: 公開サイト再構築・作家比較機能追加 [render preview]` に更新済み。OPEN・Draft維持。
+- Render dashboardは実ブラウザで `/login-next` に遷移しSign inを表示。認証済みRenderセッション/API権限なし。確認時点でGitHubチェック/コメント/deploymentsにPR専用Preview通知なし。生成失敗・Draft制約とは断定しない。
+- PR専用URL、Preview対象SHA、ビルド/デプロイ、最新画面/直接URL/JSON、実X-Robots-Tag、GA実通信は未確認。analytics.jsの本番hostname/protocol限定条件はソース上維持。ユーザー側でRender親サービスのPR Preview生成状態を確認し、専用URL・対象SHAを共有する必要がある。設定変更・Draft解除は行わない。
+- 判定: PASS WITH LIMITATIONS。P3通常検証・CIは成功。独立レビューとユーザー画面確認へ進める。Render認証制約と代表例中心のブラウザ検証を明示する。
