@@ -198,6 +198,7 @@ if (typeof document !== 'undefined') {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('pagehide', () => remember(document.activeElement?.dataset.restore ?? history.state?.focus));
   document.addEventListener('click', event => {
+    if (event.defaultPrevented) return;
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const anchor = event.target.closest('a[data-detail]');
     if (!anchor) return;

@@ -4,19 +4,21 @@ const el = (tag, text, cls) => {
   if (cls) node.className = cls;
   return node;
 };
-export function renderYearly(detail) {
-  document.querySelector('#detail-yearly')?.remove();
-  const ranks = document.querySelector('.creator-ranks');
+export function renderYearly(detail, root = document) {
+  root.querySelector('.detail-yearly')?.remove();
+  const ranks = root.querySelector('.creator-ranks');
   const parent = ranks.closest('section');
+  const id = ranks.querySelector('tbody').id === 'creator-ranks' ? 'detail-yearly' : `${ranks.querySelector('tbody').id}-yearly`;
   if (!detail.years.length) {
-    const empty = el('section', null, 'detail-yearly'); empty.id = 'detail-yearly';
+    const empty = el('section', null, 'detail-yearly'); empty.id = id;
     empty.append(el('h2', '年別提供楽曲数'), el('p', 'このアーティストへの提供楽曲はありません。'));
     parent.after(empty); return;
   }
   const mobile = matchMedia('(max-width: 640px)').matches;
   let mode = mobile ? 'graph' : 'table';
   const area = el('section', null, 'detail-yearly');
-  area.id = 'detail-yearly';
+
+  area.id = id;
   const disclosure = el('div');
   disclosure.open = true;
   const summary = el('h2', '年別提供楽曲数');

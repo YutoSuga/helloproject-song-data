@@ -26,7 +26,10 @@ test('OCHA works through URL, saved preference, detail access and every existing
  assert.equal(resolveArtist(new URLSearchParams('artist_id=G00001'),'G00005').artist,'G00001');
  assert.equal(detailRequestError(new URLSearchParams('artist_id=G00005&work_id=W00110'),'work_id',isWorkId,'楽曲'),'');
  for(const p of ['index.html','ranking/index.html','search/index.html','creators/detail/index.html','analysis/index.html','analysis/detail/index.html']){
-  const html=await text('site/'+p);assert.match(html,/<option value="G00005">OCHA NORMA<\/option>/);assert(!html.includes('OCHA NORMA（Coming Soon）'));
+  let html=await text('site/'+p);
+  if(p==='creators/detail/index.html') html+=await text('site/creator-detail-body.js');
+  if(p==='analysis/detail/index.html') html+=await text('site/collaboration-detail-body.js');
+  assert.match(html,/<option value="G00005">OCHA NORMA<\/option>/);assert(!html.includes('OCHA NORMA（Coming Soon）'));
   assert(html.indexOf('BEYOOOOONDS')<html.indexOf('value="G00005"'));assert(html.indexOf('value="G00005"')<html.indexOf('value="G00004"'));
  }
  assert.equal(readState('/analysis/',new URLSearchParams('artist_id=G00005&include_cover=1&include_self=1')).artist_id,'G00005');
