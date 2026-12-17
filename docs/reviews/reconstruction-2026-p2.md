@@ -3,6 +3,8 @@
 ## A Git・設計境界
 
 最新main: `cfef5e7540953b9ae33b65152ade1c5b09079f63`。
+P2実装完了HEAD: `341befb5a9defd91654a62de7417caf4584059e1`（本文実装・検証報告のコミット）。以後はSHA記録のみの文書コミット。CI対象の最終head・検証用merge・実行URLはPR本文に記録する。
+
 P1最終レビューHEAD / P2開始HEAD: `a87adbf7323160b30ea02408a95ddbd58c817089`。
 GitHubを外部ネットワーク許可でfetchし、PR #140のOPEN / Draft、head branch `feature/public-site-reconstruction`、base main、MERGEABLEを確認。P1から想定外変更なし、開始時clean。main更新・取り込み・競合なし。同名リモートブランチのローカル追跡用checkoutを使用し、新規リモートブランチ・PRは作成しない。
 
