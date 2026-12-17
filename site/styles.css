@@ -1124,3 +1124,6 @@ footer .privacy-link {
  .detail-pane .detail-body > h1 { font-size:24px; }
 }
 @media (max-width:640px) { .pane-screen .screen-left > h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
+/* Keep the first menu's vertical position as well as the icon center on collapse. */
+.creator-lab .sidebar .brand { height:64px; overflow:hidden; }
+.creator-lab.sidebar-collapsed .sidebar .brand { display:block; visibility:hidden; }
