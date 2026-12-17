@@ -62,3 +62,25 @@ Render: 既存設定・analytics.jsの本番ドメイン限定条件は変更な
 - Render dashboardは実ブラウザで `/login-next` に遷移しSign inを表示。認証済みRenderセッション/API権限なし。確認時点でGitHubチェック/コメント/deploymentsにPR専用Preview通知なし。生成失敗・Draft制約とは断定しない。
 - PR専用URL、Preview対象SHA、ビルド/デプロイ、最新画面/直接URL/JSON、実X-Robots-Tag、GA実通信は未確認。analytics.jsの本番hostname/protocol限定条件はソース上維持。ユーザー側でRender親サービスのPR Preview生成状態を確認し、専用URL・対象SHAを共有する必要がある。設定変更・Draft解除は行わない。
 - 判定: PASS WITH LIMITATIONS。P3通常検証・CIは成功。独立レビューとユーザー画面確認へ進める。Render認証制約と代表例中心のブラウザ検証を明示する。
+
+## P3独立レビュー必須修正（RV-P3-001〜003）
+
+独立レビュー結果はBLOCKED（修正前HEAD `44ba1504fc7cfd469fb92c41c3b59a36206353ec`）。この判定を過去の判定として保持し、今回の修正をもって承認済みとはしない。レビュー原本 `/workspace/p3-independent-review.md` と画像 `/workspace/p3-641.png` は今回の環境に存在せず、依頼文の指摘・ソース・再現操作を使用。
+
+最新main `cfef5e7540953b9ae33b65152ade1c5b09079f63`、リモートPR HEADは報告値と一致。対象ブランチcheckout後clean。main更新なし、PRはMERGEABLE / CLEAN、OPEN・Draft・[render preview]維持。既存実装ブランチのみ使用。
+
+|指摘|原因・修正|修正前後の実測|
+|---|---|---|
+|RV-P3-001|旧1023px以下のSP sidebar/mobile/header CSSと641px以上のPCペインCSSが競合。creator-labの641px以上でPC sidebar表示・mobile/header非表示・SP上下余白解除を統一|修正前641px画像取得。修正後320/390/640/641/768/1024/1199/1200/1280/1440でnav可視性、PC開閉と左端位置、一覧/選択時document横あふれ、閉鎖操作を実Chromiumで検証。641px前後画像は実行環境 /workspace/p3-641-before.png /workspace/p3-641-after.png|
+|RV-P3-002|common.updateがdetailを保持し、setupArtistにホスト終了通知がなかった。一覧専用list-artist-change通知でURL除去・履歴終了・mount destroy・世代無効化。本文内pickerには適用しない|修正前一覧G00004変更後も詳細URL G00001残存を再現。ランキング/共同制作/楽曲検索で変更・戻る/進む/再読込後旧詳細なし。複数詳細遷移後・連続変更・取得遅延中も空本文維持。本文内artist変更は一覧G00001のまま詳細G00004へ更新を維持|
+|RV-P3-003|詳細内遷移をpushStateで積み、閉鎖は現在entryだけreplaceしていた。詳細内はhistory.state.shell.trailへURLと位置を保存しreplaceState、最初のopenのみpush。fresh選択はtrailを破棄、閉鎖でshellとURLを除去|修正前A→B→閉鎖→ブラウザ戻るでA復活を再現。修正後A→複数遷移→閉鎖→戻る/進むで非復活。詳細内戻る→別詳細で分岐、一覧から新規選択、閉鎖後新規選択、再読込を検証。ブラウザ戻るの無効化・強制反復なし|
+
+詳細内履歴は一つの開いたペインの責務とし、ブラウザ戻るは一覧へ戻る通常動作。trailは現在entryだけの平坦配列で永続ストレージ追加なし。直接URLと再読込はURLから描画。本文内戻るはtrailから位置とURLを復元。SP独立詳細は従来commonの通常遷移。UI87の選択保持/除外はP4/P6接続点として残し、今回は作家比較・一律選択リセットを追加しない。
+
+追加テスト: test/browser/p3-review-fixes.cjs（P3_BASEで既存Previewにも実行可能）。既存p2-details.cjs / p3-shell.cjsは削除・緩和なし。P2コンテナID/ARIA・イベント破棄・非同期競合、P3位置/幅/独立詳細/取得失敗再試行を再検証。P1集計・RV-P1-001・global_rank=nullは変更なし、通常回帰維持。
+
+通常検証: npm test 285成功・0失敗・skip 0。canonical全14表成功、最新main完全SHA基準ID差分は追加/削除/identity_reviewなし。全3公開artistランキング・楽曲JSON成功。site:build / site:check-generated成功、生成物差分なし、git diff --check成功。listen EPERMは同一site:previewを許可されたsandbox外で再実行。ブラウザも許可された外部実行で実Chromiumを使用。
+
+変更ファイル: site/common.js、site/screen-shell.js、site/styles.css、test/browser/p3-review-fixes.cjs、本報告。canonical/ID/公開JSON形式/モック/CI/Render設定変更なし。修正後HEAD・最終HEAD・通常CI対象head/merge/URL・Preview実測は後続追記およびPR本文で固定する。
+
+進捗: P1承認済み、P2承認済み、P3必須3件対応・独立再レビュー待ち、P4〜P7未着手。全経路・全端末・実機タッチの網羅、RV-P2-002の全組合せはP7へ。独立再レビュー・Draft解除・マージ・本番公開は実施しない。

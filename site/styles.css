@@ -1079,6 +1079,10 @@ footer .privacy-link {
 .pane-divider { touch-action:none; cursor:col-resize; background:#eedce5; }
 .pane-divider:focus-visible { outline:2px solid #a92c65; }
 @media (min-width:641px) {
+ .creator-lab .sidebar { display:block; }
+ .creator-lab .sp-brand { display:none; }
+ .creator-lab:not(.simple-page) .content { padding-top:0; padding-bottom:0; }
+ .creator-lab nav.mobile { display:none; }
  .pane-screen .content { height:100dvh; display:flex; flex-direction:column; }
  .pane-screen main { flex:1; min-height:0; max-width:none; width:100%; padding:16px; display:flex; }
  .pane-screen footer { flex:none; padding:6px 16px; }

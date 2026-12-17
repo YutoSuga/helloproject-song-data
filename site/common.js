@@ -107,6 +107,7 @@ export function setupArtist(onChange) {
   sync();
   picker.addEventListener('change', () => {
     if (!isPublished(picker.value)) return;
+    document.dispatchEvent(new Event('list-artist-change'));
     update({ artist_id: picker.value, creator_id: null, lyricist_id: null, composer_id: null, partner_id: null, lyrics: null, composition: null });
     status($('artist-notice'), '');
     sync();

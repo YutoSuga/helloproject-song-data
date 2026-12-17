@@ -67,7 +67,7 @@ function setupPanes() {
   if (history.state?.paneOpen) { conditions.open = history.state.paneOpen.conditions; results.open = history.state.paneOpen.results; }
   for (const section of [conditions, results]) section.addEventListener('toggle', () => history.replaceState({ ...history.state, paneOpen: { conditions: conditions.open, results: results.open } }, ''));
   window.addEventListener('load', restorePosition);
-  const relative = () => location.pathname + location.search + location.hash;
+
   const snapshot = () => {
     const focus = pane.contains(document.activeElement) ? document.activeElement?.dataset.restore : null;
     history.replaceState({ ...history.state, shell: { ...history.state?.shell, detailY: pane.scrollTop, listY: results.scrollTop, conditionY: conditions.scrollTop, focus } }, '');
@@ -83,7 +83,7 @@ function setupPanes() {
     const mount = mounts[pathOf(url)];
     if (!mount || url.origin !== location.origin || !isPublished(single(url.searchParams, 'artist_id')) || (pathOf(url) === '/songs/detail/' ? !isWorkId(single(url.searchParams, 'work_id')) : !isCreatorId(single(url.searchParams, 'creator_id'))) || (pathOf(url) === '/analysis/detail/' && !isCreatorId(single(url.searchParams, 'partner_id')))) { history.replaceState({ ...history.state, shell: null }, '', baseURL()); return render(); }
     if (!wide.matches) { url.searchParams.set('from', baseURL()); location.replace(url); return; }
-    back.disabled = !history.state?.shell?.depth;
+    back.disabled = !history.state?.shell?.trail?.length;
     mounted = mount(body, {
       onTitle: value => { if (ticket === generation) title.textContent = value; },
       onNavigate: anchor => {
@@ -106,7 +106,10 @@ function setupPanes() {
     if (fresh && active === url.pathname + url.search + url.hash) return;
     snapshot(); if (fresh) origin = anchor;
     const target = new URL(location); target.searchParams.set('detail', url.pathname + url.search + url.hash);
-    history.pushState({ ...history.state, shell: { depth: fresh ? 0 : (history.state?.shell?.depth ?? 0) + 1, listY: results.scrollTop, conditionY: conditions.scrollTop, detailY: 0, originFocus: fresh ? anchor?.dataset.restore : history.state?.shell?.originFocus } }, '', target);
+    const trail = fresh ? [] : [...(history.state?.shell?.trail ?? []), { url: active, shell: { ...history.state?.shell, trail: undefined } }];
+    // One browser entry per open pane; detail navigation belongs to the pane.
+    const write = fresh && !active ? 'pushState' : 'replaceState';
+    history[write]({ ...history.state, shell: { trail, listY: results.scrollTop, conditionY: conditions.scrollTop, detailY: 0, originFocus: fresh ? anchor?.dataset.restore : history.state?.shell?.originFocus } }, '', target);
     render();
   }
   document.addEventListener('click', event => {
@@ -115,8 +118,17 @@ function setupPanes() {
     const url = new URL(a.href); if (!mounts[pathOf(url)] || url.origin !== location.origin) return;
     event.preventDefault(); navigate(url, true, a);
   }, true);
-  back.onclick = () => { snapshot(); history.back(); };
+  back.onclick = () => {
+    const previous = history.state?.shell?.trail?.at(-1);
+    if (!previous) return;
+    const target = new URL(location); target.searchParams.set('detail', previous.url);
+    history.replaceState({ ...history.state, shell: { ...previous.shell, trail: history.state.shell.trail.slice(0, -1) } }, '', target); render();
+  };
   close.onclick = () => { snapshot(); const focus = history.state?.shell?.originFocus; history.replaceState({ ...history.state, shell: null }, '', baseURL()); render(); if (origin?.isConnected) origin.focus({ preventScroll: true }); else if (focus) results.querySelector(`[data-restore="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true }); };
+  document.addEventListener('list-artist-change', () => {
+    // UI87 selection reconciliation can be connected by the future creator list.
+    history.replaceState({ ...history.state, shell: null }, '', baseURL()); render();
+  });
   window.addEventListener('popstate', () => { render(); results.scrollTop = history.state?.shell?.listY ?? results.scrollTop; conditions.scrollTop = history.state?.shell?.conditionY ?? conditions.scrollTop; });
   window.addEventListener('pagehide', snapshot);
   function resize(value) {
