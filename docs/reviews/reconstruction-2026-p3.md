@@ -84,3 +84,13 @@ Render: 既存設定・analytics.jsの本番ドメイン限定条件は変更な
 変更ファイル: site/common.js、site/screen-shell.js、site/styles.css、test/browser/p3-review-fixes.cjs、本報告。canonical/ID/公開JSON形式/モック/CI/Render設定変更なし。修正後HEAD・最終HEAD・通常CI対象head/merge/URL・Preview実測は後続追記およびPR本文で固定する。
 
 進捗: P1承認済み、P2承認済み、P3必須3件対応・独立再レビュー待ち、P4〜P7未着手。全経路・全端末・実機タッチの網羅、RV-P2-002の全組合せはP7へ。独立再レビュー・Draft解除・マージ・本番公開は実施しない。
+
+### 修正push後の証跡
+
+- 修正後HEAD: `944b582d8da455c5f9842d2a024c1070adebb37f`。通常CI https://github.com/YutoSuga/helloproject-song-data/actions/runs/50106800716 成功。対象head同SHA、merge `6d4c7625965163be4eef748634a109a08f6da804`。必須step全成功、Pages upload/DeployはPR仕様どおりskip。
+- ローカル最終ソースで追加ブラウザ・既存P3・P2（390/1280）すべて成功。修正前002/003は元HEADのソースを一時配信して実ブラウザ再現後、修正ソースへ復元し再検証。641px前後画像も目視確認。
+- 既存Preview https://helloproject-song-preview-pr-140.onrender.com は同PRへのpushで更新。GitHub deployment `8639178779` は上記修正HEAD、status success。Render log URL: https://dashboard.render.com/static/srv-dchuqa7lk1mc7393t020/deploys/dep-dci17be7bikc739ejk7g 。dashboardの内部ビルドログは認証して閲覧していない。
+- 配信screen-shell.js / common.js / styles.cssのバイト列は修正HEADと一致。SHA256は順に `98eb2dafe5b56da2d7fdb40f009e21248539c19faa63627d12e2ad058d557d31` / `6c70b5c858e91372e85bfb932c796b78dbb46951cda3951c6c151b5142fec932` / `e3e15005ae772749181f8f5710bfe477cfbfcc076b58cfa7a185cb6a984b6434`。
+- Previewに対する追加ブラウザ検証も成功（10幅・artist変更・閉鎖履歴分岐等）。HTTPヘッダーおよびブラウザのrankingレスポンスでX-Robots-Tag: noindex。新規Chromiumコンテキストでranking→詳細、待機を含む実リクエスト監視でGA/gtagリクエスト0件。全操作・将来の通信を保証する意味ではない。
+- 本追記は文書のみの後続commit。最終HEADとそのCI/merge/deployment確認はPR本文に記録し、自己参照SHA追記のためのcommitを繰り返さない。
+- 判定: PASS WITH LIMITATIONS。必須修正3件・通常検証完了、独立再レビューへ進める。制約はレビュー原本不在、Render内部ログ未閲覧、代表操作中心で全端末/全経路の網羅はP7。P3は承認済みではない。
