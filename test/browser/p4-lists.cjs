@@ -14,6 +14,7 @@ for(const [artist,id] of [['G00001','C00028'],['G00001','C00009'],['G00004','C00
   const texts=await p.locator('#results > li').allTextContents();expected.entries.forEach((r,i)=>{assert(texts[i].startsWith(r.creator_rank+'位'));assert(texts[i].includes(r.work_count+'曲'));assert(texts[i].includes('全体順位：'+(r.global_rank==null?'－':r.global_rank+'位')));});
  }
 }
+await visit('/analysis/?artist_id=G00001&tab=creator&creator_id=C00028');assert.equal(new URL(p.url()).searchParams.get('tab'),'pairs');await p.locator('[data-mode=lyrics_composition]').click();assert.equal(new URL(p.url()).searchParams.get('mode'),'lyrics_composition');
 for(const condition of [{year_from:'2019',year_to:'2022'},{include_cover:'1'},{include_cover:'1',year_from:'2020'}]){
  const rankings=JSON.parse(fs.readFileSync('site/data/rankings/G00001.json')),catalog=JSON.parse(fs.readFileSync('site/data/songs/G00001.json'));
  for(const mode of ['all','lyrics_composition']){

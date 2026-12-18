@@ -6,7 +6,7 @@ export function renderCreatorGroups(list, rows, artist) {
   const bounds = ['あ','か','さ','た','な','は','ま','や','ら','わ'];
   const grouped = labels.map(() => []);
   for (const row of rows) {
-    const kana = (row.name_kana || '').normalize('NFKC').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-96));
+    const kana = (row.name_kana || '').normalize('NFKC').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-96)).normalize('NFD').replace(/[\u3099\u309a]/g,'');
     let group = 10;
     if (/^[ぁ-ん]/.test(kana)) { group = 0; for(let i=0;i<bounds.length;i++) if(kana >= bounds[i]) group = i; }
     grouped[group].push(row);

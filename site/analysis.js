@@ -8,6 +8,9 @@ import { mountCreatorPicker } from './creator-picker.js';
 import { collaborationLink } from './ranking-view.js';
 import { emptyData, invalidateData, loadData, loadError, loading, readPairs } from './public-data.js';
 
+// Retire the old creator-analysis tab before normal controls start writing state.
+if (state().tab === 'creator') update({tab:'pairs',mode:'all'},{replace:true});
+
 const results = $('results');
 const summary = $('summary');
 const message = $('data-status');
