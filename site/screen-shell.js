@@ -1,19 +1,17 @@
 import { restorePosition } from './common.js';
-import { mountCreatorDetail } from './creator-detail-body.js';
-import { mountCollaborationDetail } from './collaboration-detail-body.js';
-import { mountSongDetail } from './song-detail-body.js';
 import { pathOf, readState, isPublished, isCreatorId, isWorkId, single } from './site-state.js';
 
 // Existing URLs remain the navigation contract. Only the host presentation differs.
-const mounts = { '/creators/detail/': mountCreatorDetail, '/analysis/detail/': mountCollaborationDetail, '/songs/detail/': mountSongDetail };
+const mounts = { '/creators/detail/': () => import('./creator-detail-body.js').then(m => m.mountCreatorDetail), '/analysis/detail/': () => import('./collaboration-detail-body.js').then(m => m.mountCollaborationDetail), '/songs/detail/': () => import('./song-detail-body.js').then(m => m.mountSongDetail) };
 const wide = matchMedia('(min-width:641px)');
 const main = document.querySelector('main');
 const sourcePath = pathOf(location);
+const icons = ['M3 10 12 3l9 7v11H3z M9 21v-7h6v7', 'M3 21V10h5v11z M10 21V3h5v18z M17 21V7h4v14z', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M18 15a6 6 0 0 1 4 6', 'M7 7l10 10 M7 17 17 7 M9 5a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M23 19a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M23 5a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M9 19a4 4 0 1 1-8 0 4 4 0 0 1 8 0', 'M21 21l-5-5 M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z', 'M4 6h16 M4 12h16 M4 18h16'];
 const menus = [ ['/', 'ホーム', 'ホーム', '⌂'], ['/ranking/', 'ランキング', 'ランキング', '▥'], ['/search/?tab=creators', '作家一覧・比較', '作家比較', '♧'], ['/analysis/', '共同制作ランキング', '共同制作', '♧'], ['/search/?tab=songs', '楽曲検索', '楽曲検索', '⌕'], ['/more/', 'その他', 'その他', '☰'] ];
 for (const nav of document.querySelectorAll('nav.desktop, nav.mobile')) {
   nav.replaceChildren(...menus.map(([href, pc, sp, icon]) => {
     const a = document.createElement('a'); a.href = href; a.dataset.nav = ''; a.title = pc;
-    const glyph = document.createElement('span'); glyph.className = 'nav-icon'; glyph.textContent = icon; glyph.setAttribute('aria-hidden', 'true');
+    const glyph = document.createElement('span'); glyph.className = 'nav-icon'; glyph.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icons[menus.findIndex(menu => menu[0] === href)]}"/></svg>`; glyph.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span'); label.className = 'nav-label'; label.textContent = nav.classList.contains('mobile') ? sp : pc;
     a.append(glyph, label);
     if (sourcePath === pathOf(new URL(href, location.origin)) && (!href.includes('tab=') || new URL(href, location.origin).searchParams.get('tab') === (new URLSearchParams(location.search).get('tab') ?? 'songs'))) a.setAttribute('aria-current', 'page');
@@ -48,14 +46,20 @@ function setupPanes() {
     const el = document.createElement('details'); el.className = cls; el.open = true;
     const summary = document.createElement('summary'); summary.textContent = label; el.append(summary); return el;
   }
-  const conditions = section('条件', 'conditions-pane'); const results = section('一覧', 'results-pane');
-  const resultPanel = main.querySelector('[role=tabpanel]');
+  const searching = sourcePath === '/search/';
+  const conditions = section(searching ? '検索条件' : '集計条件', 'conditions-pane'); const results = section(searching ? '検索結果' : sourcePath === '/ranking/' ? '作家ランキング' : '集計結果', 'results-pane');
+  const resultPanel = main.querySelector('[role=tabpanel], #tab-panel');
   for (const node of [...main.children]) if (node !== heading) (node === resultPanel ? results : conditions).append(node);
   // Move existing controls without recreating listeners or duplicating IDs.
   for (const node of [...resultPanel.children]) {
     if (node.matches('.lab-controls, .creator-combobox, #pair-clear')) conditions.append(node);
   }
-  left.append(heading, conditions, results); layout.append(left); main.append(layout);
+  if (sourcePath === '/ranking/') {
+    const tabs = conditions.querySelector('[role=tablist]');
+    if (tabs) { tabs.classList.add('ranking-tabs'); }
+    const cards = conditions.querySelector('#aggregate-counts'); if(cards) results.children[0].after(cards);
+    left.append(heading, conditions); if(tabs) left.append(tabs); left.append(results);
+  } else left.append(heading, conditions, results); layout.append(left); main.append(layout);
   const divider = document.createElement('div'); divider.className = 'pane-divider'; divider.tabIndex = 0; divider.setAttribute('role', 'separator'); divider.setAttribute('aria-label', '一覧と詳細の幅'); divider.setAttribute('aria-orientation', 'vertical');
   const pane = document.createElement('aside'); pane.className = 'detail-pane artist-detail'; pane.setAttribute('aria-label', '詳細');
   const bar = document.createElement('div'); bar.className = 'detail-toolbar';
@@ -69,8 +73,9 @@ function setupPanes() {
   window.addEventListener('load', restorePosition);
 
   const snapshot = () => {
+    const creatorListY = document.querySelector('#results.creator-groups')?.scrollTop ?? history.state?.creatorListY;
     const focus = pane.contains(document.activeElement) ? document.activeElement?.dataset.restore : null;
-    history.replaceState({ ...history.state, shell: { ...history.state?.shell, detailY: pane.scrollTop, listY: results.scrollTop, conditionY: conditions.scrollTop, focus } }, '');
+    history.replaceState({ ...history.state, creatorListY, shell: { ...history.state?.shell, detailY: pane.scrollTop, listY: results.scrollTop, conditionY: conditions.scrollTop, focus } }, '');
   };
   function baseURL() { const u = new URL(location); u.searchParams.delete('detail'); return u.pathname + u.search + u.hash; }
   async function render() {
@@ -78,13 +83,22 @@ function setupPanes() {
     const selected = new URLSearchParams(location.search).get('detail');
     active = selected;
     layout.classList.toggle('has-detail', !!selected); pane.hidden = divider.hidden = !selected;
-    if (!selected) return;
+    if (!selected) { body.replaceChildren(); return; }
     let url; try { url = new URL(selected, location.origin); } catch { history.replaceState(history.state, '', baseURL()); return render(); }
     const mount = mounts[pathOf(url)];
     if (!mount || url.origin !== location.origin || !isPublished(single(url.searchParams, 'artist_id')) || (pathOf(url) === '/songs/detail/' ? !isWorkId(single(url.searchParams, 'work_id')) : !isCreatorId(single(url.searchParams, 'creator_id'))) || (pathOf(url) === '/analysis/detail/' && !isCreatorId(single(url.searchParams, 'partner_id')))) { history.replaceState({ ...history.state, shell: null }, '', baseURL()); return render(); }
     if (!wide.matches) { url.searchParams.set('from', baseURL()); location.replace(url); return; }
     back.disabled = !history.state?.shell?.trail?.length;
-    mounted = mount(body, {
+    body.textContent = 'データを読み込んでいます。';
+    let factory;
+    try { factory = await mount(); } catch {
+      if (ticket !== generation) return;
+      body.textContent = '詳細を読み込めませんでした。';
+      const retry = document.createElement('button'); retry.textContent = '再読み込み'; retry.onclick = () => location.reload(); body.append(retry); return;
+    }
+    if (ticket !== generation || !wide.matches) return;
+    body.replaceChildren();
+    mounted = factory(body, {
       onTitle: value => { if (ticket === generation) title.textContent = value; },
       onNavigate: anchor => {
         const next = new URL(anchor.href); if (!mounts[pathOf(next)] || next.origin !== location.origin) return false;

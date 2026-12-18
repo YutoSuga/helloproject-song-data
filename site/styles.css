@@ -1131,3 +1131,36 @@ footer .privacy-link {
 /* Keep the first menu's vertical position as well as the icon center on collapse. */
 .creator-lab .sidebar .brand { height:64px; overflow:hidden; }
 .creator-lab.sidebar-collapsed .sidebar .brand { display:block; visibility:hidden; }
+/* UI115: shared production SVG shapes and brand selection. */
+.nav-icon svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.creator-lab nav a[aria-current=page] { background:#7f1645; color:#fff; }
+.creator-groups > li { display:flex; gap:12px; border-bottom:1px solid #ddd; padding:12px 0; }
+.creator-groups h2 { flex:0 0 2em; font-size:1rem; }
+.creator-grid { flex:1; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.creator-grid a { overflow-wrap:anywhere; }
+#kana-index { display:flex; flex-wrap:wrap; gap:4px; position:sticky; top:0; background:white; z-index:1; }
+.collaboration-row { display:grid; grid-template-columns:3em minmax(0,1fr) auto; gap:8px; padding:12px 0; }
+.collaboration-row small { grid-column:2 / -1; }
+@media(min-width:1440px) { .creator-grid {grid-template-columns:repeat(4,minmax(0,1fr));} }
+@media(min-width:1200px) { .ranking-tabs {grid-column:2; grid-row:1; } }
+[hidden] { display:none !important; }
+.conditions-pane > summary, .results-pane > summary { display:block; font-weight:bold; margin-bottom:12px; }
+#period-clear { display:none; }
+@media(min-width:641px) {
+ .screen-left:has(> .ranking-tabs) { grid-template-rows:auto auto minmax(0,1fr); }
+ .screen-left:has(> .ranking-tabs) > .conditions-pane {grid-row:2 / 4; grid-column:1;}
+ .screen-left:has(> .ranking-tabs) > .ranking-tabs {grid-row:2; grid-column:2;}
+ .screen-left:has(> .ranking-tabs) > .results-pane {grid-row:3;grid-column:2;}
+}
+@media(min-width:641px) and (max-width:1199px) {
+ .screen-left:has(> .ranking-tabs) {grid-template-rows:auto minmax(80px,30%) auto minmax(0,1fr);}
+ .screen-left:has(> .ranking-tabs) > .conditions-pane {grid-column:1;grid-row:2;}
+ .screen-left:has(> .ranking-tabs) > .ranking-tabs {grid-column:1;grid-row:3;}
+ .screen-left:has(> .ranking-tabs) > .results-pane {grid-column:1;grid-row:4;}
+}
+#ranking > li { position:relative; isolation:isolate; }
+#ranking .lab-rank {padding:12px 6px;}
+#ranking .lab-rank a {overflow-wrap:anywhere;}
+#ranking .lab-bar { position:absolute; inset:0 auto 0 0; height:auto; margin:0; background:#f7e6ee; border-radius:0; z-index:-1; }
+.results-pane:has(.creator-groups) #results { max-height:60dvh; overflow:auto; }
+.results-pane:has(.creator-groups) .search-result-tools { position:sticky; top:0; background:var(--bg,#fff); }

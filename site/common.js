@@ -38,13 +38,15 @@ function entryId() {
 }
 
 function remember(focus = document.activeElement?.dataset.restore) {
-  const snapshot = { ...history.state, entryId: entryId(), x: scrollX, y: scrollY, focus };
+  const snapshot = { ...history.state, entryId: entryId(), x: scrollX, y: scrollY, focus, creatorListY: document.querySelector('#results.creator-groups')?.scrollTop ?? history.state?.creatorListY };
   history.replaceState(snapshot, '');
   return snapshot;
 }
 
 export function restorePosition() {
   const saved = history.state;
+  const creatorList = document.querySelector('#results.creator-groups');
+  if (creatorList) creatorList.scrollTop = saved?.creatorListY ?? 0;
   if (saved?.shell) {
     const list = document.querySelector('.results-pane');
     const conditions = document.querySelector('.conditions-pane');
