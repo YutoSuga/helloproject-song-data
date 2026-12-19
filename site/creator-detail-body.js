@@ -1,10 +1,13 @@
+import { creatorDetailMetrics } from './creator-comparison-model.js';
+import { categoryIds } from './creator-catalog-model.js';
+import { metricRank, metricCount, detailMetricNote } from './detail-metric-format.js';
 import { createDetailRoot } from './detail-root.js';
 import { mountSections } from './detail-sections.js';
 import { renderYearly } from './detail-yearly.js';
 import { appendWorkMetadata } from './detail-work-metadata.js';
 import { readCoverScope } from './cover-filter.js';
-import { analyzeCollaborators } from './collaborators.js';
-import { collaboratorRow, topThree } from './ranking-view.js';
+
+import { collaboratorRow } from './ranking-view.js';
 import { filterCreatorWorks, getCreatorDetail } from './creator-catalog-model.js';
 import { ALL_ROLE_LABELS } from './creator-roles.js';
 import { detailLink, status } from './common.js';
@@ -25,7 +28,7 @@ export function mountCreatorDetail(container, options = {}) {
       <section aria-labelledby="creator-ranks-heading">
       <h2 id="creator-ranks-heading">順位と提供曲数</h2>
       <table class="creator-ranks" aria-labelledby="creator-ranks-heading">
-        <thead><tr><th scope="col">カテゴリ</th><th scope="col">順位</th><th scope="col">曲数</th></tr></thead>
+        <thead><tr><th scope="col">担当区分</th><th scope="col">順位</th><th scope="col">曲数</th></tr></thead>
         <tbody id="creator-ranks"></tbody>
       </table>
     </section>
@@ -66,6 +69,7 @@ if (!options.preserveIds) $('artist-select').addEventListener('change', () => {
 let creatorId, artistId;
 
 function renderDetail(detail, songs, rankings) {
+  const metrics = creatorDetailMetrics(rankings, songs, creatorId);
   const covered = new Set(readCoverScope(rankings).work_ids);
   find("creator-heading").textContent = detail.name;
   onTitle(detail.name);
@@ -74,26 +78,35 @@ function renderDetail(detail, songs, rankings) {
   find('creator-analyze').href = pageUrl('/analysis/', { artist_id: artistId, tab: 'creator', creator_id: creatorId });
   const rankTable = find("creator-ranks");
   rankTable.replaceChildren();
-  for (const { label, rank, workCount } of detail.rows) {
+  for (const [index, { label }] of detail.rows.entries()) {
+    const metric = metrics.categories[categoryIds[index]];
     const row = rankTable.insertRow();
     const category = document.createElement("th");
     category.scope = "row";
-    category.textContent = label;
+    category.textContent = label.replace(/作詞\s*&\s*作曲/, '作詞＆作曲');
     row.append(category);
-    row.insertCell().textContent = rank === null ? "―" : `${rank}位`;
-    row.insertCell().textContent = `${workCount}曲`;
+    row.insertCell().textContent = metricRank(metric);
+    row.insertCell().textContent = metricCount(metric);
   }
 
   cleanSections();
-  renderYearly(detail, root);
+  let note = root.querySelector('.detail-metric-note');
+  if (!note) { note = document.createElement('p'); note.className = 'detail-metric-note'; rankTable.closest('table').after(note); }
+  note.textContent = detailMetricNote;
+  renderYearly(detail, root, metrics);
   cleanSections = mountSections(root);
 
   const filters = [...root.querySelectorAll(".creator-work-filters button")];
   const workList = find("creator-work-list");
-  const { entries } = analyzeCollaborators(songs.works, creatorId);
+  const entries = metrics.top3.map(row => ({ ...row, rank: row.creator_rank, creator_id: row.partner_id,
+    creator_name: (row.first === creatorId ? row.second_name : row.first_name) + (row.partner_id === creatorId ? '（本人）' : '') }));
   function showWorks(role) {
-    find('creator-collaborators').replaceChildren(...topThree(entries).map(row =>
-      collaboratorRow(row, creatorId, artistId, entries[0].work_count)));
+    find('creator-collaborators').replaceChildren(...entries.map(row => {
+      const item = collaboratorRow(row, creatorId, artistId, entries[0].work_count);
+      item.querySelector('.lab-count').textContent = `${metricCount(row)} ›`;
+      return item;
+    }));
+    find('collaborators-empty').textContent = 'カバー曲を除く共同制作実績はありません。';
     find('collaborators-empty').hidden = entries.length > 0;
 
     for (const button of filters) {

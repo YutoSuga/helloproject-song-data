@@ -1,3 +1,5 @@
+import { collaborationDetailMetrics } from './creator-comparison-model.js';
+import { metricRank, metricCount, detailMetricNote } from './detail-metric-format.js';
 import { createDetailRoot } from './detail-root.js';
 import { appendWorkMetadata } from './detail-work-metadata.js';
 import { readCoverScope } from './cover-filter.js';
@@ -21,6 +23,7 @@ export function mountCollaborationDetail(container, options = {}) {
 <div id="collaboration-content" hidden>
   <h2 id="collaboration-creators"></h2>
   <p id="collaboration-total"></p>
+  <div id="collaboration-metrics"></div>
   <section aria-labelledby="breakdown-heading">
     <div class="breakdown-header">
       <h2 id="breakdown-heading">共同制作の内訳</h2>
@@ -159,6 +162,27 @@ async function render() {
       $('collaboration-total').textContent = self
         ? `本人が同じ音源で異なる担当区分を担当した作品：${works.length}曲`
         : `共同制作曲数（全担当区分）：${works.length}曲`;
+      const metrics = collaborationDetailMetrics(ranking, catalog, first, second);
+      const metricArea = $('collaboration-metrics');
+      metricArea.replaceChildren(element('p', detailMetricNote, 'detail-metric-note'));
+      const addMetric = (label, rows) => {
+        const section = element('section'); section.append(element('h2', label));
+        const table = element('table', null, 'collaboration-metrics');
+        const header = table.createTHead().insertRow();
+        for (const title of ['対象', '順位', '曲数']) header.append(element('th', title));
+        const body = table.createTBody();
+        for (const [target, metric] of rows) {
+          const row = body.insertRow(); row.append(element('th', target));
+          row.insertCell().textContent = metricRank(metric);
+          row.insertCell().textContent = metricCount(metric);
+        }
+        section.append(table); metricArea.append(section);
+      };
+      addMetric('共同制作ランキング', [['全担当区分', metrics.all]]);
+      addMetric('作詞×作曲ペアランキング', metrics.directed.map(row =>
+        [`作詞：${creators.get(row.lyricist_id)} × 作曲：${creators.get(row.composer_id)}`, row]));
+      for (const row of metrics.creators) addMetric(`${creators.get(row.creator_id)}の共同制作相手`,
+        [[creators.get(row.creator_id === first ? second : first), row]]);
       covered = new Set(readCoverScope(ranking).work_ids);
       const recordings = collaborationRecordings(catalog.works, works).map(work => ({ ...work, first_release_date: work.songs.map(song => song.release_date).sort()[0] })).sort(compareWorkDates);
       const patterns = roleBreakdown(recordings, [first, second]);

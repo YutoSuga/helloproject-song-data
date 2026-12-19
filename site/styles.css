@@ -1164,3 +1164,28 @@ footer .privacy-link {
 #ranking .lab-bar { position:absolute; inset:0 auto 0 0; height:auto; margin:0; background:#f7e6ee; border-radius:0; z-index:-1; }
 .results-pane:has(.creator-groups) #results { max-height:60dvh; overflow:auto; }
 .results-pane:has(.creator-groups) .search-result-tools { position:sticky; top:0; background:var(--bg,#fff); }
+
+/* UI109 / UI110: shared all-time detail metrics. */
+.detail-metric-note { font-size:.8rem; color:#666; }
+.collaboration-metrics { width:100%; table-layout:fixed; font-size:.85rem; }
+.collaboration-metrics th { overflow-wrap:anywhere; }
+.collaboration-metrics th:first-child { width:44%; }
+.yearly-bar { background:transparent; display:flex; flex-direction:column-reverse; }
+.yearly-original { background:#7f1645; height:calc(var(--original-share) * 100%); width:100%; }
+.yearly-cover { background:#a7a3a5; height:calc(var(--cover-share) * 100%); width:100%; }
+.yearly-legend { display:flex; justify-content:center; gap:1rem; font-size:.8rem; }
+.yearly-legend[hidden] { display:none; }
+.yearly-legend span::before { content:''; display:inline-block; width:.8em; height:.8em; margin-right:.4em; }
+.yearly-legend-original::before { background:#7f1645; }
+.yearly-legend-cover::before { background:#a7a3a5; }
+@media(max-width:640px) {
+ .yearly-bar { flex-direction:row; }
+ .yearly-original { width:calc(var(--original-share) * 100%); height:100%; }
+ .yearly-cover { width:calc(var(--cover-share) * 100%); height:100%; }
+ .yearly-mobile-table table { min-width:0; width:100%; table-layout:fixed; font-size:.7rem; }
+ .yearly-mobile-table th, .yearly-mobile-table td { padding:6px 1px; white-space:normal; overflow-wrap:anywhere; text-align:center; }
+ .creator-ranks { font-size:.8rem; }
+ .creator-ranks th, .creator-ranks td { padding:8px 3px; }
+}
+
+.detail-body .detail-yearly h2 { border-bottom:0; }
