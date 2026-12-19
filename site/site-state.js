@@ -6,7 +6,7 @@ const fieldsByPath = {
   '/': ['artist_id', 'mode'],
   '/ranking/': ['artist_id', 'category', 'include_cover', 'year_from', 'year_to'],
   '/search/': ['artist_id', 'tab', 'q', 'sort'],
-  '/analysis/': ['artist_id', 'tab', 'mode', 'creator_id', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id', 'partner_id', 'include_cover', 'year_from', 'year_to'],
+  '/analysis/': ['category', 'artist_id', 'tab', 'mode', 'creator_id', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id', 'partner_id', 'include_cover', 'year_from', 'year_to'],
   '/more/': ['artist_id'],
   '/creators/detail/': ['artist_id', 'creator_id', 'role'],
   '/songs/detail/': ['artist_id', 'work_id'],
@@ -64,10 +64,12 @@ export function readState(path, params) {
     }
   }
   if (path === '/analysis/') {
+    if (!categoryIds.includes(state.category)) delete state.category;
     state.tab = cleanSearch(state.tab, ['pairs', 'creator'], 'pairs');
     const excluded = state.tab === 'pairs' ? ['partner_id'] : ['mode', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id'];
     for (const key of excluded) delete state[key];
-    for (const key of ['lyrics', 'composition', 'include_self']) if (state[key] !== '1') delete state[key];
+    for (const key of ['lyrics', 'composition']) if (state[key] !== '1') delete state[key];
+    if (!['0', '1'].includes(state.include_self)) delete state.include_self;
   }
   if (path === '/creators/detail/') state.role = cleanSearch(state.role, ['all', 'lyrics', 'composition', 'arrangement', 'other'], 'all');
   for (const key of creatorFields) if (!isCreatorId(state[key])) delete state[key];

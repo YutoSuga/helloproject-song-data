@@ -38,13 +38,21 @@ function entryId() {
 }
 
 function remember(focus = document.activeElement?.dataset.restore) {
-  const snapshot = { ...history.state, entryId: entryId(), x: scrollX, y: scrollY, focus };
+  const snapshot = { ...history.state, entryId: entryId(), x: scrollX, y: scrollY, focus, creatorListY: document.querySelector('#results.creator-groups')?.scrollTop ?? history.state?.creatorListY };
   history.replaceState(snapshot, '');
   return snapshot;
 }
 
 export function restorePosition() {
   const saved = history.state;
+  const creatorList = document.querySelector('#results.creator-groups');
+  if (creatorList) creatorList.scrollTop = saved?.creatorListY ?? 0;
+  if (saved?.shell) {
+    const list = document.querySelector('.results-pane');
+    const conditions = document.querySelector('.conditions-pane');
+    if (list) list.scrollTop = saved.shell.listY ?? 0;
+    if (conditions) conditions.scrollTop = saved.shell.conditionY ?? 0;
+  }
   if (saved?.focus) document.querySelector(`[data-restore="${CSS.escape(saved.focus)}"]`)?.focus({ preventScroll: true });
   if (saved?.y != null) scrollTo(saved.x, saved.y);
   else if (path !== '/songs/detail/' || location.hash.startsWith('#song-')) $(location.hash.slice(1))?.scrollIntoView();
@@ -70,6 +78,7 @@ export function update(patch, { replace = false, keepPosition = false } = {}) {
       if (value) next[key] = value;
     }
   }
+  if (old.has('detail')) next.detail = old.get('detail');
   const target = pageUrl(path, next, location.hash);
   if (target === relative()) return;
   const current = replace ? { ...history.state, entryId: entryId() } : remember();
@@ -100,6 +109,7 @@ export function setupArtist(onChange) {
   sync();
   picker.addEventListener('change', () => {
     if (!isPublished(picker.value)) return;
+    document.dispatchEvent(new Event('list-artist-change'));
     update({ artist_id: picker.value, creator_id: null, lyricist_id: null, composer_id: null, partner_id: null, lyrics: null, composition: null });
     status($('artist-notice'), '');
     sync();
@@ -198,6 +208,7 @@ if (typeof document !== 'undefined') {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('pagehide', () => remember(document.activeElement?.dataset.restore ?? history.state?.focus));
   document.addEventListener('click', event => {
+    if (event.defaultPrevented) return;
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const anchor = event.target.closest('a[data-detail]');
     if (!anchor) return;
@@ -241,4 +252,12 @@ export function setupDetailArtist(onChange) {
     onChange();
   });
   window.addEventListener('popstate', () => { sync(); onChange(); });
+}
+
+// Invalid targets return to a usable list; transport failures retain the existing retry UI.
+export function redirectInvalidDetail() {
+ const invalid = [...document.querySelectorAll('#detail-body [role=status]')].some(node =>
+  /指定された.*(見つかりません|表示できません|公開対象外)|URLを確認/.test(node.textContent));
+ if (invalid) location.replace(pageUrl(path === '/analysis/detail/' ? '/analysis/' : '/search/',
+  { artist_id: state().artist_id, tab: path === '/songs/detail/' ? 'songs' : path === '/creators/detail/' ? 'creators' : 'pairs' }));
 }

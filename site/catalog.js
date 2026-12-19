@@ -1,3 +1,4 @@
+import { renderCreatorGroups } from './creator-list.js';
 import { mountPeriod } from './period-controls.js';
 import { periodRankings } from './period-filter.js';
 import { pairsWithoutCovers, rankingsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
@@ -40,6 +41,20 @@ function renderCounts(data) {
   counts.hidden = false;
 }
 
+function connectHomeDetails() {
+  const current = state();
+  for (const anchor of document.querySelectorAll('#dashboard a[data-detail]')) {
+    anchor.dataset.standaloneHref ??= anchor.href;
+    if (!matchMedia('(min-width:641px)').matches) { anchor.href = anchor.dataset.standaloneHref; continue; }
+    const detail = new URL(anchor.dataset.standaloneHref);
+    const route = detail.pathname === '/analysis/detail/' ? '/analysis/' : '/ranking/';
+    const destination = new URL(route,location.origin); destination.searchParams.set('artist_id',current.artist_id);
+    if(route === '/analysis/') destination.searchParams.set('mode',current.mode ?? 'all');
+    destination.searchParams.set('detail',detail.pathname + detail.search); anchor.href = destination;
+  }
+}
+if(isHome) matchMedia('(min-width:641px)').addEventListener('change',connectHomeDetails);
+
 function renderHome(data, artist) {
   renderCounts(data);
   const all = data.categories.all.entries;
@@ -51,8 +66,13 @@ function renderHome(data, artist) {
 function renderRanking(data, { artist_id, category }) {
   renderCounts(data);
   const rows = data.categories[category].entries;
-  summary.textContent = rows.length ? `${rows.length}作家 / 延べ${rows.reduce((total, row) => total + row.work_count, 0)}曲（作家ごとの曲数の合計）` : '';
-  list.replaceChildren(...rows.map(row => rankRow(row, detailLink('creator', row.creator_id, row.creator_name, artist_id))));
+  const heading = document.querySelector('.results-pane > summary');
+  if (heading) heading.textContent = ({all:'作家',lyrics:'作詞家',composition:'作曲家',lyrics_composition:'作詞作曲家',arrangement:'編曲家'})[category] + 'ランキング';
+  summary.textContent = rows.length ? `絞り込み結果：${rows.length}作家 / 延べ${rows.reduce((total, row) => total + row.work_count, 0)}曲` : '';
+  let method = $('ranking-method');
+  if (!method) { method = element('p'); method.id = 'ranking-method'; summary.after(method); }
+  method.textContent = ({all:'作家ごとの曲数の合計',lyrics:'作詞家ごとの曲数の合計',composition:'作曲家ごとの曲数の合計',lyrics_composition:'作詞・作曲の両方を担当した作家ごとの曲数の合計',arrangement:'編曲家ごとの曲数の合計'})[category];
+  list.replaceChildren(...rows.map(row => rankRow(row, detailLink('creator', row.creator_id, row.creator_name, artist_id), rows[0]?.work_count)));
   return rows.length ? '' : emptyData;
 }
 
@@ -61,6 +81,8 @@ function renderSearch(data, { artist_id, tab, q, sort }) {
   const source = songs ? data.works : data.categories.all.entries;
   const rows = songs ? selectWorks(source, q, sort) : findCreators(source, q ?? '');
   summary.textContent = `${rows.length}${songs ? '作品' : '作家'}`;
+  list.classList.toggle('creator-groups', !songs);
+  if (!songs) { renderCreatorGroups(list, rows, artist_id); return !rows.length ? '検索結果は0件です。' : ''; }
   list.replaceChildren(...rows.map(row => {
     const item = element('li');
     if (songs) {
@@ -98,6 +120,8 @@ async function render(restore = false, live = false) {
   syncTabs?.(current.tab ?? current.category);
   if (retry) retry.hidden = true;
   if (isSearch) {
+    document.querySelector('h1').textContent = songs ? '楽曲検索' : '作家一覧・比較';
+    const panel = $('tab-panel'); panel.setAttribute('aria-label', songs ? '楽曲検索結果' : '作家検索結果'); panel.removeAttribute('aria-labelledby');
     if (!live) query.value = current.q ?? '';
     $('query-label').textContent = songs ? '曲名・作家名' : '作家名・読み仮名';
     $('sort-field').hidden = !songs;
@@ -123,7 +147,7 @@ async function render(restore = false, live = false) {
       $('top-pairs').replaceChildren(element('li', loading));
       try {
         const scope = readCoverScope(data);
-        const pairs = direction ? rankVisiblePairs(pairsWithoutCovers(readPairs(data), scope))
+        const pairs = direction ? rankVisiblePairs(pairsWithoutCovers(readPairs(data), scope), { include_self: '1' })
           : allCollaborations(withoutCoverWorks((await loadData('songs', current.artist_id)).works, scope));
         if (token !== request) return;
         const readings = creatorReadings(data);
@@ -145,6 +169,7 @@ async function render(restore = false, live = false) {
       const works = selected.include_cover ? catalog.works : withoutCoverWorks(catalog.works, readCoverScope(data));
       text = renderRanking(periodRankings(filtered, works, selected), selected);
     }
+    if (isHome) connectHomeDetails();
     status(message, text);
   } catch {
     if (token !== request) return;
@@ -174,6 +199,7 @@ retry?.addEventListener('click', async () => {
   }
 });
 query?.addEventListener('input', () => {
+  history.replaceState({...history.state,creatorListY:0},'');
   update({ q: query.value }, { replace: true });
   render(false, true);
 });
