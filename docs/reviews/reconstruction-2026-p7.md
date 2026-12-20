@@ -124,3 +124,14 @@ Previewは既存PR140専用URL。最終deployment・配信照合・noindex・実
 最終CIとPreviewの成功が確定してから最終判定する。実機・別環境レビュー原本・全競合順列は確認制約として残す。重大な失敗を制約扱いで完了にしない。大規模機能・独自キャッシュ等の将来改善は追加していない。
 
 最終独立レビュー、Draft解除、mainマージ、本番公開、Render設定変更、PR Preview削除、実装ブランチ削除は実施していない。
+
+## push後の確定検証記録
+
+実装完了HEAD：`79fda4d24808a3fd32a42578f318614c30da9071`（初回bc893d2に表示順修正を追加）。この節以降の更新は報告文書のみ。最終文書HEAD・その通常CI・deploymentはPR本文に記録する。
+
+- 通常CI success：https://github.com/YutoSuga/helloproject-song-data/actions/runs/50599957047 。headは実装完了HEAD、検証merge `bcc0302ccb2f2a6f7344466b1737efe1d2654fbe`。checkoutログ原本で一致、288成功・失敗0・skip0。PRではDeploy skip。
+- Render deployment `8701251667` success、対象は実装完了HEAD。https://dashboard.render.com/static/srv-dchuqa7lk1mc7393t020/deploys/dep-dcjop98473hc73d7i3f0 。内部ログ未取得。
+- 配信31ファイル：HTML9、CSS1、JS15、公開JSON6（全3artist×rankings/songs）。全てローカル最終ソースとバイト一致、HTTP200、X-Robots-Tag:noindex。HTMLはhome/ranking/search/analysis/analysis-detail/compare/creator-detail/song-detail/more、JSはscreen-shell/creator-selection/creator-list/creator-compare-body/collaboration-detail-body/creator-detail-body/song-detail-body/creator-comparison-model/detail-root/info-dialog/detail-yearly/site-state/common/public-data/analytics。
+- 同Previewでp7-release（SPモーダル4幅・相互遷移12幅・PC右ペイン復元）、p7-async-help（PC/SPランキングⓘ・遅延データ成功/失敗後destroy）、detail-help（10成功・失敗0・skip0）、p6-lifecycle（遅延import成功/失敗・閉鎖・履歴・640/641）、p6-comparison（独立80DOM・12幅）成功。実request監視GA/GTM0、JS例外0、ホームで比較本文先行取得なし。
+- 最終代表画像はPreviewから取得。P7画像13件以上（PC home/ranking比較/共同制作、SPモーダル初期/途中、SP比較/共同制作）。PC作家一覧比較・表/グラフ/Venn等は同Previewのp6-screenshotsにも取得。
+- 判定：**PASS WITH LIMITATIONS**。実機と独立レビュー原本・Render内部ログ・全競合順列の確認制約を残し、最終独立レビューへ進める。最終独立レビュー・ユーザー最終確認・公開承認が完了したという意味ではない。
