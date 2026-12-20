@@ -31,7 +31,15 @@ for(const category of ['all','lyrics','composition','lyrics_composition','arrang
  const widths=await p.locator('#ranking .lab-bar').evaluateAll(nodes=>nodes.map(n=>parseFloat(n.style.width)));if(widths.length)assert.equal(widths[0],100);
 }
 await visit('/search/?tab=creators&artist_id=G00001');
+const creatorScroll = () => p.locator(".results-pane").evaluate(pane => ({
+  outer: pane.scrollHeight - pane.clientHeight,
+  fixed: [...pane.querySelectorAll("summary, #summary, .comparison-hint, #kana-index")].map(el => el.getBoundingClientRect().top),
+  page: window.scrollY
+}));
+const initial = await creatorScroll();
+assert.equal(initial.outer, 0);
 await p.locator('#kana-index button').filter({hasText:/^や$/}).click();assert(await p.locator('#results').evaluate(n=>n.scrollTop)>0);
+assert.deepEqual(await creatorScroll(), initial);
 await p.locator('#query').fill('やまざき');await p.waitForFunction(()=>document.querySelector('#results').textContent.includes('山崎'));assert((await p.locator('#results').textContent()).includes('山崎あおい'));
 await visit('/search/?tab=songs&artist_id=G00001');for(const sort of ['old','title','new']){await p.locator(`[data-sort=${sort}]`).click();assert.equal(new URL(p.url()).searchParams.get('sort') ?? 'new',sort);}
 await visit('/');assert.match(await p.locator('#top-pairs').textContent(),/19曲/);assert.match(await p.locator('#top-pairs').textContent(),/11曲/);assert.match(await p.locator('#top-pairs').textContent(),/5曲/);
