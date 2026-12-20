@@ -161,7 +161,7 @@ async function render() {
       }
       onTitle(authors.map(author => author.creator_name).join(' × '));
       $('compare-link').hidden = self;
-      $('compare-link').href = pageUrl('/compare/', {artist_id: artist, creator_id: first, partner_id: second, include_cover: '1'});
+      $('compare-link').href = pageUrl('/compare/', {artist_id: artist, creator_id: authors[0].creator_id, partner_id: authors[1]?.creator_id, include_cover: '1'});
       $('collaboration-total').textContent = self
         ? `本人が同じ音源で異なる担当区分を担当した作品：${works.length}曲`
         : `共同制作曲数（全担当区分）：${works.length}曲`;
