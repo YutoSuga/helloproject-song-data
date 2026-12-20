@@ -1088,6 +1088,8 @@ footer .privacy-link {
  .pane-screen footer { flex:none; padding:6px 16px; }
  .screen-panes { display:flex; flex:1; --detail-width:40%; }
  .screen-left { flex:1; display:grid; grid-template-columns:194px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+ .creator-lab main:has(> #dashboard, > #about) > h1,
+ .pane-screen .screen-left > h1 { margin-block:0; }
  .screen-left > h1 { grid-column:1/-1; }
  .conditions-pane, .results-pane, .detail-pane { overflow:auto; padding:12px; }
  .conditions-pane > summary, .results-pane > summary { display:none; }
@@ -1162,7 +1164,21 @@ footer .privacy-link {
 #ranking .lab-rank {padding:12px 6px;}
 #ranking .lab-rank a {overflow-wrap:anywhere;}
 #ranking .lab-bar { position:absolute; inset:0 auto 0 0; height:auto; margin:0; background:#f7e6ee; border-radius:0; z-index:-1; }
-.results-pane:has(.creator-groups) #results { max-height:60dvh; overflow:auto; }
+@media (min-width:641px) {
+ /* Keep the result summary and kana controls outside the scrolling list. */
+ .results-pane:has(.creator-groups) {
+   display:grid;
+   grid-template-rows:auto minmax(0,1fr);
+   overflow:visible;
+ }
+ .results-pane:has(.creator-groups)::details-content { display:contents; }
+ #tab-panel:has(> .creator-groups) { display:flex; flex-direction:column; min-height:0; }
+ #results.creator-groups { flex:1; min-height:0; overflow:auto; }
+}
+@media (min-width:641px) and (max-width:1199px) {
+ /* Leave room for names when the index wraps beside an open detail pane. */
+ .results-pane:has(.creator-groups) :is(#summary, .comparison-hint, #results) { margin-block:4px; }
+}
 .results-pane:has(.creator-groups) .search-result-tools { position:sticky; top:0; background:var(--bg,#fff); }
 
 /* UI109 / UI110: shared all-time detail metrics. */
