@@ -11,7 +11,11 @@ const read = path => readFile(resolve(root, path), 'utf8');
 
 test('public pages have consistent static navigation, canonical URLs and assets', async () => {
   for (const page of [...primary, ...detail, ...legacy]) {
-    const html = await read(`site${page}index.html`);
+    let html = await read(`site${page}index.html`);
+    if (detail.includes(page)) {
+      const kind = ({ "/creators/detail/": "creator", "/analysis/detail/": "collaboration", "/songs/detail/": "song" })[page];
+      html += await read(`site/${kind}-detail-body.js`);
+    }
     const canonical = ['/creators/', '/songs/'].includes(page) ? '/search/' : page;
     assert(html.includes(`rel="canonical" href="https://hellosongdb.com${canonical}"`));
     assert.match(html, /meta name="description"/);
@@ -46,7 +50,8 @@ test('catalog, work detail and publications remain independently connected', asy
   assert.match(search, /id="query"/);
   assert.match(search, /data-sort="new"/);
   assert.doesNotMatch(search, /<dialog/);
-  assert.match(await read('site/songs/detail/index.html'), /id="work-content"/);
+  assert.match(await read('site/song-detail-body.js'), /id="work-content"/);
+  assert.match(await read('site/song-detail.js'), /mountSongDetail/);
   for (const tab of ['songs','creators']) {
     const html = await read(`site/${tab}/index.html`);
     assert(html.includes(`href="/search/?tab=${tab}"`));
@@ -162,7 +167,7 @@ test('pair mocks share all tied top ranks and illustrate the opt-in ranking', as
   const { withoutCoverWorks, readCoverScope } = await import('../site/cover-filter.js');
   const rows = allCollaborations(withoutCoverWorks(catalog.works, readCoverScope(ranking)));
   const displayed = [...analysis.matchAll(/class="lab-count"[^>]*>(\d+)曲/g)].map(match => Number(match[1]));
-  assert.deepEqual(displayed, rows.map(row => row.work_count));
+  assert.deepEqual(displayed, rows.filter(row => row.first !== row.second).map(row => row.work_count));
   assert.doesNotMatch(home, /include.self/);
 });
 

@@ -24,7 +24,9 @@ test('unordered collaboration deduplicates Work and preserves Song-specific dire
   ];
   const [row] = allCollaborations(works);
   assert.deepEqual([row.first, row.second, row.work_count, row.rank], [a, b, 4, 1]);
-  assert.equal(allCollaborations(works).length, 1);
+  assert.equal(allCollaborations(works).length, 2);
+  assert.equal(allCollaborations(works)[1].first, b);
+  assert.equal(allCollaborations(works)[1].work_count, 2);
   assert.equal(collaborationIndex(works).pairs.get(pairKey(b, a)).works, row.works);
   assert.equal(analyzeCollaborators(works, b).entries[0].works, row.works);
   assert.equal(analyzeCollaborators(works, a).entries[0].works, row.works);
@@ -58,7 +60,7 @@ test('self details reuse every published directional self Work and exact Song ev
     assert.equal(works.length, row.work_count);
     const patterns = roleBreakdown(collaborationRecordings(catalog.works, works), [row.lyricist_creator_id, row.lyricist_creator_id]);
     assert(patterns.every(pattern => pattern.credits.every(credit => credit.creator_id === row.lyricist_creator_id)));
-    assert.deepEqual(patterns.flatMap(pattern => pattern.songIds).sort(), row.works.flatMap(work => work.song_ids).sort());
+    assert.deepEqual([...new Set(patterns.flatMap(pattern => pattern.songIds))].sort(), row.works.flatMap(work => work.song_ids).sort());
     for (const work of row.works) assert.deepEqual(works.find(item => item.work_id === work.work_id).song_ids, work.song_ids);
   }
 });
@@ -95,8 +97,9 @@ test('self patterns include all of the target’s roles and no duplicates', () =
   const target = 'C00001';
   const item = work('W1', song('S1', [target, 'lyrics'], [target, 'composition'], [target, 'arrangement'],
     [target, 'lyrics'], ['C00002', 'english_lyrics']));
-  const [pattern] = roleBreakdown([item], [target, target]);
-  assert.deepEqual(pattern.credits.map(credit => credit.role), ['lyrics', 'composition', 'arrangement']);
+  const patterns = roleBreakdown([item], [target, target]);
+  assert.deepEqual(patterns.map(p => p.credits.map(c => c.role)), [['lyrics', 'composition'], ['lyrics', 'arrangement'], ['composition', 'arrangement']]);
+  assert.deepEqual(patterns.map(p => p.count), [1, 1, 1]);
 });
 
 test('published examples match the complete role patterns and expected totals', async () => {

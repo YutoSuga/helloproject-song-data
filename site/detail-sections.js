@@ -1,11 +1,13 @@
-export function mountSections() {
+let sectionId = 0;
+export function mountSections(root = document) {
+  const cleanup = [];
   const media = matchMedia('(max-width: 640px)');
-  document.querySelectorAll('#creator-content section').forEach(section => {
+  root.querySelectorAll('section').forEach(section => {
     const heading = section.querySelector('h2');
     if (!heading || heading.querySelector('button')) return;
     const content = document.createElement('div');
     content.className = 'detail-section-content';
-    content.id = `${heading.id || 'yearly'}-content`;
+    content.id = `${heading.id || `detail-section-${++sectionId}`}-content`;
     while (heading.nextSibling) content.append(heading.nextSibling);
     section.append(content);
     const button = document.createElement('button');
@@ -20,6 +22,13 @@ export function mountSections() {
       content.hidden = media.matches && !open;
     };
     button.onclick = () => { open = !open; sync(); };
-    media.addEventListener('change', sync); sync();
+    media.addEventListener('change', sync);
+    cleanup.push(() => {
+      media.removeEventListener('change', sync);
+      button.onclick = null;
+      heading.textContent = button.textContent;
+      content.replaceWith(...content.childNodes);
+    }); sync();
   });
+  return () => cleanup.forEach(remove => remove());
 }

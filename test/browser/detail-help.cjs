@@ -102,6 +102,8 @@ for (const width of [320, 390, 430, 1440]) {
       await page.selectOption('#artist-select', 'G00004');
       await page.getByText('共同制作実績はありません。', { exact: true }).waitFor();
       assert(await help.isEnabled());
+      await help.scrollIntoViewIfNeeded();
+      await help.focus();
       const zero = await snapshot();
       await press(help);
       await dialog.waitFor();
@@ -118,7 +120,7 @@ for (const width of [320, 390, 430, 1440]) {
       await page.goto(base + '/more/');
       const method = page.locator('#aggregation-method');
       assert.equal(await method.getByRole('heading', { name: title }).count(), 1);
-      assert.equal(await page.getByText(description, { exact: true }).count(), 1);
+      assert.equal(await method.getByText(description, { exact: true }).count(), 1);
       assert(await method.getByText(description, { exact: true }).isVisible());
       await noOverflow();
       assert.deepEqual(errors, []);
@@ -156,9 +158,11 @@ for (const { width, height, touch, zero } of [
         const { x, width } = node.getBoundingClientRect();
         return { x, width };
       });
+      await help.scrollIntoViewIfNeeded();
+      await help.focus();
       const before = await position();
       const beforeLayout = await layout();
-      assert.equal(before, start);
+      assert(before > 0, 'page has scrolled to the actual opener');
       const openerInView = () => help.evaluate(node => {
         const { x, y, width, height } = node.getBoundingClientRect();
         return document.elementFromPoint(x + width / 2, y + height / 2)?.closest('button') === node;

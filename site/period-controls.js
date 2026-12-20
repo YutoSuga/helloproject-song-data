@@ -1,9 +1,12 @@
-import { $, state, update } from './common.js';
+import { state as readPageState, update as updatePageState } from './common.js';
 import { periodIndex } from './period-filter.js';
 import { withoutCoverWorks } from './cover-filter.js';
 
-export function mountPeriod(render) {
-  const host = document.querySelector('.period-field');
+export function mountPeriod(render, options = {}) {
+  const host = options.host ?? document.querySelector('.period-field');
+  const state = options.state ?? readPageState;
+  const update = options.update ?? updatePageState;
+  const $ = id => host.querySelector(`[id="${id}"]`);
   if (!host) return () => {};
   host.innerHTML = `<div class="period-heading"><span>集計期間</span><button type="button" id="period-clear">クリア</button></div>
     <div class="period-histogram" aria-label="年別作品数"></div>
@@ -69,6 +72,9 @@ export function mountPeriod(render) {
     surface.onpointercancel = () => { surface.onpointermove = null; surface.onpointerup = null; render(true); };
   });
   $('period-clear').onclick = () => commit({ year_from: null, year_to: null });
+  if (options.prefix) {
+    for (const node of host.querySelectorAll('[id]')) node.id = options.prefix + node.id;
+  }
   return (works, scope) => {
     const dates = periodIndex(works), years = [...dates.values()];
     min = years.length ? Math.min(...years) : null; max = years.length ? Math.max(...years) : null;

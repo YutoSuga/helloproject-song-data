@@ -1,0 +1,955 @@
+[
+  {
+    "artist": {
+      "artist_id": "G00001",
+      "name": "Juice=Juice"
+    },
+    "all_pairs_before": 140,
+    "all_pairs_after": 173,
+    "directed_pairs": 78,
+    "directed_excluding_covers": 74,
+    "self_all": 33,
+    "self_directed": 14,
+    "top3": [
+      {
+        "first": "C00028",
+        "second": "C00028",
+        "rank": 1,
+        "count": 19,
+        "sample": {
+          "work_id": "W00028",
+          "title": "私が言う前に抱きしめなきゃね",
+          "first_release_date": "2013-04-03",
+          "song_ids": [
+            "J00036",
+            "J00040",
+            "J00094"
+          ]
+        }
+      },
+      {
+        "first": "C00009",
+        "second": "C00028",
+        "rank": 2,
+        "count": 11,
+        "sample": {
+          "work_id": "W00028",
+          "title": "私が言う前に抱きしめなきゃね",
+          "first_release_date": "2013-04-03",
+          "song_ids": [
+            "J00036",
+            "J00040",
+            "J00094"
+          ]
+        }
+      },
+      {
+        "first": "C00001",
+        "second": "C00001",
+        "rank": 3,
+        "count": 5,
+        "sample": {
+          "work_id": "W00004",
+          "title": "「ひとりで生きられそう」って それってねえ、褒めているの？",
+          "first_release_date": "2019-06-05",
+          "song_ids": [
+            "J00004",
+            "J00006",
+            "J00104"
+          ]
+        }
+      }
+    ],
+    "representative": [
+      {
+        "id": "C00028",
+        "entries": [
+          {
+            "partner": "C00028",
+            "global": 1,
+            "local": 1,
+            "count": 19
+          },
+          {
+            "partner": "C00009",
+            "global": 2,
+            "local": 2,
+            "count": 11
+          },
+          {
+            "partner": "C00035",
+            "global": 4,
+            "local": 3,
+            "count": 4
+          },
+          {
+            "partner": "C00030",
+            "global": 14,
+            "local": 4,
+            "count": 2
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00009",
+            "global": 2,
+            "local": 2
+          },
+          {
+            "partner": "C00035",
+            "global": 4,
+            "local": 3
+          },
+          {
+            "partner": "C00030",
+            "global": 14,
+            "local": 4
+          },
+          {
+            "partner": "C00036",
+            "global": 30,
+            "local": 5
+          }
+        ]
+      },
+      {
+        "id": "C00009",
+        "entries": [
+          {
+            "partner": "C00028",
+            "global": 2,
+            "local": 1,
+            "count": 11
+          },
+          {
+            "partner": "C00008",
+            "global": 6,
+            "local": 2,
+            "count": 3
+          },
+          {
+            "partner": "C00079",
+            "global": 14,
+            "local": 3,
+            "count": 2
+          },
+          {
+            "partner": "C00002",
+            "global": 30,
+            "local": 4,
+            "count": 1
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00028",
+            "global": 2,
+            "local": 1
+          },
+          {
+            "partner": "C00008",
+            "global": 6,
+            "local": 2
+          },
+          {
+            "partner": "C00079",
+            "global": 14,
+            "local": 3
+          },
+          {
+            "partner": "C00002",
+            "global": 30,
+            "local": 4
+          }
+        ]
+      }
+    ],
+    "cover_sample": {
+      "all": {
+        "excluded": {
+          "rank": 1,
+          "work_count": 19,
+          "sample_work": [
+            {
+              "work_id": "W00028",
+              "title": "私が言う前に抱きしめなきゃね",
+              "first_release_date": "2013-04-03",
+              "song_ids": [
+                "J00036",
+                "J00040",
+                "J00094"
+              ]
+            }
+          ]
+        },
+        "included": {
+          "rank": 1,
+          "work_count": 25,
+          "sample_work": [
+            {
+              "work_id": "W00028",
+              "title": "私が言う前に抱きしめなきゃね",
+              "first_release_date": "2013-04-03",
+              "song_ids": [
+                "J00036",
+                "J00040",
+                "J00094"
+              ]
+            }
+          ]
+        },
+        "additional_cover_count": 6
+      },
+      "directed": [
+        {
+          "lyricist_id": "C00028",
+          "composer_id": "C00028",
+          "excluded": {
+            "rank": 1,
+            "work_count": 19,
+            "sample_work": [
+              {
+                "work_id": "W00028",
+                "title": "私が言う前に抱きしめなきゃね",
+                "song_ids": [
+                  "J00036",
+                  "J00040",
+                  "J00094"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 25,
+            "sample_work": [
+              {
+                "work_id": "W00028",
+                "title": "私が言う前に抱きしめなきゃね",
+                "song_ids": [
+                  "J00036",
+                  "J00040",
+                  "J00094"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 6
+        }
+      ],
+      "creators": [
+        {
+          "creator_id": "C00028",
+          "excluded": {
+            "rank": 1,
+            "work_count": 19,
+            "sample_work": [
+              {
+                "work_id": "W00028",
+                "title": "私が言う前に抱きしめなきゃね",
+                "first_release_date": "2013-04-03",
+                "song_ids": [
+                  "J00036",
+                  "J00040",
+                  "J00094"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 25,
+            "sample_work": [
+              {
+                "work_id": "W00028",
+                "title": "私が言う前に抱きしめなきゃね",
+                "first_release_date": "2013-04-03",
+                "song_ids": [
+                  "J00036",
+                  "J00040",
+                  "J00094"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 6
+        }
+      ]
+    },
+    "comparison": {
+      "ids": [
+        "C00028",
+        "C00009"
+      ],
+      "common_partners": [
+        "C00028",
+        "C00035"
+      ],
+      "first_only": 13,
+      "common": 12,
+      "second_only": 6
+    }
+  },
+  {
+    "artist": {
+      "artist_id": "G00004",
+      "name": "ロージークロニクル"
+    },
+    "all_pairs_before": 25,
+    "all_pairs_after": 32,
+    "directed_pairs": 13,
+    "directed_excluding_covers": 13,
+    "self_all": 7,
+    "self_directed": 5,
+    "top3": [
+      {
+        "first": "C00008",
+        "second": "C00008",
+        "rank": 1,
+        "count": 3,
+        "sample": {
+          "work_id": "W00098",
+          "title": "夏のイナズマ",
+          "first_release_date": "2025-07-23",
+          "song_ids": [
+            "R00008"
+          ]
+        }
+      },
+      {
+        "first": "C00008",
+        "second": "C00035",
+        "rank": 1,
+        "count": 3,
+        "sample": {
+          "work_id": "W00095",
+          "title": "未来ハジマリ",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00004"
+          ]
+        }
+      },
+      {
+        "first": "C00001",
+        "second": "C00008",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00092",
+          "title": "へいらっしゃい！～ニッポンで会いましょう～",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00001"
+          ]
+        }
+      },
+      {
+        "first": "C00002",
+        "second": "C00019",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00093",
+          "title": "ウブとズル",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00002"
+          ]
+        }
+      },
+      {
+        "first": "C00006",
+        "second": "C00008",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00094",
+          "title": "CHOちょこっとロッケンロール",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00003"
+          ]
+        }
+      },
+      {
+        "first": "C00006",
+        "second": "C00030",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00094",
+          "title": "CHOちょこっとロッケンロール",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00003"
+          ]
+        }
+      },
+      {
+        "first": "C00008",
+        "second": "C00009",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00092",
+          "title": "へいらっしゃい！～ニッポンで会いましょう～",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00001"
+          ]
+        }
+      },
+      {
+        "first": "C00008",
+        "second": "C00030",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00094",
+          "title": "CHOちょこっとロッケンロール",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00003"
+          ]
+        }
+      },
+      {
+        "first": "C00030",
+        "second": "C00030",
+        "rank": 3,
+        "count": 2,
+        "sample": {
+          "work_id": "W00096",
+          "title": "8bit片想い",
+          "first_release_date": "2025-03-19",
+          "song_ids": [
+            "R00005"
+          ]
+        }
+      }
+    ],
+    "representative": [
+      {
+        "id": "C00008",
+        "entries": [
+          {
+            "partner": "C00008",
+            "global": 1,
+            "local": 1,
+            "count": 3
+          },
+          {
+            "partner": "C00035",
+            "global": 1,
+            "local": 1,
+            "count": 3
+          },
+          {
+            "partner": "C00001",
+            "global": 3,
+            "local": 3,
+            "count": 2
+          },
+          {
+            "partner": "C00006",
+            "global": 3,
+            "local": 3,
+            "count": 2
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00035",
+            "global": 1,
+            "local": 1
+          },
+          {
+            "partner": "C00001",
+            "global": 3,
+            "local": 3
+          },
+          {
+            "partner": "C00006",
+            "global": 3,
+            "local": 3
+          },
+          {
+            "partner": "C00009",
+            "global": 3,
+            "local": 3
+          }
+        ]
+      },
+      {
+        "id": "C00030",
+        "entries": [
+          {
+            "partner": "C00006",
+            "global": 3,
+            "local": 1,
+            "count": 2
+          },
+          {
+            "partner": "C00008",
+            "global": 3,
+            "local": 1,
+            "count": 2
+          },
+          {
+            "partner": "C00030",
+            "global": 3,
+            "local": 1,
+            "count": 2
+          },
+          {
+            "partner": "C00095",
+            "global": 10,
+            "local": 4,
+            "count": 1
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00006",
+            "global": 3,
+            "local": 1
+          },
+          {
+            "partner": "C00008",
+            "global": 3,
+            "local": 1
+          },
+          {
+            "partner": "C00095",
+            "global": 10,
+            "local": 4
+          },
+          {
+            "partner": "C00098",
+            "global": 10,
+            "local": 4
+          }
+        ]
+      }
+    ],
+    "cover_sample": {
+      "all": {
+        "excluded": {
+          "rank": 1,
+          "work_count": 3,
+          "sample_work": [
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "first_release_date": "2025-07-23",
+              "song_ids": [
+                "R00008"
+              ]
+            }
+          ]
+        },
+        "included": {
+          "rank": 1,
+          "work_count": 3,
+          "sample_work": [
+            {
+              "work_id": "W00098",
+              "title": "夏のイナズマ",
+              "first_release_date": "2025-07-23",
+              "song_ids": [
+                "R00008"
+              ]
+            }
+          ]
+        },
+        "additional_cover_count": 0
+      },
+      "directed": [
+        {
+          "lyricist_id": "C00008",
+          "composer_id": "C00008",
+          "excluded": {
+            "rank": 1,
+            "work_count": 3,
+            "sample_work": [
+              {
+                "work_id": "W00098",
+                "title": "夏のイナズマ",
+                "song_ids": [
+                  "R00008"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 3,
+            "sample_work": [
+              {
+                "work_id": "W00098",
+                "title": "夏のイナズマ",
+                "song_ids": [
+                  "R00008"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 0
+        }
+      ],
+      "creators": [
+        {
+          "creator_id": "C00008",
+          "excluded": {
+            "rank": 1,
+            "work_count": 3,
+            "sample_work": [
+              {
+                "work_id": "W00098",
+                "title": "夏のイナズマ",
+                "first_release_date": "2025-07-23",
+                "song_ids": [
+                  "R00008"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 3,
+            "sample_work": [
+              {
+                "work_id": "W00098",
+                "title": "夏のイナズマ",
+                "first_release_date": "2025-07-23",
+                "song_ids": [
+                  "R00008"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 0
+        }
+      ]
+    },
+    "comparison": {
+      "ids": [
+        "C00008",
+        "C00030"
+      ],
+      "common_partners": [
+        "C00008",
+        "C00006",
+        "C00030"
+      ],
+      "first_only": 6,
+      "common": 2,
+      "second_only": 3
+    }
+  },
+  {
+    "artist": {
+      "artist_id": "G00005",
+      "name": "OCHA NORMA"
+    },
+    "all_pairs_before": 42,
+    "all_pairs_after": 55,
+    "directed_pairs": 30,
+    "directed_excluding_covers": 26,
+    "self_all": 13,
+    "self_directed": 8,
+    "top3": [
+      {
+        "first": "C00008",
+        "second": "C00008",
+        "rank": 1,
+        "count": 7,
+        "sample": {
+          "work_id": "W00114",
+          "title": "恋のクラウチングスタート",
+          "first_release_date": "2022-07-13",
+          "song_ids": [
+            "O00005"
+          ]
+        }
+      },
+      {
+        "first": "C00001",
+        "second": "C00001",
+        "rank": 2,
+        "count": 3,
+        "sample": {
+          "work_id": "W00132",
+          "title": "なんだかんだエヴリデー！",
+          "first_release_date": "2024-01-10",
+          "song_ids": [
+            "O00024"
+          ]
+        }
+      },
+      {
+        "first": "C00008",
+        "second": "C00030",
+        "rank": 2,
+        "count": 3,
+        "sample": {
+          "work_id": "W00111",
+          "title": "ウチらの地元は地球じゃん！",
+          "first_release_date": "2022-11-30",
+          "song_ids": [
+            "O00002"
+          ]
+        }
+      },
+      {
+        "first": "C00008",
+        "second": "C00035",
+        "rank": 2,
+        "count": 3,
+        "sample": {
+          "work_id": "W00114",
+          "title": "恋のクラウチングスタート",
+          "first_release_date": "2022-07-13",
+          "song_ids": [
+            "O00005"
+          ]
+        }
+      },
+      {
+        "first": "C00098",
+        "second": "C00098",
+        "rank": 2,
+        "count": 3,
+        "sample": {
+          "work_id": "W00140",
+          "title": "黙ってついてこい！",
+          "first_release_date": "2025-08-27",
+          "song_ids": [
+            "O00032"
+          ]
+        }
+      }
+    ],
+    "representative": [
+      {
+        "id": "C00008",
+        "entries": [
+          {
+            "partner": "C00008",
+            "global": 1,
+            "local": 1,
+            "count": 7
+          },
+          {
+            "partner": "C00030",
+            "global": 2,
+            "local": 2,
+            "count": 3
+          },
+          {
+            "partner": "C00035",
+            "global": 2,
+            "local": 2,
+            "count": 3
+          },
+          {
+            "partner": "C00006",
+            "global": 6,
+            "local": 4,
+            "count": 2
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00030",
+            "global": 2,
+            "local": 2
+          },
+          {
+            "partner": "C00035",
+            "global": 2,
+            "local": 2
+          },
+          {
+            "partner": "C00006",
+            "global": 6,
+            "local": 4
+          },
+          {
+            "partner": "C00009",
+            "global": 6,
+            "local": 4
+          }
+        ]
+      },
+      {
+        "id": "C00006",
+        "entries": [
+          {
+            "partner": "C00008",
+            "global": 6,
+            "local": 1,
+            "count": 2
+          },
+          {
+            "partner": "C00035",
+            "global": 6,
+            "local": 1,
+            "count": 2
+          },
+          {
+            "partner": "C00001",
+            "global": 13,
+            "local": 3,
+            "count": 1
+          },
+          {
+            "partner": "C00005",
+            "global": 13,
+            "local": 3,
+            "count": 1
+          }
+        ],
+        "hidden": [
+          {
+            "partner": "C00008",
+            "global": 6,
+            "local": 1
+          },
+          {
+            "partner": "C00035",
+            "global": 6,
+            "local": 1
+          },
+          {
+            "partner": "C00001",
+            "global": 13,
+            "local": 3
+          },
+          {
+            "partner": "C00005",
+            "global": 13,
+            "local": 3
+          }
+        ]
+      }
+    ],
+    "cover_sample": {
+      "all": {
+        "excluded": {
+          "rank": 1,
+          "work_count": 7,
+          "sample_work": [
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "first_release_date": "2022-07-13",
+              "song_ids": [
+                "O00005"
+              ]
+            }
+          ]
+        },
+        "included": {
+          "rank": 1,
+          "work_count": 7,
+          "sample_work": [
+            {
+              "work_id": "W00114",
+              "title": "恋のクラウチングスタート",
+              "first_release_date": "2022-07-13",
+              "song_ids": [
+                "O00005"
+              ]
+            }
+          ]
+        },
+        "additional_cover_count": 0
+      },
+      "directed": [
+        {
+          "lyricist_id": "C00008",
+          "composer_id": "C00008",
+          "excluded": {
+            "rank": 1,
+            "work_count": 7,
+            "sample_work": [
+              {
+                "work_id": "W00111",
+                "title": "ウチらの地元は地球じゃん！",
+                "song_ids": [
+                  "O00002"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 7,
+            "sample_work": [
+              {
+                "work_id": "W00111",
+                "title": "ウチらの地元は地球じゃん！",
+                "song_ids": [
+                  "O00002"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 0
+        }
+      ],
+      "creators": [
+        {
+          "creator_id": "C00008",
+          "excluded": {
+            "rank": 1,
+            "work_count": 7,
+            "sample_work": [
+              {
+                "work_id": "W00114",
+                "title": "恋のクラウチングスタート",
+                "first_release_date": "2022-07-13",
+                "song_ids": [
+                  "O00005"
+                ]
+              }
+            ]
+          },
+          "included": {
+            "rank": 1,
+            "work_count": 7,
+            "sample_work": [
+              {
+                "work_id": "W00114",
+                "title": "恋のクラウチングスタート",
+                "first_release_date": "2022-07-13",
+                "song_ids": [
+                  "O00005"
+                ]
+              }
+            ]
+          },
+          "additional_cover_count": 0
+        }
+      ]
+    },
+    "comparison": {
+      "ids": [
+        "C00008",
+        "C00006"
+      ],
+      "common_partners": [
+        "C00008",
+        "C00035",
+        "C00001",
+        "C00005",
+        "C00036"
+      ],
+      "first_only": 10,
+      "common": 2,
+      "second_only": 6
+    }
+  }
+]

@@ -24,11 +24,14 @@ export function roleBreakdown(recordings, creatorIds) {
   const patterns = new Map();
   for (const work of recordings) for (const song of work.songs) {
     const credits = normalize(song.credits.filter(credit => targets.has(credit.creator_id)));
-    const key = keyOf(credits);
-    if (!patterns.has(key)) patterns.set(key, { credits, workIds: new Set(), songIds: [] });
-    const pattern = patterns.get(key);
-    pattern.workIds.add(work.work_id);
-    pattern.songIds.push(song.song_id);
+    const combinations = targets.size === 1 ? credits.flatMap((credit, i) => credits.slice(i + 1).map(other => [credit, other])) : [credits];
+    for (const combination of combinations) {
+      const key = keyOf(combination);
+      if (!patterns.has(key)) patterns.set(key, { credits: combination, workIds: new Set(), songIds: [] });
+      const pattern = patterns.get(key);
+      pattern.workIds.add(work.work_id);
+      if (!pattern.songIds.includes(song.song_id)) pattern.songIds.push(song.song_id);
+    }
   }
   return [...patterns.values()].sort(({ credits: a }, { credits: b }) => {
     for (let i = 0; i < Math.min(a.length, b.length); i++) {

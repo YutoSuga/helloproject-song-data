@@ -1,0 +1,870 @@
+{
+  "creator_cases": 312,
+  "representative_metrics": [
+    {
+      "artist_id": "G00001",
+      "creator_id": "C00028",
+      "categories": {
+        "all": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 19,
+          "additional": 6
+        },
+        "lyrics": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 19,
+          "additional": 6
+        },
+        "composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 19,
+          "additional": 6
+        },
+        "lyrics_composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 19,
+          "additional": 6
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "top3": [
+        {
+          "id": "C00028",
+          "count": 19,
+          "additional": 6
+        },
+        {
+          "id": "C00009",
+          "count": 11,
+          "additional": 1
+        },
+        {
+          "id": "C00035",
+          "count": 4,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00001",
+      "creator_id": "C00009",
+      "categories": {
+        "all": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 17,
+          "additional": 1
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 17,
+          "additional": 1
+        }
+      },
+      "years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00028",
+          "count": 11,
+          "additional": 1
+        },
+        {
+          "id": "C00008",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00079",
+          "count": 2,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00001",
+      "creator_id": "C00001",
+      "categories": {
+        "all": {
+          "excluded_rank": 3,
+          "included_rank": 3,
+          "excluded_count": 11,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 11,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": 5,
+          "included_rank": 5,
+          "excluded_count": 5,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 5,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00001",
+          "count": 5,
+          "additional": 0
+        },
+        {
+          "id": "C00035",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00002",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00076",
+          "count": 2,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00001",
+      "creator_id": "C00008",
+      "categories": {
+        "all": {
+          "excluded_rank": 3,
+          "included_rank": 3,
+          "excluded_count": 11,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": 6,
+          "included_rank": 6,
+          "excluded_count": 4,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 10,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": 4,
+          "included_rank": 4,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00006",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00008",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00009",
+          "count": 3,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00001",
+      "creator_id": "C00015",
+      "categories": {
+        "all": {
+          "excluded_rank": null,
+          "included_rank": 20,
+          "excluded_count": 0,
+          "additional": 2
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": 9,
+          "excluded_count": 0,
+          "additional": 2
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2021,
+        2022,
+        2023
+      ],
+      "top3": []
+    },
+    {
+      "artist_id": "G00004",
+      "creator_id": "C00028",
+      "categories": {
+        "all": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [],
+      "top3": []
+    },
+    {
+      "artist_id": "G00004",
+      "creator_id": "C00009",
+      "categories": {
+        "all": {
+          "excluded_rank": 4,
+          "included_rank": 4,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": 3,
+          "included_rank": 3,
+          "excluded_count": 3,
+          "additional": 0
+        }
+      },
+      "years": [
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00008",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00001",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00002",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00019",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00027",
+          "count": 1,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00004",
+      "creator_id": "C00001",
+      "categories": {
+        "all": {
+          "excluded_rank": 4,
+          "included_rank": 4,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00008",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00002",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00009",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00035",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00097",
+          "count": 1,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00004",
+      "creator_id": "C00008",
+      "categories": {
+        "all": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 8,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 8,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00008",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00035",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00001",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00006",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00009",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00030",
+          "count": 2,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00004",
+      "creator_id": "C00015",
+      "categories": {
+        "all": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [],
+      "top3": []
+    },
+    {
+      "artist_id": "G00005",
+      "creator_id": "C00028",
+      "categories": {
+        "all": {
+          "excluded_rank": null,
+          "included_rank": 8,
+          "excluded_count": 0,
+          "additional": 3
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": 5,
+          "excluded_count": 0,
+          "additional": 2
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": 6,
+          "excluded_count": 0,
+          "additional": 1
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": 4,
+          "excluded_count": 0,
+          "additional": 1
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "top3": []
+    },
+    {
+      "artist_id": "G00005",
+      "creator_id": "C00009",
+      "categories": {
+        "all": {
+          "excluded_rank": 8,
+          "included_rank": 8,
+          "excluded_count": 2,
+          "additional": 1
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": 4,
+          "included_rank": 4,
+          "excluded_count": 2,
+          "additional": 1
+        }
+      },
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "top3": [
+        {
+          "id": "C00008",
+          "count": 2,
+          "additional": 0
+        },
+        {
+          "id": "C00001",
+          "count": 1,
+          "additional": 0
+        },
+        {
+          "id": "C00027",
+          "count": 1,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00005",
+      "creator_id": "C00001",
+      "categories": {
+        "all": {
+          "excluded_rank": 4,
+          "included_rank": 3,
+          "excluded_count": 6,
+          "additional": 1
+        },
+        "lyrics": {
+          "excluded_rank": 3,
+          "included_rank": 3,
+          "excluded_count": 5,
+          "additional": 1
+        },
+        "composition": {
+          "excluded_rank": 3,
+          "included_rank": 3,
+          "excluded_count": 4,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 3,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "top3": [
+        {
+          "id": "C00001",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00005",
+          "count": 2,
+          "additional": 1
+        },
+        {
+          "id": "C00035",
+          "count": 2,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00005",
+      "creator_id": "C00008",
+      "categories": {
+        "all": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 12,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": 2,
+          "included_rank": 2,
+          "excluded_count": 7,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 12,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": 1,
+          "included_rank": 1,
+          "excluded_count": 7,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": 4,
+          "included_rank": 5,
+          "excluded_count": 2,
+          "additional": 0
+        }
+      },
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "top3": [
+        {
+          "id": "C00008",
+          "count": 7,
+          "additional": 0
+        },
+        {
+          "id": "C00030",
+          "count": 3,
+          "additional": 0
+        },
+        {
+          "id": "C00035",
+          "count": 3,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "artist_id": "G00005",
+      "creator_id": "C00015",
+      "categories": {
+        "all": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "lyrics_composition": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        },
+        "arrangement": {
+          "excluded_rank": null,
+          "included_rank": null,
+          "excluded_count": 0,
+          "additional": 0
+        }
+      },
+      "years": [],
+      "top3": []
+    }
+  ],
+  "browser_errors": [],
+  "viewports": [
+    320,
+    390,
+    430,
+    640,
+    641,
+    768,
+    1024,
+    1199,
+    1200,
+    1280,
+    1440,
+    1920
+  ]
+}

@@ -1,0 +1,4555 @@
+{
+  "conditions": "Chromium headless / Cloud / cache enabled. 6 navigations per route, first discarded; readiness=data-status not loading. Local server has no production cache headers. Other verification processes overlapped; timing is descriptive, not an isolated UI118 effect. Resource counts exclude HTML navigation. Transfer is ResourceTiming.transferSize, not compressed production bytes.",
+  "local": [
+    {
+      "width": 390,
+      "route": "/",
+      "median": 285.4000000000233,
+      "min": 274.20000000006985,
+      "max": 395.4000000000233,
+      "version": "P3",
+      "times_ms": [
+        801.1000000000931,
+        285.4000000000233,
+        395.4000000000233,
+        282.5,
+        274.20000000006985,
+        297.19999999995343
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 557200,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/ranking/",
+      "median": 244.30000000004657,
+      "min": 210.40000000002328,
+      "max": 313.70000000006985,
+      "version": "P3",
+      "times_ms": [
+        331.39999999990687,
+        210.40000000002328,
+        244.30000000004657,
+        313.70000000006985,
+        215.59999999997672,
+        276.5999999999767
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 557200,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=songs",
+      "median": 595,
+      "min": 336,
+      "max": 859.5,
+      "version": "P3",
+      "times_ms": [
+        255.80000000004657,
+        336,
+        859.5,
+        595,
+        496.79999999993015,
+        685.2000000000698
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 300266,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=creators",
+      "median": 621,
+      "min": 491.5,
+      "max": 1093.5,
+      "version": "P3",
+      "times_ms": [
+        626.9000000000233,
+        1085,
+        1093.5,
+        621,
+        505.80000000004657,
+        491.5
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 411145,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "median": 439.69999999995343,
+      "min": 380.0999999999767,
+      "max": 741.0999999999767,
+      "version": "P4",
+      "times_ms": [
+        592.8000000000466,
+        386.5,
+        741.0999999999767,
+        448.5999999999767,
+        439.69999999995343,
+        380.0999999999767
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 528394,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/ranking/",
+      "median": 421.4000000000233,
+      "min": 371.69999999995343,
+      "max": 534.5,
+      "version": "P4",
+      "times_ms": [
+        602.3999999999069,
+        371.69999999995343,
+        377.10000000009313,
+        421.4000000000233,
+        505.4000000000233,
+        534.5
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 528394,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=songs",
+      "median": 322,
+      "min": 283.9000000000233,
+      "max": 392.70000000006985,
+      "version": "P4",
+      "times_ms": [
+        363.0999999999767,
+        322,
+        283.9000000000233,
+        297.9000000000233,
+        327.0999999999767,
+        392.70000000006985
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 271460,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=creators",
+      "median": 245.59999999997672,
+      "min": 200.90000000002328,
+      "max": 250,
+      "version": "P4",
+      "times_ms": [
+        237.09999999997672,
+        200.90000000002328,
+        250,
+        224.09999999997672,
+        245.59999999997672,
+        245.69999999995343
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 382339,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "median": 390.60000000009313,
+      "min": 311.70000000006985,
+      "max": 471.79999999993015,
+      "version": "P3",
+      "times_ms": [
+        1027.5999999999767,
+        471.79999999993015,
+        390.60000000009313,
+        400.39999999990687,
+        367.4000000000233,
+        311.70000000006985
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 557200,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/ranking/",
+      "median": 359.5,
+      "min": 303.69999999995343,
+      "max": 465.9000000000233,
+      "version": "P3",
+      "times_ms": [
+        379,
+        417.69999999995343,
+        349.80000000004657,
+        465.9000000000233,
+        303.69999999995343,
+        359.5
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 557200,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=songs",
+      "median": 321.19999999995343,
+      "min": 305.5,
+      "max": 602.7999999999302,
+      "version": "P3",
+      "times_ms": [
+        381.9000000000233,
+        360.5,
+        602.7999999999302,
+        321.19999999995343,
+        315.9000000000233,
+        305.5
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 300266,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=creators",
+      "median": 474.20000000006985,
+      "min": 328.9000000000233,
+      "max": 658,
+      "version": "P3",
+      "times_ms": [
+        515.7000000000698,
+        658,
+        474.20000000006985,
+        328.9000000000233,
+        388.9000000000233,
+        548.8999999999069
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 411145,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 39714,
+          "size": 39414
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 12549,
+          "size": 12249
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 8531,
+          "size": 8231
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 9176,
+          "size": 8876
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 10105,
+          "size": 9805
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7223,
+          "size": 6923
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 4708,
+          "size": 4408
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 2378,
+          "size": 2078
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 1728,
+          "size": 1428
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 5109,
+          "size": 4809
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 757,
+          "size": 457
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 3209,
+          "size": 2909
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "median": 297.80000000004657,
+      "min": 191.60000000009313,
+      "max": 396.29999999993015,
+      "version": "P4",
+      "times_ms": [
+        541,
+        388.20000000006985,
+        297.80000000004657,
+        396.29999999993015,
+        191.60000000009313,
+        254.09999999997672
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 528394,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/ranking/",
+      "median": 304.10000000009313,
+      "min": 259.4000000000233,
+      "max": 369.5,
+      "version": "P4",
+      "times_ms": [
+        290.70000000006985,
+        347.5,
+        259.4000000000233,
+        280.5999999999767,
+        369.5,
+        304.10000000009313
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 528394,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=songs",
+      "median": 221.59999999997672,
+      "min": 205.30000000004657,
+      "max": 301.80000000004657,
+      "version": "P4",
+      "times_ms": [
+        228,
+        215.90000000002328,
+        301.80000000004657,
+        221.59999999997672,
+        205.30000000004657,
+        260.4000000000233
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 271460,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 146055,
+          "size": 145755
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=creators",
+      "median": 244.5,
+      "min": 190.40000000002328,
+      "max": 297.20000000006985,
+      "version": "P4",
+      "times_ms": [
+        315.80000000004657,
+        244.5,
+        241.39999999990687,
+        273.5,
+        297.20000000006985,
+        190.40000000002328
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 382339,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 42111,
+          "size": 41811
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 14142,
+          "size": 13842
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 10837,
+          "size": 10537
+        },
+        {
+          "name": "common.js",
+          "transfer": 11423,
+          "size": 11123
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 7305,
+          "size": 7005
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 1986,
+          "size": 1686
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 6372,
+          "size": 6072
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 2000,
+          "size": 1700
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 2524,
+          "size": 2224
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 2007,
+          "size": 1707
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 3633,
+          "size": 3333
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 5090,
+          "size": 4790
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 3340,
+          "size": 3040
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 2777,
+          "size": 2477
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 1461,
+          "size": 1161
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 2866,
+          "size": 2566
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 2735,
+          "size": 2435
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 2063,
+          "size": 1763
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 256934,
+          "size": 256634
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 733,
+          "size": 433
+        }
+      ]
+    }
+  ],
+  "render_before": [
+    {
+      "width": 390,
+      "route": "/",
+      "median": 436.19999999995343,
+      "min": 388.79999999993015,
+      "max": 492.10000000009313,
+      "version": "P3 deployed",
+      "times_ms": [
+        1057.5999999999767,
+        436.19999999995343,
+        475.89999999990687,
+        402.0999999999767,
+        388.79999999993015,
+        492.10000000009313
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 8100,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/ranking/",
+      "median": 411.5999999999767,
+      "min": 408.89999999990687,
+      "max": 478.9000000000233,
+      "version": "P3 deployed",
+      "times_ms": [
+        757.3000000000466,
+        478.9000000000233,
+        409.80000000004657,
+        411.5999999999767,
+        408.89999999990687,
+        438.39999999990687
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 8400,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=songs",
+      "median": 418.19999999995343,
+      "min": 375,
+      "max": 516.4000000000233,
+      "version": "P3 deployed",
+      "times_ms": [
+        534.6999999999534,
+        419.4000000000233,
+        418.19999999995343,
+        516.4000000000233,
+        415,
+        375
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 8100,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=creators",
+      "median": 392.0999999999767,
+      "min": 307.5,
+      "max": 509.9000000000233,
+      "version": "P3 deployed",
+      "times_ms": [
+        356.5999999999767,
+        307.5,
+        362.60000000009313,
+        509.9000000000233,
+        460.19999999995343,
+        392.0999999999767
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 8100,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "median": 508,
+      "min": 401.4000000000233,
+      "max": 5403.099999999977,
+      "version": "P3 deployed",
+      "times_ms": [
+        651.1999999999534,
+        502.70000000006985,
+        401.4000000000233,
+        508,
+        560.8000000000466,
+        5403.099999999977
+      ],
+      "resource_count": 27,
+      "transfer_bytes": 8100,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/ranking/",
+      "median": 647.6000000000931,
+      "min": 537.9000000000233,
+      "max": 704.5999999999767,
+      "version": "P3 deployed",
+      "times_ms": [
+        498.20000000006985,
+        704.5999999999767,
+        611.0999999999767,
+        648.4000000000233,
+        647.6000000000931,
+        537.9000000000233
+      ],
+      "resource_count": 28,
+      "transfer_bytes": 8400,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=songs",
+      "median": 394.20000000006985,
+      "min": 336.4000000000233,
+      "max": 525.2000000000698,
+      "version": "P3 deployed",
+      "times_ms": [
+        379.80000000004657,
+        521.1000000000931,
+        525.2000000000698,
+        394.20000000006985,
+        352.5,
+        336.4000000000233
+      ],
+      "resource_count": 26,
+      "transfer_bytes": 7800,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=creators",
+      "median": 384,
+      "min": 371.79999999993015,
+      "max": 430.19999999995343,
+      "version": "P3 deployed",
+      "times_ms": [
+        406.5,
+        381.0999999999767,
+        371.79999999993015,
+        430.19999999995343,
+        384,
+        391.30000000004657
+      ],
+      "resource_count": 26,
+      "transfer_bytes": 7800,
+      "detail_body_count": 3,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-detail-body.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-root.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-sections.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-yearly.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "detail-work-metadata.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaboration-credits.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        }
+      ]
+    }
+  ],
+  "detail": [
+    {
+      "version": "P3",
+      "samples": [
+        [
+          196,
+          113
+        ],
+        [
+          169,
+          113
+        ],
+        [
+          207,
+          105
+        ],
+        [
+          182,
+          95
+        ],
+        [
+          173,
+          99
+        ]
+      ]
+    },
+    {
+      "version": "P4",
+      "samples": [
+        [
+          202,
+          130
+        ],
+        [
+          260,
+          71
+        ],
+        [
+          224,
+          83
+        ],
+        [
+          285,
+          112
+        ],
+        [
+          239,
+          107
+        ]
+      ]
+    }
+  ],
+  "implementation_head": "281a1bdf93a8a6e486448d63fbd111dd2b9cde1d",
+  "render_after": [
+    {
+      "width": 390,
+      "route": "/",
+      "median": 381.60000000009313,
+      "min": 342.0999999998603,
+      "max": 526.8999999999069,
+      "version": "P4 deployed",
+      "times_ms": [
+        1195,
+        526.8999999999069,
+        413.19999999995343,
+        364.80000000004657,
+        342.0999999998603,
+        381.60000000009313
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 6000,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/ranking/",
+      "median": 494.5,
+      "min": 425.5999999998603,
+      "max": 627.3999999999069,
+      "version": "P4 deployed",
+      "times_ms": [
+        611.6000000000931,
+        627.3999999999069,
+        494.5,
+        506.19999999995343,
+        467.5,
+        425.5999999998603
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 6300,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=songs",
+      "median": 433.69999999995343,
+      "min": 350.5,
+      "max": 796.6000000000931,
+      "version": "P4 deployed",
+      "times_ms": [
+        440.19999999995343,
+        433.69999999995343,
+        796.6000000000931,
+        575.8000000000466,
+        350.5,
+        399.80000000004657
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 6000,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/search/?tab=creators",
+      "median": 390.5,
+      "min": 337.4000000001397,
+      "max": 456.20000000018626,
+      "version": "P4 deployed",
+      "times_ms": [
+        387.30000000004657,
+        456.20000000018626,
+        401.5,
+        390.5,
+        337.4000000001397,
+        373.5999999998603
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 6000,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "median": 394.60000000009313,
+      "min": 310.60000000009313,
+      "max": 404.70000000018626,
+      "version": "P4 deployed",
+      "times_ms": [
+        673.3999999999069,
+        310.60000000009313,
+        394.60000000009313,
+        357.80000000004657,
+        395.79999999981374,
+        404.70000000018626
+      ],
+      "resource_count": 20,
+      "transfer_bytes": 6000,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/ranking/",
+      "median": 381.69999999995343,
+      "min": 356,
+      "max": 464.79999999981374,
+      "version": "P4 deployed",
+      "times_ms": [
+        434.80000000004657,
+        360.5,
+        356,
+        381.69999999995343,
+        464.79999999981374,
+        424.39999999990687
+      ],
+      "resource_count": 21,
+      "transfer_bytes": 6300,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        },
+        {
+          "name": "favicon.png?v=creator-lab",
+          "transfer": 300,
+          "size": 252
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=songs",
+      "median": 355.69999999995343,
+      "min": 310.10000000009313,
+      "max": 431,
+      "version": "P4 deployed",
+      "times_ms": [
+        371.5999999998603,
+        382.9000000001397,
+        336.5,
+        355.69999999995343,
+        431,
+        310.10000000009313
+      ],
+      "resource_count": 19,
+      "transfer_bytes": 5700,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 9294
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/search/?tab=creators",
+      "median": 335.9000000001397,
+      "min": 307,
+      "max": 385.5,
+      "version": "P4 deployed",
+      "times_ms": [
+        381.39999999990687,
+        322.69999999995343,
+        385.5,
+        339.80000000004657,
+        307,
+        335.9000000001397
+      ],
+      "resource_count": 19,
+      "transfer_bytes": 5700,
+      "detail_body_count": 0,
+      "resources": [
+        {
+          "name": "styles.css",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "screen-shell.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "catalog.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-list.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-controls.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "period-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "cover-filter.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "collaborators.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-name.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "common.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "site-state.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "song-catalog-model.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "public-data.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "pair-analysis.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "ranking-view.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "creator-roles.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "analytics.js",
+          "transfer": 300,
+          "size": 0
+        },
+        {
+          "name": "G00001.json",
+          "transfer": 300,
+          "size": 14366
+        }
+      ]
+    }
+  ],
+  "render_verification": {
+    "checks": [
+      "/",
+      "/ranking/",
+      "/search/?tab=creators",
+      "/analysis/",
+      "/analysis/?creator_id=C00028&mode=all",
+      "/search/?tab=songs",
+      "/more/",
+      "/creators/detail/?artist_id=G00001&creator_id=C00028",
+      "/analysis/detail/?artist_id=G00001&creator_id=C00028&partner_id=C00028",
+      "/songs/detail/?artist_id=G00001&work_id=W00028"
+    ],
+    "asset_bytes_equal": true,
+    "ga": [],
+    "errors": [],
+    "status_codes": {
+      "200": 56,
+      "304": 206
+    }
+  }
+}

@@ -1,14 +1,25 @@
+import { mountInfoDialog } from './info-dialog.js';
+import { renderCollaborations } from './collaboration-list.js';
+import { aggregationModel, creatorCollaborations } from './creator-comparison-model.js';
 import { mountPeriod } from './period-controls.js';
-import { periodIndex, periodEntries } from './period-filter.js';
-import { pairsWithoutCovers, readCoverScope, withoutCoverWorks } from './cover-filter.js';
+import { readCoverScope } from './cover-filter.js';
 import { creatorName, creatorReadings } from './creator-name.js';
-import { $, restorePosition, setupArtist, state, status, tabs, update } from './common.js';
-import { allCollaborations, analyzeCollaborators, collaborationIndex } from './collaborators.js';
+import { $, restorePosition, setupArtist, state, status, update } from './common.js';
 import { mountCreatorPicker } from './creator-picker.js';
-import { rankVisiblePairs } from './pair-analysis.js';
-import { collaborationLink, collaboratorRow, pairRow } from './ranking-view.js';
+import { collaborationLink } from './ranking-view.js';
 import { emptyData, invalidateData, loadData, loadError, loading, readPairs } from './public-data.js';
 
+// Retire the old creator-analysis tab before normal controls start writing state.
+if (state().tab === 'creator') update({tab:'pairs',mode:'all'},{replace:true});
+
+const help = document.createElement('button'); help.type='button'; help.textContent='ⓘ';help.className='aggregation-help';
+const helpText = $('collaboration-note').textContent;
+$('collaboration-note').remove();
+const resultHeading = document.querySelector('.results-pane > summary');
+function setResultHeading(text) { resultHeading.replaceChildren(document.createTextNode(text+' '),help); }
+help.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();});
+mountInfoDialog(help,'共同制作の集計方法について',helpText);
+setResultHeading('全担当区分の組み合わせ');
 const results = $('results');
 const summary = $('summary');
 const message = $('data-status');
@@ -30,21 +41,18 @@ function resetAnalysis() {
   return render();
 }
 
-const syncTabs = tabs(document.querySelector('[role=tablist]'), state().tab, tab => {
-  if (tab === state().tab) return;
-  change({ tab, creator_id: null, lyrics: null, composition: null, include_self: null, mode: null }, false);
-});
 $('pair-mode').addEventListener('click', event => {
   const mode = event.target.closest('[data-mode]')?.dataset.mode;
   if (!mode || mode === (state().mode ?? 'all')) return;
-  change({ mode });
+  change({ mode, category: null, lyrics: null, composition: null });
 });
+$('target-role').addEventListener('change', () => { const role = $('target-role').value; change({category:role,lyrics:['lyrics','lyrics_composition'].includes(role)?'1':null,composition:['composition','lyrics_composition'].includes(role)?'1':null}); });
 const syncPicker = mountCreatorPicker(creator_id => change({
   creator_id, ...(state().tab === 'pairs' && { mode: state().mode ?? 'all' }), ...(!creator_id && { lyrics: null, composition: null })
 }));
 $('pair-clear').addEventListener('click', () => change({ creator_id: null, lyrics: null, composition: null }));
 for (const [key, control] of Object.entries(flags)) {
-  control.addEventListener('change', () => change({ [key]: control.checked ? '1' : null }));
+  control.addEventListener('change', () => change({ [key]: control.checked ? '1' : key === 'include_self' ? '0' : null }));
 }
 
 async function render(restore = false, originalParams) {
@@ -53,22 +61,24 @@ async function render(restore = false, originalParams) {
   const raw = originalParams ?? new URLSearchParams(location.search);
   const hasEvidence = Object.keys(evidenceKeys).some(key => raw.has(key));
   retry.hidden = true;
-  for (const [key, control] of Object.entries(flags)) control.checked = current[key] === '1';
-  const pairs = current.tab === 'pairs';
+  for (const [key, control] of Object.entries(flags)) control.checked = key === 'include_self' ? current[key] !== '0' : current[key] === '1';
+  const pairs = true;
   const directed = pairs && current.mode === 'lyrics_composition';
+  $('target-role').querySelector('[value=arrangement]').hidden = directed;
+  if (directed && current.category === 'arrangement') { update({category:null},{replace:true}); current = state(); }
   if (hasEvidence) {
     const validEvidence = directed
       ? current.lyricist_id && current.composer_id && !raw.has('partner_id')
       : !pairs && current.creator_id && current.partner_id && !raw.has('lyricist_id') && !raw.has('composer_id');
     if (!validEvidence) return resetAnalysis();
   }
-  syncTabs(current.tab);
+
   $('pair-mode').hidden = !pairs;
   for (const button of $('pair-mode').querySelectorAll('button')) button.setAttribute('aria-pressed', button.dataset.mode === (current.mode ?? 'all'));
   $('analysis-heading').textContent = directed ? '作詞 × 作曲' : pairs ? '全担当区分の組み合わせ' : '共同制作の多い作家';
   $('picker-label').textContent = pairs ? '対象作家（任意）' : '分析対象作家';
-  $('pair-filters').hidden = !directed;
-  $('collaboration-note').hidden = directed;
+  $('pair-filters').hidden = false;
+
   status($('analysis-notice'), '');
   const kind = directed ? 'rankings' : 'songs';
   const source = `${kind}/${current.artist_id}/${current.tab}`;
@@ -89,11 +99,8 @@ async function render(restore = false, originalParams) {
     if (token !== request) return;
     syncPeriod(catalog.works, readCoverScope(directed ? data : rankings));
     current = state();
-    const dates = periodIndex(catalog.works);
     const published = directed ? readPairs(data) : [];
-    const creators = directed ? new Map(published.flatMap(row => [
-      [row.lyricist_creator_id, row.lyricist_name], [row.composer_creator_id, row.composer_name]
-    ])) : collaborationIndex(data.works).creators;
+    const creators = new Map((directed ? data : rankings).categories.all.entries.map(row => [row.creator_id,row.creator_name]));
     if (raw.has('creator_id') && !creators.has(current.creator_id)) {
       if (hasEvidence) return resetAnalysis();
       update({ creator_id: null, lyrics: null, composition: null }, { replace: true });
@@ -104,44 +111,25 @@ async function render(restore = false, originalParams) {
       update({ lyrics: null, composition: null }, { replace: true });
       current = state();
     }
-    for (const [key, control] of Object.entries(flags)) control.checked = Boolean(current[key]);
+    for (const [key, control] of Object.entries(flags)) control.checked = key === 'include_self' ? current[key] !== '0' : Boolean(current[key]);
     flags.lyrics.disabled = flags.composition.disabled = !current.creator_id;
     syncPicker(new Map([...creators].map(([id, name]) => [id, creatorName(id, name, readings)])), current.creator_id);
-    const scope = current.include_cover ? null : readCoverScope(directed ? data : rankings);
-    const works = directed ? [] : scope ? withoutCoverWorks(data.works, scope) : data.works;
-    if (pairs) {
-      const all = directed ? [] : periodEntries(allCollaborations(works), dates, current);
-      const entries = directed ? rankVisiblePairs(periodEntries(scope ? pairsWithoutCovers(published, scope) : published, dates, current), current)
-        : current.creator_id ? all.filter(row => [row.first, row.second].includes(current.creator_id)) : all;
-      const roles = current.lyrics && current.composition ? '作詞・作曲の両方'
-        : current.lyrics ? '作詞' : current.composition ? '作曲' : '作詞または作曲';
-      $('pair-condition').textContent = !directed ? (current.creator_id ? `${creators.get(current.creator_id)}を含む組み合わせ` : '') : current.creator_id
-        ? `${creators.get(current.creator_id)}が${roles}を担当した組み合わせ`
-        : current.include_self ? 'すべての作詞・作曲ペアを表示しています。' : '異なる作家の組み合わせを表示しています。';
-      summary.textContent = `${entries.length}組 / 延べ${entries.reduce((count, row) => count + row.work_count, 0)}曲`;
-      status(message, entries.length ? '' : (directed && published.length) || current.creator_id
-        ? '条件に一致する組み合わせがありません。' + (current.lyrics && current.composition && !current.include_self
-          ? '「同一作家の組み合わせを含む」を選択すると対象を表示できます。' : '') : emptyData);
-      results.replaceChildren(...entries.map(row => pairRow(row, current.artist_id, undefined, readings)));
-      if (directed && hasEvidence && entries.some(row => row.lyricist_creator_id === current.lyricist_id && row.composer_creator_id === current.composer_id)) {
-        location.replace(collaborationLink(current.lyricist_id, current.composer_id, current.artist_id, '').href);
-        return;
-      }
-    } else {
-      $('pair-condition').textContent = '';
-      const analysis = analyzeCollaborators(works, current.creator_id);
-      const entries = periodEntries(analysis.entries, dates, current);
-      const ranked = periodEntries((rankings.categories.all.entries).filter(row => row.creator_id === current.creator_id).map(row => ({ ...row, works: row.works.filter(w => !scope || !scope.work_ids.includes(w.work_id)) })), dates, current);
-      const assigned = ranked[0]?.work_count ?? 0;
-      summary.textContent = current.creator_id ? `担当作品数：${assigned}作品 · 共同制作作家数：${entries.length}作家` : '';
-      status(message, !creators.size ? emptyData : !current.creator_id ? '分析する作家を選択してください。'
-        : !entries.length ? '共同制作相手が見つかりません。' : '');
-      results.replaceChildren(...entries.map(row => collaboratorRow(row, current.creator_id, current.artist_id, entries[0].work_count)));
-      if (hasEvidence && entries.some(row => row.creator_id === current.partner_id)) {
-        location.replace(collaborationLink(current.creator_id, current.partner_id, current.artist_id, '').href);
-        return;
-      }
-    }
+    const model = aggregationModel(directed ? data : rankings, catalog, current);
+    const category = $('target-role').value = current.category ?? (current.lyrics && current.composition ? 'lyrics_composition' : current.lyrics ? 'lyrics' : current.composition ? 'composition' : 'all');
+    $('target-role').disabled = !current.creator_id;
+    $('target-role').parentElement.hidden = !current.creator_id;
+    const target = current.creator_id ? creatorCollaborations(model,current.creator_id,{mode:directed?'directed':'all',category,include_self:current.include_self !== '0'}) : null;
+    const entries = target ? target.entries : (directed ? model.directed : model.all).filter(row => current.include_self !== '0' || (directed ? row.lyricist_creator_id !== row.composer_creator_id : row.first !== row.second));
+    const label = current.creator_id ? creators.get(current.creator_id) : '';
+    const role = {all:'',lyrics:'作詞',composition:'作曲',lyrics_composition:'作詞・作曲の両方',arrangement:'編曲'}[category];
+    const description = label ? role ? `${label}が${role}を担当した組み合わせ` : `${label}の共同制作の組み合わせ` : directed ? '作詞と作曲の組み合わせ' : '全担当区分の組み合わせ';
+    $('analysis-heading').textContent = description;
+    setResultHeading(description);
+    $('analysis-heading').hidden = true;
+    $('pair-condition').textContent = target ? `${label}の提供曲数：${target.assigned}曲 · 共同制作作家数：${target.partner_ids.length}人` : '';
+    summary.textContent = `絞り込み結果：${entries.length}組 / 延べ${entries.reduce((n,row)=>n+row.work_count,0)}曲`;
+    status(message,entries.length ? '' : '条件に一致する組み合わせがありません。');
+    renderCollaborations(results, entries, {creators,target,directed,artist:current.artist_id,targetId:current.creator_id,readings});
     if (hasEvidence) return resetAnalysis();
     results.dataset.source = source;
     results.dataset.cover = filter;
