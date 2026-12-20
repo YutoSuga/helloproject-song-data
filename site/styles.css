@@ -1167,9 +1167,12 @@ footer .privacy-link {
 
 /* UI109 / UI110: shared all-time detail metrics. */
 .detail-metric-note { font-size:.8rem; color:#666; }
-.collaboration-metrics { width:100%; table-layout:fixed; font-size:.85rem; }
-.collaboration-metrics th { overflow-wrap:anywhere; }
-.collaboration-metrics th:first-child { width:44%; }
+/* UI128: shared by standalone details and the PC detail pane. */
+.collaboration-metrics { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.85rem; }
+.collaboration-metrics :is(th,td) { padding:8px 3px; text-align:center; overflow-wrap:anywhere; border-bottom:1px solid var(--line); }
+.collaboration-metrics thead { background:var(--soft); }
+.collaboration-metrics th:first-child { width:50%; }
+.collaboration-metrics thead th:not(:first-child) { width:25%; }
 .yearly-bar { background:transparent; display:flex; flex-direction:column-reverse; }
 .yearly-original { background:#7f1645; height:calc(var(--original-share) * 100%); width:100%; }
 .yearly-cover { background:#a7a3a5; height:calc(var(--cover-share) * 100%); width:100%; }
