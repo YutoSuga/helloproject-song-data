@@ -40,7 +40,14 @@ assert(new URL(await p.locator('#top-creators a').first().getAttribute('href'),'
 await p.evaluate(async()=>{const {renderCollaborations}=await import('/collaboration-list.js');const host=document.createElement('ol');host.id='null-rank-fixture';document.body.append(host);renderCollaborations(host,[{first:'C00001',second:'C00002',partner_id:'C00002',creator_rank:1,global_rank:null,work_count:1}],{creators:new Map([['C00001','対象'],['C00002','相手']]),target:true,targetId:'C00001',directed:false,artist:'G00001'});});
 assert.match(await p.locator('#null-rank-fixture').textContent(),/全体順位：－/);await p.locator('#null-rank-fixture').evaluate(n=>n.remove());
 await p.setViewportSize({width:390,height:900});await visit('/search/?tab=creators&artist_id=G00001');
-await p.locator('#results a').last().scrollIntoViewIfNeeded();const innerY=await p.locator('#results').evaluate(n=>n.scrollTop);await p.locator('#results a').last().click();await p.locator('#creator-content').waitFor();await p.goBack();await p.locator('#results a').first().waitFor({state:'attached'});await p.waitForTimeout(100);assert(Math.abs(await p.locator('#results').evaluate(n=>n.scrollTop)-innerY)<2);
+// UI119/P6: the picker body owns SP scrolling, and selection opens a parent detail.
+await p.locator('dialog[open] #results button').last().scrollIntoViewIfNeeded();
+assert.equal(await p.locator('#results').evaluate(n=>getComputedStyle(n).overflowY),'visible');
+const modalY=await p.locator('.picker-body').evaluate(n=>n.scrollTop);assert(modalY>0);
+await p.locator('#results button').last().click();await p.locator('.picker-finish').click();
+await p.locator('.sp-comparison-body .detail-creator-content').waitFor({state:'visible'});
+await p.locator('.sp-comparison-parent > button').click();assert.equal(await p.locator('.selected-creator').count(),1);
+assert(Math.abs(await p.locator('.picker-body').evaluate(n=>n.scrollTop)-modalY)<2);await p.keyboard.press('Escape');
 for(const width of [320,390,430,640,641,768,1024,1199,1200,1280,1440,1920]){await p.setViewportSize({width,height:900});await visit('/ranking/');assert.equal(await p.locator('nav.mobile a').count(),6);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
 for(const width of [390,1280]){await p.setViewportSize({width,height:900});for(const [name,route] of [['home','/'],['ranking','/ranking/'],['creators','/search/?tab=creators'],['pairs','/analysis/'],['target','/analysis/?creator_id=C00028&mode=all'],['songs','/search/?tab=songs'],['more','/more/']]){await visit(route);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:`${captures}/${name}-${width}.png`,fullPage:true});}}
 assert.deepEqual(errors,[]);console.log('P4 model/DOM 70 target cases, 12 widths, 14 captures PASS');

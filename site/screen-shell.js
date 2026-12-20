@@ -2,7 +2,7 @@ import { restorePosition } from './common.js';
 import { pathOf, readState, isPublished, isCreatorId, isWorkId, single } from './site-state.js';
 
 // Existing URLs remain the navigation contract. Only the host presentation differs.
-const mounts = { '/creators/detail/': () => import('./creator-detail-body.js').then(m => m.mountCreatorDetail), '/analysis/detail/': () => import('./collaboration-detail-body.js').then(m => m.mountCollaborationDetail), '/songs/detail/': () => import('./song-detail-body.js').then(m => m.mountSongDetail) };
+const mounts = { '/compare/': () => import('./creator-compare-body.js').then(m => m.mountCreatorComparison), '/creators/detail/': () => import('./creator-detail-body.js').then(m => m.mountCreatorDetail), '/analysis/detail/': () => import('./collaboration-detail-body.js').then(m => m.mountCollaborationDetail), '/songs/detail/': () => import('./song-detail-body.js').then(m => m.mountSongDetail) };
 const wide = matchMedia('(min-width:641px)');
 const main = document.querySelector('main');
 const sourcePath = pathOf(location);
@@ -86,7 +86,8 @@ function setupPanes() {
     if (!selected) { body.replaceChildren(); return; }
     let url; try { url = new URL(selected, location.origin); } catch { history.replaceState(history.state, '', baseURL()); return render(); }
     const mount = mounts[pathOf(url)];
-    if (!mount || url.origin !== location.origin || !isPublished(single(url.searchParams, 'artist_id')) || (pathOf(url) === '/songs/detail/' ? !isWorkId(single(url.searchParams, 'work_id')) : !isCreatorId(single(url.searchParams, 'creator_id'))) || (pathOf(url) === '/analysis/detail/' && !isCreatorId(single(url.searchParams, 'partner_id')))) { history.replaceState({ ...history.state, shell: null }, '', baseURL()); return render(); }
+    if (!mount || url.origin !== location.origin || !isPublished(single(url.searchParams, 'artist_id')) || (pathOf(url) === '/songs/detail/' ? !isWorkId(single(url.searchParams, 'work_id')) : !isCreatorId(single(url.searchParams, 'creator_id'))) || (['/analysis/detail/','/compare/'].includes(pathOf(url)) && !isCreatorId(single(url.searchParams, 'partner_id'))) || (pathOf(url) === '/compare/' && single(url.searchParams,'creator_id') === single(url.searchParams,'partner_id'))) { history.replaceState({ ...history.state, shell: null }, '', baseURL()); return render(); }
+    if (!wide.matches && sourcePath === '/search/' && new URLSearchParams(location.search).get('tab') === 'creators') { body.replaceChildren(); return; }
     if (!wide.matches) { url.searchParams.set('from', baseURL()); location.replace(url); return; }
     back.disabled = !history.state?.shell?.trail?.length;
     body.textContent = 'データを読み込んでいます。';
@@ -123,10 +124,16 @@ function setupPanes() {
     const trail = fresh ? [] : [...(history.state?.shell?.trail ?? []), { url: active, shell: { ...history.state?.shell, trail: undefined } }];
     // One browser entry per open pane; detail navigation belongs to the pane.
     const write = fresh && !active ? 'pushState' : 'replaceState';
+    if (write === 'pushState') { const previous = new URL(location); previous.searchParams.delete('selected'); history.replaceState(history.state,'',previous); }
     history[write]({ ...history.state, shell: { trail, listY: results.scrollTop, conditionY: conditions.scrollTop, detailY: 0, originFocus: fresh ? anchor?.dataset.restore : history.state?.shell?.originFocus } }, '', target);
     render();
   }
+  document.addEventListener('creator-selection-navigation', event => {
+    if(event.detail.url) navigate(new URL(event.detail.url,location.origin),true);
+    else { history.replaceState({...history.state,shell:null},'',baseURL());render(); }
+  });
   document.addEventListener('click', event => {
+    if(event.target.closest('.compare-checkbox, [data-creator-id]'))return;
     if (!wide.matches || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const a = event.target.closest('a[data-detail]'); if (!a || pane.contains(a)) return;
     const url = new URL(a.href); if (!mounts[pathOf(url)] || url.origin !== location.origin) return;
@@ -138,9 +145,9 @@ function setupPanes() {
     const target = new URL(location); target.searchParams.set('detail', previous.url);
     history.replaceState({ ...history.state, shell: { ...previous.shell, trail: history.state.shell.trail.slice(0, -1) } }, '', target); render();
   };
-  close.onclick = () => { snapshot(); const focus = history.state?.shell?.originFocus; history.replaceState({ ...history.state, shell: null }, '', baseURL()); render(); if (origin?.isConnected) origin.focus({ preventScroll: true }); else if (focus) results.querySelector(`[data-restore="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true }); };
+  close.onclick = () => { document.dispatchEvent(new Event('creator-selection-closed')); snapshot(); const focus = history.state?.shell?.originFocus; history.replaceState({ ...history.state, shell: null }, '', baseURL()); render(); if (origin?.isConnected) origin.focus({ preventScroll: true }); else if (focus) results.querySelector(`[data-restore="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true }); };
   document.addEventListener('list-artist-change', () => {
-    // UI87 selection reconciliation can be connected by the future creator list.
+    // The selection host reconciles UI87 after the new artist data arrives.
     history.replaceState({ ...history.state, shell: null }, '', baseURL()); render();
   });
   window.addEventListener('popstate', () => { render(); results.scrollTop = history.state?.shell?.listY ?? results.scrollTop; conditions.scrollTop = history.state?.shell?.conditionY ?? conditions.scrollTop; });
@@ -154,6 +161,6 @@ function setupPanes() {
   divider.addEventListener('pointerup', event => { if (divider.hasPointerCapture(event.pointerId)) divider.releasePointerCapture(event.pointerId); });
   divider.addEventListener('keydown', event => { if (['ArrowLeft','ArrowRight'].includes(event.key)) { event.preventDefault(); resize(pane.clientWidth + (event.key === 'ArrowLeft' ? 20 : -20)); } });
   window.addEventListener('resize', () => { if (active) resize(pane.clientWidth); });
-  wide.addEventListener('change', () => { if (!wide.matches && active) { const u = new URL(active, location.origin); u.searchParams.set('from', baseURL()); location.assign(u); } });
+  wide.addEventListener('change', () => { if (sourcePath === '/search/' && new URLSearchParams(location.search).get('tab') === 'creators') { render(); return; } if (!wide.matches && active) { const u = new URL(active, location.origin); u.searchParams.set('from', baseURL()); location.assign(u); } });
   render();
 }

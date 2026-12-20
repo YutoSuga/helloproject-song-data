@@ -35,10 +35,10 @@ test('yearly cells distinguish zero and outside period and ignore later rerecord
  assert.deepEqual(y.cells.map(c=>c.included),[null,1,0,null]); assert.equal(y.included_total,1);
  const m=aggregationModel(rankings,catalog,{year_from:2001,include_cover:true}); assert.equal(m.all.find(r=>r.first==='A'&&r.second==='B'),undefined);
 });
-test('detail keeps separate A/B/C metrics and cover deltas; TOP3 modes retain intended tie behavior', () => {
+test('detail keeps separate A/B/C metrics and cover deltas; UI124 tie selection retains detail behavior and comparison selection', () => {
  const d=collaborationDetailMetrics(rankings,catalog,'A','A');
  assert.equal(d.all.additional_cover_count,1);assert.equal(d.directed.length,1);assert.equal(d.creators.length,1);assert.equal(d.all.excluded.work_count,1);
- assert.deepEqual(topThree([{rank:1},{rank:2},{rank:3},{rank:3}],true).map(r=>r.rank),[1,2,3,3]);assert.equal(topThree([{rank:1},{rank:2},{rank:3},{rank:3}]).length,3);
+ assert.deepEqual(topThree([{rank:1},{rank:2},{rank:3},{rank:3}],true).map(r=>r.rank),[1,2,3,3]);assert.equal(topThree([{rank:1},{rank:2},{rank:3},{rank:3}],true).length,4);
 });
 test('common partners include candidates outside TOP3, and reverse directions count one partner', () => {
  const rows = [['A','X',9],['A','Y',8],['A','Z',7],['A','Q',1],['B','U',9],['B','V',8],['B','W',7],['B','Q',1]].map(([first,second,work_count],i)=>({first,second,work_count,rank:i+1,works:[]}));

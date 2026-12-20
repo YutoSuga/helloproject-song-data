@@ -1,3 +1,4 @@
+import { mountInfoDialog } from './info-dialog.js';
 import { renderCollaborations } from './collaboration-list.js';
 import { aggregationModel, creatorCollaborations } from './creator-comparison-model.js';
 import { mountPeriod } from './period-controls.js';
@@ -11,6 +12,14 @@ import { emptyData, invalidateData, loadData, loadError, loading, readPairs } fr
 // Retire the old creator-analysis tab before normal controls start writing state.
 if (state().tab === 'creator') update({tab:'pairs',mode:'all'},{replace:true});
 
+const help = document.createElement('button'); help.type='button'; help.textContent='ⓘ';help.className='aggregation-help';
+const helpText = $('collaboration-note').textContent;
+$('collaboration-note').remove();
+const resultHeading = document.querySelector('.results-pane > summary');
+function setResultHeading(text) { resultHeading.replaceChildren(document.createTextNode(text+' '),help); }
+help.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();});
+mountInfoDialog(help,'共同制作の集計方法について',helpText);
+setResultHeading('全担当区分の組み合わせ');
 const results = $('results');
 const summary = $('summary');
 const message = $('data-status');
@@ -69,7 +78,7 @@ async function render(restore = false, originalParams) {
   $('analysis-heading').textContent = directed ? '作詞 × 作曲' : pairs ? '全担当区分の組み合わせ' : '共同制作の多い作家';
   $('picker-label').textContent = pairs ? '対象作家（任意）' : '分析対象作家';
   $('pair-filters').hidden = false;
-  $('collaboration-note').hidden = false;
+
   status($('analysis-notice'), '');
   const kind = directed ? 'rankings' : 'songs';
   const source = `${kind}/${current.artist_id}/${current.tab}`;
@@ -115,7 +124,7 @@ async function render(restore = false, originalParams) {
     const role = {all:'',lyrics:'作詞',composition:'作曲',lyrics_composition:'作詞・作曲の両方',arrangement:'編曲'}[category];
     const description = label ? role ? `${label}が${role}を担当した組み合わせ` : `${label}の共同制作の組み合わせ` : directed ? '作詞と作曲の組み合わせ' : '全担当区分の組み合わせ';
     $('analysis-heading').textContent = description;
-    document.querySelector('.results-pane > summary').textContent = description;
+    setResultHeading(description);
     $('analysis-heading').hidden = true;
     $('pair-condition').textContent = target ? `${label}の提供曲数：${target.assigned}曲 · 共同制作作家数：${target.partner_ids.length}人` : '';
     summary.textContent = `絞り込み結果：${entries.length}組 / 延べ${entries.reduce((n,row)=>n+row.work_count,0)}曲`;

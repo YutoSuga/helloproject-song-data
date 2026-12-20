@@ -65,7 +65,7 @@ export function update(patch, { replace = false, keepPosition = false } = {}) {
     else old.set(key, value);
   }
   const next = readState(path, old);
-  if (old.has('from') && path.endsWith('/detail/')) {
+  if (old.has('from') && (path.endsWith('/detail/') || path === '/compare/')) {
     const from = safeFrom(single(old, 'from'), location.origin);
     if (from) next.from = from;
     else if (!patch.from) for (const key of ['view', 'category', 'q']) {

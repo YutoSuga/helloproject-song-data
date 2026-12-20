@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
  const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
  const p=await b.newPage({viewport:{width:1280,height:900}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
  const base=process.env.P3_BASE||'http://localhost:4173';
- const ready=()=>p.locator('.detail-pane .detail-creator-content,.detail-pane .detail-work-content,.detail-pane .detail-collaboration-content').filter({visible:true}).first().waitFor();
+ const ready=()=>p.locator('.detail-pane .detail-creator-content,.detail-pane .detail-work-content,.detail-pane .detail-collaboration-content,.detail-pane .compare-ranks').filter({visible:true}).first().waitFor();
  const ranking=async()=>{await p.goto(base+'/ranking/?artist_id=G00001');await p.locator('#ranking a').first().waitFor()};
  const empty=async()=>{assert(!new URL(p.url()).searchParams.has('detail'));assert(!await p.locator('.detail-pane').isVisible());assert.equal(await p.locator('.pane-detail-body').innerHTML(),'')};
  const close=async()=>{await p.getByRole('button',{name:'詳細を閉じる',exact:true}).click();await empty()};
@@ -36,7 +36,7 @@ const assert=require('node:assert/strict');
   await p.locator('#ranking a').nth(1).click();await ready();assert(await p.getByRole('button',{name:'前の詳細へ戻る',exact:true}).isDisabled());await p.reload();await ready();await close();
  }
  await ranking();await p.locator('#ranking a').first().click();await ready();await internal();await p.locator('#ranking a').nth(1).click();await ready();assert(await p.getByRole('button',{name:'前の詳細へ戻る',exact:true}).isDisabled());
- await p.selectOption('.detail-pane select[id$="artist-select"]','G00004');await p.waitForFunction(()=>new URLSearchParams(new URLSearchParams(location.search).get('detail').split('?')[1]).get('artist_id')==='G00004');assert.equal(new URL(p.url()).searchParams.get('artist_id'),'G00001');await close();
+ await p.selectOption('.detail-pane select','G00004');await p.waitForFunction(()=>new URLSearchParams(new URLSearchParams(location.search).get('detail').split('?')[1]).get('artist_id')==='G00004');assert.equal(new URL(p.url()).searchParams.get('artist_id'),'G00001');await close();
  await ranking();await p.route('**/data/songs/*.json',async r=>{await new Promise(resolve=>setTimeout(resolve,500));await r.continue().catch(()=>{})});
  await p.locator('#ranking a').first().click();await p.selectOption('#artist-select','G00004');await p.selectOption('#artist-select','G00005');await empty();await p.waitForTimeout(700);await empty();await p.unroute('**/data/songs/*.json');
  assert.deepEqual(errors,[]);console.log('RV-P3-001/002/003 browser PASS');

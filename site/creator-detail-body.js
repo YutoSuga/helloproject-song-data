@@ -34,6 +34,7 @@ export function mountCreatorDetail(container, options = {}) {
     </section>
       <section aria-labelledby="collaborators-heading">
         <h2 id="collaborators-heading">共同制作作家 TOP3</h2>
+        <p class="detail-metric-note">カバー曲を除いた曲数で順位を集計しています。括弧内はカバー曲を含めることで増加する曲数です。</p>
         <ol id="creator-collaborators" class="lab-list"></ol>
         <p id="collaborators-empty" hidden>共同制作実績はありません。</p>
         <p><a id="creator-analyze" href="/analysis/?tab=creator">この作家を分析する ›</a></p>
@@ -99,10 +100,11 @@ function renderDetail(detail, songs, rankings) {
   const filters = [...root.querySelectorAll(".creator-work-filters button")];
   const workList = find("creator-work-list");
   const entries = metrics.top3.map(row => ({ ...row, rank: row.creator_rank, creator_id: row.partner_id,
-    creator_name: (row.first === creatorId ? row.second_name : row.first_name) + (row.partner_id === creatorId ? '（本人）' : '') }));
+    creator_name: (row.first === creatorId ? row.second_name : row.first_name) }));
   function showWorks(role) {
     find('creator-collaborators').replaceChildren(...entries.map(row => {
       const item = collaboratorRow(row, creatorId, artistId, entries[0].work_count);
+      if (row.partner_id === creatorId) { const label = document.createElement('span'); label.className = 'self-label'; label.textContent = '本人'; item.querySelector('a').append(label); }
       item.querySelector('.lab-count').textContent = `${metricCount(row)} ›`;
       return item;
     }));

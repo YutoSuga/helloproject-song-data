@@ -4,9 +4,10 @@ export const publishedArtists = { [publishedArtistId]: 'Juice=Juice', G00005: 'O
 const artistKey = 'creator-lab.artist';
 const fieldsByPath = {
   '/': ['artist_id', 'mode'],
-  '/ranking/': ['artist_id', 'category', 'include_cover', 'year_from', 'year_to'],
-  '/search/': ['artist_id', 'tab', 'q', 'sort'],
+  '/ranking/': ['selected', 'artist_id', 'category', 'include_cover', 'year_from', 'year_to'],
+  '/search/': ['selected', 'artist_id', 'tab', 'q', 'sort'],
   '/analysis/': ['category', 'artist_id', 'tab', 'mode', 'creator_id', 'lyrics', 'composition', 'include_self', 'lyricist_id', 'composer_id', 'partner_id', 'include_cover', 'year_from', 'year_to'],
+  '/compare/': ['artist_id','creator_id','partner_id','year_from','year_to','include_cover','presentation'],
   '/more/': ['artist_id'],
   '/creators/detail/': ['artist_id', 'creator_id', 'role'],
   '/songs/detail/': ['artist_id', 'work_id'],
@@ -49,6 +50,7 @@ export function readState(path, params) {
   if (state.year_from && state.year_to && state.year_from > state.year_to) { delete state.year_from; delete state.year_to; }
   if (state.include_cover !== '1') delete state.include_cover;
   if (!isPublished(state.artist_id)) delete state.artist_id;
+  if (state.selected) { const ids=state.selected.split(','); if(ids.length>2 || ids.some(id=>!isCreatorId(id)) || new Set(ids).size!==ids.length) delete state.selected; }
   if (path === '/ranking/') state.category = cleanSearch(state.category, categoryIds, 'all');
   if (path === '/search/') {
     state.tab = cleanSearch(state.tab, ['songs', 'creators'], 'songs');
@@ -74,6 +76,7 @@ export function readState(path, params) {
   if (path === '/creators/detail/') state.role = cleanSearch(state.role, ['all', 'lyrics', 'composition', 'arrangement', 'other'], 'all');
   for (const key of creatorFields) if (!isCreatorId(state[key])) delete state[key];
   if (!isWorkId(state.work_id)) delete state.work_id;
+  if (path === '/compare/' && (!state.creator_id || !state.partner_id || state.creator_id === state.partner_id)) return {artist_id:state.artist_id};
   if (path === '/analysis/detail/' && state.creator_id && state.partner_id && state.creator_id > state.partner_id) {
     [state.creator_id, state.partner_id] = [state.partner_id, state.creator_id];
   }
@@ -116,6 +119,11 @@ export function safeFrom(value, origin) {
   if (path === '/creators/detail/' && (!state.artist_id || !state.creator_id)) return null;
   if (path === '/analysis/detail/' && (!state.artist_id || !state.creator_id || !state.partner_id)) return null;
   if (path === '/analysis/') for (const key of ['lyricist_id', 'composer_id', 'partner_id']) delete state[key];
+  if (path === '/compare/' && (!state.artist_id || !state.creator_id || !state.partner_id)) return null;
+  if (['/ranking/','/search/'].includes(path) && url.searchParams.has('detail')) {
+    const detail=url.searchParams.get('detail');
+    const valid=safeFrom(detail,origin); if(valid && valid.startsWith('/compare/'))state.detail=valid;
+  }
   const hash = path === '/songs/detail/' && url.hash.startsWith('#song-') && isSongId(url.hash.slice(6)) ? url.hash
     : path === '/more/' && /^#(about|data-policy|artist-coverage|aggregation-method|site-updates|disclaimer|contact)$/.test(url.hash) ? url.hash : '';
   return pageUrl(path, state, hash);

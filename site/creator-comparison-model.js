@@ -109,7 +109,7 @@ export function compareCreators(rankings, catalog, first, second, condition = {}
   const creators = [first, second].map(id => {
     const collaborations = creatorCollaborations(model, id);
     return { creator_id: id, categories: Object.fromEntries(categoryIds.map(category => [category, metric(model.categories[category].find(row => row.creator_id === id))])),
-      yearly: yearlyCreator(rankings, catalog, id, condition), collaborations, top3: topThree(collaborations.entries) };
+      yearly: yearlyCreator(rankings, catalog, id, condition), collaborations, top3: topThree(collaborations.entries, true) };
   });
   const [a, b] = creators.map(row => row.categories.all.works);
   const aIds = new Set(a.map(w => w.work_id)), bIds = new Set(b.map(w => w.work_id));
