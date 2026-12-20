@@ -1082,6 +1082,12 @@ footer .privacy-link {
  .creator-lab .sidebar { display:block; }
  .creator-lab .sp-brand { display:none; }
  .creator-lab:not(.simple-page) .content { padding-top:0; padding-bottom:0; }
+ /* UI130: align static page titles with the list main padding. */
+ .creator-lab:not(.simple-page) .content:has(main > #dashboard, main > #about) { padding-top:16px; }
+ /* UI133: preserve controls and the collapsed brand slot, reduce surrounding space. */
+ .creator-lab .sidebar { padding-top:16px; }
+ .creator-lab .sidebar-toggle { margin-top:0; margin-bottom:16px; }
+ .creator-lab .sidebar .desktop { margin-top:24px; gap:4px; }
  .creator-lab nav.mobile { display:none; }
  .pane-screen .content { height:100dvh; display:flex; flex-direction:column; }
  .pane-screen main { flex:1; min-height:0; max-width:none; width:100%; padding:16px; display:flex; }
