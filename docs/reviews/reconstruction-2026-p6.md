@@ -85,7 +85,7 @@ UI124の順位1/2/3/4、1/2/3/3、1/2/2/4、1/1/1/1、1/1/3/3、3件未満、0�
 - P2 details（390/1280）、P3 shell、P3 review fixes（RV-P3-001〜003）、P4 lists（70条件・12幅）、P4 lazy、P5 details（312作家＋共同制作実DOM）成功。
 - P3のready対象に新比較本文を追加、P4のSP単一リンク／内部スクロール前提を新モーダルの選択・親詳細・モーダル本文位置復元へ更新。元の順位・件数・一覧・境界・履歴の検証は維持。
 - 初回sandbox内通常テストは子プロセス制限、HTTP listenはEPERM。許可済みの制限外実行で正式suite／ブラウザ／サーバーを再実行して成功。失敗をskipで回避していない。
-- 旧detail-help全体はP5の別DOM前提があるため今回の成功対象には含めない。変更した両ⓘの実操作・再表示をP6ブラウザで確認。P7で既存ブラウザ資産全体の整理を引き継ぐ。
+- 旧detail-helpはP6 PreviewとP5固定SHAでそれぞれ10件失敗・skip0を再現。4件はアーティスト変更後のsnapshot取得時点（scroll 0）とPlaywrightのボタン操作時自動スクロール後の位置を同一とする前提、6件は固定位置30/110pxでⓘがviewport内にある前提で失敗した。P5の詳細見出し配置に対する旧固定位置前提の不整合であり、P6導入による新規回帰とは区別する。テストを削除・緩和せず失敗を記録し、両ⓘの新しい実操作・再表示はP6ブラウザで成功。P7で既存ブラウザ資産全体の整理を引き継ぐ。
 
 ## N. ブラウザ・画像・外部検証
 
@@ -103,4 +103,19 @@ Cloudのheadless Chromiumで320/390/430/640/641/768/1024/1199/1200/1280/1440/192
 
 ## P. 判定
 
-ローカル実装・通常検証は完了。外部CI・最終Render確認はコミット後に追記する。独立レビューは実施していない。
+**PASS WITH LIMITATIONS**。実装・通常検証・実装HEADのCI／Render検証完了。以下の証跡と実機・旧テスト資産の制約を明示し、独立レビューへ引き渡す。独立レビューは実施していない。
+
+
+## 実装HEADの外部検証完了記録
+
+- 実装完了HEAD：`7baeb69076c33ffb42fdc058ff4d83402cd62952`。既存ブランチへ通常push成功。
+- 通常CI：https://github.com/YutoSuga/helloproject-song-data/actions/runs/50562500645 、completed/success。対象HEADは上記、実checkout検証merge SHAは `23fb58593b96537ed29d8eb26157dfa66652462b`（checkoutログで確認）。Test and build全必須step成功、Pages upload/DeployはPR仕様でskip。
+- Render deployment `8696681627`、対象SHAは実装HEAD、success。https://dashboard.render.com/static/srv-dchuqa7lk1mc7393t020/deploys/dep-dcjihis9v7es73ak9tn0
+- Preview：https://helloproject-song-preview-pr-140.onrender.com
+- 配信26ファイルを実装HEADのローカルとバイト一致・HTTP200・実X-Robots-Tag:noindexで確認。index/ranking/search/compare/creators-detail/analysisのHTML6、creator-compare-body/creator-compare/creator-selection/creator-list/creator-comparison-model/catalog/screen-shell/period-controls/site-state/common/creator-detail-body/analysis/info-dialogのJS13、styles.css、公開JSON（rankings/songs×G00001/G00004/G00005）6。
+- Previewでp6-comparison／p6-lifecycle成功。PCランキング・作家一覧比較、SPモーダル・親比較、条件変更・表／並列グラフ、TOP3・共通相手・Venn楽曲、独立詳細往復・直接URL・不正URL・閉鎖・640/641・80独立DOMケース・12幅。実request監視GA/GTM0、JS例外0。
+- 追加画像：ranking-pane-1280、creator-list-pane-1280、graph-1280、parent-320/390/430/640。画像は環境内保存。Render内部ログは認証が必要なため未閲覧、GitHub deploymentのSHAと成功状態を根拠とする。
+- 旧detail-helpはPreview10失敗、P5固定SHAを別ディレクトリ・4174番で配信して同じ10失敗を再現。今回追加した両ⓘの操作検証とは別記録。通常288成功・0失敗・skip0の件数には旧ブラウザ10件を含めない。
+- 最終main確認でも `cfef5e7540953b9ae33b65152ade1c5b09079f63` のまま。競合なし、実装commit後clean。
+
+この追記だけの文書commitを最終HEADとする。最終HEAD・最終CI・最終deploymentの確定値はPR #140の最新P6節およびタスク最終報告を参照する。文書commitでも通常CIとRender対象SHAを再確認し、26配信資産の一致を再照合する。Draft・[render preview]は維持し、本番への操作はしない。
