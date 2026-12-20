@@ -1273,3 +1273,6 @@ html:has(dialog[open]) { overflow:hidden; }
 .compare-top-columns > [data-slot="1"] .lab-bar { background:#28658c; }
 .compare-conditions .lab-cover input,.compare-checkbox { width:auto; min-height:0; padding:0; margin:0; }
 .compare-conditions { align-items:end; }
+/* Selected row text stays legible over the integrated ranking bar. */
+#ranking > li[data-slot="0"] .lab-bar { background:#96305b; }
+#ranking > li[data-slot="1"] .lab-bar { background:#245c80; }

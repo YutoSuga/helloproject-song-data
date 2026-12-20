@@ -11,6 +11,8 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  await page.locator('.compare-checkbox').nth(0).check();await page.locator('.detail-pane .detail-creator-content').waitFor({state:'visible'});
  await page.locator('#ranking a[data-creator-id]').nth(1).click();await page.locator('.detail-pane .compare-ranks').waitFor();
  assert.equal(new URL(new URL(page.url()).searchParams.get('detail'),base).searchParams.get('year_from'),null);
+ assert.equal(await page.locator('#ranking > li[data-slot="0"] .lab-bar').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(150, 48, 91)');
+ assert.equal(await page.locator('#ranking > li[data-slot="1"] .lab-bar').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(36, 92, 128)');
  await page.screenshot({path:'/workspace/p6-screenshots/ranking-pane-1280.png',fullPage:true});
  const pane=page.locator('.detail-pane');await pane.locator('input[aria-label="開始年"]').fill('2023');await pane.locator('input[aria-label="開始年"]').press('Tab');await pane.locator('.compare-ranks').waitFor();
  await page.locator('.compare-checkbox').nth(2).check();await pane.locator('.compare-ranks').waitFor();
