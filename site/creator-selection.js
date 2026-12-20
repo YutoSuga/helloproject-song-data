@@ -73,9 +73,9 @@ export function mountCreatorSelection({list,search}) {
   connect(nextRows,nextArtist,redraw){
    rows=nextRows;artist=nextArtist;renderList=redraw;read();
    const changed=lastArtist&&lastArtist!==artist;lastArtist=artist;
-   if(search){if(!chips.isConnected)document.querySelector('#query').closest('.lab-controls').append(chips);if(!hint.isConnected)list.before(hint);
+   if(search){if(!chips.isConnected)document.querySelector('#query').closest('.lab-controls').append(chips);if(!hint.isConnected){const index=list.previousElementSibling;index?.matches('.creator-picker-index')?index.prepend(hint):list.before(hint);}
     if(changed){selected=selected.filter(id=>rows.some(r=>r.creator_id===id));update({q:null},{replace:true});document.querySelector('#query').value='';list.scrollTop=0;modalBody&&(modalBody.scrollTop=0);apply();}
-   }else{if(!hint.isConnected)list.before(hint);}
+   }else{if(!hint.isConnected){const index=list.previousElementSibling;index?.matches('.creator-picker-index')?index.prepend(hint):list.before(hint);}}
    sync();if(search)layout();
   },
   decorateRanking(){

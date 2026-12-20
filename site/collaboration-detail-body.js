@@ -10,18 +10,17 @@ import { detailLink, element, status } from './common.js';
 import { collaborationIndex, pairKey } from './collaborators.js';
 import { ALL_ROLE_LABELS } from './creator-roles.js';
 import { loadData, loadError, loadPublishedCreators } from './public-data.js';
-import { detailRequestError, isCreatorId } from './site-state.js';
+import { detailRequestError, isCreatorId, pageUrl } from './site-state.js';
 
 // URL, document title and history are owned by the host.
 export function mountCollaborationDetail(container, options = {}) {
  const { root, find: $, dispose, onDispose, signal } = createDetailRoot(container, `
 
-<h1>共同制作楽曲</h1>
+<div class="pair-heading"><div><h1 id="collaboration-creators"></h1><p class="pair-kind">共同制作楽曲</p></div><a id="compare-link" class="pair-switch" hidden>作家比較</a></div>
 <label class="field">アーティスト<select id="artist-select"><option disabled>モーニング娘。’26（Coming Soon）</option><option disabled>アンジュルム（Coming Soon）</option><option value="G00001" selected>Juice=Juice</option><option disabled>つばきファクトリー（Coming Soon）</option><option disabled>BEYOOOOONDS（Coming Soon）</option><option value="G00005">OCHA NORMA</option><option value="G00004">ロージークロニクル</option><option disabled>ハロプロ研修生（Coming Soon）</option></select></label>
 <p id="data-status" role="status">データを読み込んでいます。</p>
 <button id="detail-retry" type="button" hidden>再試行</button>
 <div id="collaboration-content" hidden>
-  <h2 id="collaboration-creators"></h2>
   <p id="collaboration-total"></p>
   <div id="collaboration-metrics"></div>
   <section aria-labelledby="breakdown-heading">
@@ -133,6 +132,7 @@ async function render() {
   retry.hidden = true;
   ({ artist_id: artist, creator_id: first, partner_id: second } = state());
   $('collaboration-content').hidden = true;
+  $('compare-link').hidden = true;
   const params = requestParams;
   const error = detailRequestError(params, 'creator_id', isCreatorId, '共同制作楽曲')
     || detailRequestError(params, 'partner_id', isCreatorId, '共同制作楽曲');
@@ -159,6 +159,9 @@ async function render() {
         if (index) heading.append(' × ');
         heading.append(detailLink('creator', author.creator_id, author.creator_name, artist));
       }
+      onTitle(authors.map(author => author.creator_name).join(' × '));
+      $('compare-link').hidden = self;
+      $('compare-link').href = pageUrl('/compare/', {artist_id: artist, creator_id: first, partner_id: second, include_cover: '1'});
       $('collaboration-total').textContent = self
         ? `本人が同じ音源で異なる担当区分を担当した作品：${works.length}曲`
         : `共同制作曲数（全担当区分）：${works.length}曲`;

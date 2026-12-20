@@ -1276,3 +1276,18 @@ html:has(dialog[open]) { overflow:hidden; }
 /* Selected row text stays legible over the integrated ranking bar. */
 #ranking > li[data-slot="0"] .lab-bar { background:#96305b; }
 #ranking > li[data-slot="1"] .lab-bar { background:#245c80; }
+
+/* P7: pair identity precedes screen kind; use existing detail navigation. */
+.pair-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.pair-heading > div { flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
+.pair-heading h1 { margin-bottom:4px; }
+.pair-kind { font-size:.85rem; color:#68616a; margin:0 0 12px; }
+.pair-switch { display:inline-block; border:1px solid #7f1645; border-radius:4px; padding:8px 12px; white-space:nowrap; }
+.pair-switch[hidden] { display:none; }
+.pair-heading [data-slot="0"] { color:#7f1645; }
+.pair-heading [data-slot="1"] { color:#266b9b; }
+@media(max-width:640px) {
+ .picker-body .creator-picker-index { position:sticky; top:-12px; background:#fff; z-index:3; padding:12px 0 4px; }
+ .picker-body .creator-picker-index .comparison-hint { margin:0 0 4px; }
+ .picker-body .creator-picker-index .kana-index { position:static; }
+}

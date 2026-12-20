@@ -2,7 +2,7 @@ import { createDetailRoot } from './detail-root.js';
 import { compareCreators } from './creator-comparison-model.js';
 import { categoryIds } from './creator-catalog-model.js';
 import { ALL_ROLE_LABELS } from './creator-roles.js';
-import { publishedArtists, isCreatorId, single, isPublished } from './site-state.js';
+import { publishedArtists, isCreatorId, single, isPublished, pageUrl } from './site-state.js';
 import { loadData, loadError } from './public-data.js';
 import { element, detailLink } from './common.js';
 import { collaborationLink, collaboratorRow } from './ranking-view.js';
@@ -12,7 +12,7 @@ import { appendWorkMetadata } from './detail-work-metadata.js';
 const labels=['すべて','作詞','作曲','作詞＆作曲','編曲'];
 export function mountCreatorComparison(container, options={}) {
  const {root,find:$,signal,dispose,onDispose}=createDetailRoot(container,`
- <h1 id="compare-title">作家比較</h1>
+ <div class="pair-heading"><div><h1 id="compare-title">作家比較</h1><p class="pair-kind">作家比較</p></div><a id="collaboration-link" class="pair-switch" hidden>共同制作</a></div>
  <div class="compare-conditions"><label class="field">アーティスト<select id="compare-artist"></select></label>
  <div class="period-field"></div><label class="lab-cover"><input type="checkbox" id="compare-cover">カバー曲を含む</label></div>
  <p role="status" id="compare-status"></p><button id="compare-retry" hidden>再読み込み</button>
@@ -28,7 +28,8 @@ export function mountCreatorComparison(container, options={}) {
  function draw(result,rankings,catalog){
   const names=new Map(rankings.categories.all.entries.map(x=>[x.creator_id,x.creator_name]));
   const ids=[values.creator_id,values.partner_id], name=ids.map(id=>names.get(id));
-  $('compare-title').textContent=name.join(' と ')+'の比較';options.onTitle?.(name.join(' と ')+'の比較');
+  $('compare-title').replaceChildren(...name.flatMap((n,i)=>{const span=field('span',n);span.dataset.slot=i;return i?[' × ',span]:[span];}));
+  $('collaboration-link').href=pageUrl('/analysis/detail/',{artist_id:values.artist_id,creator_id:ids[0],partner_id:ids[1]});$('collaboration-link').hidden=false;options.onTitle?.(name.join(' と ')+'の比較');
   const content=$('compare-content');content.replaceChildren();
   const ranks=section('順位と提供曲数');
   ranks.append(table(['担当区分',...name],categoryIds.map((id,i)=>[labels[i],...result.creators.map(c=>{const m=c.categories[id];return `${m.rank==null?'－':m.rank+'位'} / ${m.work_count}曲`;})]),'compare-ranks'));content.append(ranks);
@@ -76,7 +77,7 @@ export function mountCreatorComparison(container, options={}) {
  }
  function savePresentation(){const patch={view,yearCategory,region};values.presentation=patch;options.onChange?.({presentation:JSON.stringify(patch)},{keepPosition:true});}
  async function render(){
-  const ticket=++generation;$('compare-content').replaceChildren();$('compare-status').textContent='データを読み込んでいます。';$('compare-retry').hidden=true;
+  const ticket=++generation;$('collaboration-link').hidden=true;$('compare-content').replaceChildren();$('compare-status').textContent='データを読み込んでいます。';$('compare-retry').hidden=true;
   const id=single(params,'creator_id'),partner=single(params,'partner_id');
   if(!isPublished(values.artist_id)||!isCreatorId(id)||!isCreatorId(partner)||id===partner){$('compare-status').textContent='指定された比較対象を表示できません。';options.onInvalid?.();return;}
   try{

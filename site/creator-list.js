@@ -18,7 +18,11 @@ export function renderCreatorGroups(list, rows, artist, options = {}) {
   }
   const index = element('nav',null,'kana-index');
   if (list.id === 'results') index.id = 'kana-index';
-  index.setAttribute('aria-label','かなインデックス'); list.before(index);
+  index.setAttribute('aria-label','かなインデックス');
+  const sticky = element('div',null,'creator-picker-index');
+  const hint = list.parentNode.querySelector('.comparison-hint');
+  if(hint) sticky.append(hint);
+  sticky.append(index);list.before(sticky);
   const groups = [];
   list.replaceChildren(...grouped.flatMap((entries,i) => {
     if (!entries.length) return [];
@@ -39,10 +43,11 @@ export function renderCreatorGroups(list, rows, artist, options = {}) {
     button.addEventListener('click',()=>{
       const group=groups[i]; if(!group)return;
       if(matchMedia('(min-width:641px)').matches && !list.closest('dialog')) list.scrollTop += group.getBoundingClientRect().top-list.getBoundingClientRect().top;
+      else if(list.closest('.picker-body')) { const body=list.closest('.picker-body');body.scrollTop+=group.getBoundingClientRect().top-body.getBoundingClientRect().top-sticky.getBoundingClientRect().height; }
       else group.scrollIntoView({block:'start'});
     },{signal:abort.signal});return button;
   }));
   scroller.scrollTop = position;
-  const destroy=()=>{abort.abort();index.remove();}; instances.set(list,destroy);
+  const destroy=()=>{abort.abort();const currentHint=sticky.querySelector('.comparison-hint');if(currentHint)list.before(currentHint);sticky.remove();}; instances.set(list,destroy);
   return {destroy};
 }

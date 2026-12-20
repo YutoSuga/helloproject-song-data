@@ -29,6 +29,7 @@ const fs = require('node:fs');
     const rows=[...host.querySelectorAll('.creator-ranks tbody tr')]; check(rows.length===5,'five rows');
     rows.forEach((row,i)=>{const m=metric.categories[categoryIds[i]];check(row.cells[1].textContent===metricRank(m),'creator rank');check(row.cells[2].textContent===metricCount(m),'creator count')});
     check(host.querySelectorAll('.detail-creator-work-list > li').length===detail.works.length,'all provided works');
+    check(host.querySelectorAll('.self-label').length===(metric.top3.some(r=>r.partner_id===creator_id)?1:0),'self label');
     const top=[...host.querySelectorAll('.detail-creator-collaborators > li')];check(top.length===metric.top3.length,'top3 length');
     top.forEach((row,i)=>check(row.querySelector('.lab-count').textContent===`${metricCount(metric.top3[i])} ›`,'top3 count'));
     const tables=[...host.querySelectorAll('.yearly-mobile-table tbody tr')];
@@ -39,7 +40,8 @@ const fs = require('node:fs');
       check(cells.reduce((n,c)=>n+c.included,0)===metric.categories[categoryIds[i]].included.work_count,'annual included sum');
       cells.forEach((cell,j)=>{const text=`${cell.excluded}${cell.additional_cover_count?`（+${cell.additional_cover_count}）`:''}`;check(tables[j].cells[i+1].textContent===text,'mobile annual');check(host.querySelectorAll('.yearly-desktop-table tbody tr')[i].cells[j+1].textContent===text,'desktop annual')});
      });
-     host.querySelectorAll('.yearly-role-tabs button').forEach((button,i)=>{button.click();[...host.querySelectorAll('.yearly-bar-item')].forEach((bar,j)=>{const cell=metric.yearly.categories[categoryIds[i]].cells.find(c=>c.year===detail.years[j]);check(+bar.dataset.total===cell.included,'graph total');check(+bar.dataset.excluded===cell.excluded,'graph excluded');check(+bar.dataset.additional===cell.additional_cover_count,'graph cover');check(+bar.querySelector('.yearly-value').textContent===cell.included,'graph label')})});
+     for(const mode of ['表','グラフ']) { [...host.querySelectorAll('.yearly-controls button')].find(b=>b.textContent===mode).click();check(host.querySelector('.yearly-graph').hidden===(mode==='表'),'table graph toggle'); }
+     host.querySelectorAll('.yearly-role-tabs button').forEach((button,i)=>{button.click();[...host.querySelectorAll('.yearly-bar-item')].forEach((bar,j)=>{const cell=metric.yearly.categories[categoryIds[i]].cells.find(c=>c.year===detail.years[j]);check(+bar.dataset.total===cell.included,'graph total');check(+bar.dataset.excluded===cell.excluded,'graph excluded');check(+bar.dataset.additional===cell.additional_cover_count,'graph cover');check(+bar.querySelector('.yearly-bar').style.getPropertyValue('--original-share')===(cell.included?cell.excluded/cell.included:0),'graph original share');check(+bar.querySelector('.yearly-bar').style.getPropertyValue('--cover-share')===(cell.included?cell.additional_cover_count/cell.included:0),'graph cover share');check(+bar.querySelector('.yearly-value').textContent===cell.included,'graph label')})});
     }
     result.push({artist_id,creator_id,categories:metric.categories,years:detail.years,top3:metric.top3.map(r=>({id:r.partner_id,count:r.excluded.work_count,additional:r.additional_cover_count}))});
    }
